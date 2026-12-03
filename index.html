@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v9 -->
+<!-- версия v10 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -108,8 +108,13 @@ nav button.on{color:var(--acc);background:var(--acc2)}
       <button class="btn" id="addBtn">+ Фото</button>
     </div>
     <div class="chips" id="chips"></div>
-    <div class="shoprow" id="shopRow" hidden>
-      <select class="shop" id="shopSel"></select>
+    <div class="shoprow">
+      <select class="shop" id="sortSel">
+        <option value="new">Сначала новые</option>
+        <option value="rate">Сначала с высоким рейтингом</option>
+        <option value="price">Сначала дешёвые</option>
+      </select>
+      <select class="shop" id="shopSel" hidden></select>
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="feedEmpty">Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.</div>
@@ -180,8 +185,9 @@ nav button.on{color:var(--acc);background:var(--acc2)}
     <div class="lbl">Цена и магазин — не обязательно</div>
     <div class="two">
       <input id="edPrice" inputmode="decimal" placeholder="Цена, ₽">
-      <input id="edShop" placeholder="Магазин">
+      <input id="edRate" inputmode="decimal" placeholder="Оценка 0–5">
     </div>
+    <input class="inp" id="edShop" placeholder="Магазин" style="margin-top:8px">
     <input class="inp" id="edAddr" placeholder="Адрес магазина — улица, дом" style="margin-top:8px">
     <div class="row">
       <button class="btn ghost" id="edSkip">Пропустить</button>
@@ -201,8 +207,9 @@ nav button.on{color:var(--acc);background:var(--acc2)}
     <textarea id="vwDesc" placeholder="Описание"></textarea>
     <div class="two" style="margin-top:8px">
       <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#2b2b2b;border:0;color:#fff">
-      <input id="vwShop" placeholder="Магазин" style="background:#2b2b2b;border:0;color:#fff">
+      <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:#2b2b2b;border:0;color:#fff">
     </div>
+    <input id="vwShop" class="inp" placeholder="Магазин" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
     <div class="acts">
       <button id="vwGroup">Группа</button>
@@ -434,6 +441,8 @@ function blobOf(x){
   if(x&&x.buffer)return new Blob([x],{type:"image/jpeg"});
   return null;
 }
+function rateNum(x){var v=parseFloat(String((x&&x.rate)||"").replace(",","."));return isNaN(v)?-1:v;}
+function priceNum(x){var v=parseFloat(String((x&&x.price)||"").replace(/[^\d,.]/g,"").replace(",","."));return isNaN(v)?1e12:v;}
 function sizeOf(x){
   if(!x)return 0;
   if(isBlob(x))return x.size||0;
@@ -576,7 +585,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;
     }catch(e){}
   }
@@ -609,18 +618,21 @@ function render(){
   var ssh='<option value="">Все магазины · '+items.length+'</option>';
   for(var s1=0;s1<shopKeys.length;s1++)ssh+='<option value="'+xesc(shopKeys[s1])+'">'+xesc(shopKeys[s1])+' · '+shops[shopKeys[s1]]+'</option>';
   ss.innerHTML=ssh;ss.value=filterShop;
-  el("shopRow").hidden=shopKeys.length===0;
+  el("shopSel").hidden=shopKeys.length===0;
 
   // лента
   var list=items.filter(function(x){
     if(filterGid!=="__all"&&x.gid!==filterGid)return false;
     if(filterShop&&String(x.shop||"").trim()!==filterShop)return false;
     if(query){
-      var hay=(String(x.name||"")+" "+String(x.desc||"")+" "+String(x.shop||"")+" "+String(x.addr||"")+" "+String(x.price||"")).toLowerCase();
+      var hay=(String(x.name||"")+" "+String(x.desc||"")+" "+String(x.shop||"")+" "+String(x.addr||"")+" "+String(x.price||"")+" "+String(x.rate||"")).toLowerCase();
       if(hay.indexOf(query)<0)return false;
     }
     return true;
   });
+  var sm=el("sortSel")?el("sortSel").value:"new";
+  if(sm==="rate")list.sort(function(a,b){return (rateNum(b)-rateNum(a))||((b.ts||0)-(a.ts||0));});
+  else if(sm==="price")list.sort(function(a,b){return (priceNum(a)-priceNum(b))||((b.ts||0)-(a.ts||0));});
   var grid=el("grid");
   var out="";
   for(var j=0;j<list.length;j++){
@@ -631,6 +643,7 @@ function render(){
     var hasDesc=!!(it.desc&&it.desc.trim());
     var d=hasDesc?xesc(it.desc):"без описания";
     var extra=[];
+    if(it.rate)extra.push("★ "+xesc(it.rate));
     if(it.shop)extra.push(xesc(it.shop));
     if(it.addr)extra.push(xesc(it.addr));
     if(it.price)extra.push(xesc(priceStr(it.price)));
@@ -755,6 +768,7 @@ function askDesc(compressed,pos,total){
     el("edPrice").value="";
     el("edShop").value="";
     el("edAddr").value="";
+    el("edRate").value="";
     fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
     el("edSheet").hidden=false;
     setTimeout(function(){el("edDesc").focus();},150);
@@ -762,7 +776,7 @@ function askDesc(compressed,pos,total){
 }
 el("edSave").onclick=function(){
   if(!pendingCur)return;
-  var r={name:el("edName").value.trim(),desc:el("edDesc").value.trim(),gid:el("edGroup").value,price:el("edPrice").value.trim(),shop:el("edShop").value.trim(),addr:el("edAddr").value.trim()};
+  var r={name:el("edName").value.trim(),desc:el("edDesc").value.trim(),gid:el("edGroup").value,price:el("edPrice").value.trim(),shop:el("edShop").value.trim(),addr:el("edAddr").value.trim(),rate:el("edRate").value.trim()};
   el("edSheet").hidden=true;
   var f=pendingCur.res;pendingCur=null;f(r);
 };
@@ -827,7 +841,7 @@ async function onFiles(files){
     if(!r)continue;
     try{
       var fullB=await bytesOf(c.full),thumbB=await bytesOf(c.thumb);
-      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,addr:r.addr,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:thumbB,full:fullB});
+      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,addr:r.addr,rate:r.rate,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:thumbB,full:fullB});
       saved++;
     }catch(e3){failed++;lastErr=String((e3&&e3.message)||e3);}
   }
@@ -863,6 +877,7 @@ function openView(id){
   el("vwPrice").value=it.price||"";
   el("vwShop").value=it.shop||"";
   el("vwAddr").value=it.addr||"";
+  el("vwRate").value=it.rate||"";
   el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
   el("viewer").hidden=false;
   document.body.style.overflow="hidden";
@@ -893,6 +908,7 @@ el("vwSave").onclick=async function(){
   curView.price=el("vwPrice").value.trim();
   curView.shop=el("vwShop").value.trim();
   curView.addr=el("vwAddr").value.trim();
+  curView.rate=el("vwRate").value.trim();
   await saveItem(curView);
   await loadAll();render();toast("Подпись сохранена");
 };
@@ -968,6 +984,7 @@ async function exportZip(list,label){
       if(it.shop)bits.push(it.shop);
       if(it.addr)bits.push(it.addr);
       if(it.price)bits.push(priceStr(it.price));
+      if(it.rate)bits.push("★ "+it.rate);
       bits.push(fmtDate(it.date));
       var line=num+". ";
       if(it.name)line+=it.name+" — ";
@@ -990,6 +1007,7 @@ async function exportDocx(list,label){
     if(it.shop)bits.push(it.shop);
     if(it.addr)bits.push(it.addr);
     if(it.price)bits.push(priceStr(it.price));
+    if(it.rate)bits.push("★ "+it.rate);
     bits.push(fmtDate(it.date));
     entries.push({group:groupName(it.gid),name:it.name||"",desc:it.desc||"",date:fmtDate(it.date),meta:bits.join(" · "),data:buf,w:it.w||1000,h:it.h||1000});
   }
@@ -1084,6 +1102,7 @@ el("exGroup").onchange=updateExInfo;
 el("exShop").onchange=updateExInfo;
 el("exMonth").onchange=updateExInfo;
 el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
+el("sortSel").onchange=function(){render();};
 
 document.querySelector("nav").onclick=function(ev){
   var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
