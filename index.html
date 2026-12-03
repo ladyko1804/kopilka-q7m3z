@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v20 -->
+<!-- версия v21 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -14,6 +14,10 @@
 :root{--bg:#f7f5f0;--card:#fff;--ink:#23211d;--muted:#8b857a;--line:#e4e0d7;--acc:#2f6d4f;--acc2:#e8f0ea;--warn:#b4553f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
+body.big .grid{grid-template-columns:1fr}
+body.big .card .ph{aspect-ratio:auto;height:44vh;max-height:44vh}
+body.big .card .t{font-size:17px}
+body.big .card .d{-webkit-line-clamp:4;font-size:14px}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
 header{padding:16px 16px 6px}
 .h1{font-size:26px;font-weight:800;letter-spacing:-.4px}
@@ -40,7 +44,7 @@ select.shop{border:1px solid var(--line);background:#fff;border-radius:999px;pad
 .chip.plus{color:var(--acc);border-style:dashed}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:110px}
 .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column}
-.card .ph{width:100%;aspect-ratio:1/1;background:#eee;object-fit:cover;display:block}
+.card .ph{width:100%;aspect-ratio:3/4;background:#fff;object-fit:contain;display:block}
 .card .tx{padding:9px 10px 11px}
 .card .t{font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .card .d{font-size:13px;line-height:1.3;color:#4a4740;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
@@ -136,6 +140,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
         <option>Серебро</option>
         <option>Бронза</option>
       </select>
+      <button class="chip" id="bigBtn" style="flex:0 0 auto;height:auto">Крупно</button>
       <select class="shop" id="shopSel" hidden></select>
     </div>
     <div class="grid" id="grid"></div>
@@ -1198,6 +1203,19 @@ el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
 el("sortSel").onchange=function(){render();};
 el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
 el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
+var bigMode=false;
+try{bigMode=localStorage.getItem("kopilka_big")==="1";}catch(e){}
+function applyBig(){
+  document.body.classList.toggle("big",bigMode);
+  var b=el("bigBtn");
+  if(b){b.className="chip"+(bigMode?" on":"");b.textContent=bigMode?"Две в ряд":"Крупно";}
+}
+el("bigBtn").onclick=function(){
+  bigMode=!bigMode;
+  try{localStorage.setItem("kopilka_big",bigMode?"1":"0");}catch(e){}
+  applyBig();
+};
+applyBig();
 
 document.querySelector("nav").onclick=function(ev){
   var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
