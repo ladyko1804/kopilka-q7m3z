@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v6 -->
+<!-- версия v7 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>Копилка — фото с описанием</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f7f5f0;--card:#fff;--ink:#23211d;--muted:#8b857a;--line:#e4e0d7;--acc:#2f6d4f;--acc2:#e8f0ea;--warn:#b4553f}
@@ -79,11 +80,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .viewer[hidden]{display:none}
 .viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;font-size:14px;opacity:.85}
 .viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
-.viewer.key .img{flex:0 0 26%}
+.viewer.key .img{flex:0 0 18%}
 .viewer.key .img img{max-height:100%}
 .viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
-.viewer .bot{background:#1c1c1c;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
-.viewer .bot textarea{width:100%;min-height:70px;border:0;border-radius:12px;padding:12px;font:16px/1.4 inherit;background:#2b2b2b;color:#fff;outline:none;resize:vertical}
+.viewer .bot{background:#1c1c1c;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-height:72%;overflow-y:auto}
+.viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:16px/1.45 inherit;background:#2b2b2b;color:#fff;outline:none;resize:none;overflow-y:auto;display:block}
 .viewer .acts{display:flex;gap:8px;margin-top:10px}
 .viewer .acts button{flex:1;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#333;color:#fff}
 .viewer .acts .del{background:#4a2118;color:#f0b4a4}
@@ -378,6 +379,11 @@ function idbPut(store,val){
     tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)};
   });
 }
+function saveItem(it){
+  var copy={};
+  for(var k in it){if(k!=="url"&&k!=="urlFull")copy[k]=it[k];}
+  return idbPut("items",copy);
+}
 function idbDel(store,key){
   return new Promise(function(res,rej){
     var tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);
@@ -417,6 +423,31 @@ function priceStr(p){
   if(/^\d+([.,]\d{1,2})?$/.test(p))return p.replace(",",".")+" ₽";
   return p;
 }
+// фото может лежать как Blob или как байты — приводим к обоим видам
+function isBlob(x){return typeof Blob!=="undefined"&&x instanceof Blob;}
+function blobOf(x){
+  if(!x)return null;
+  if(isBlob(x))return x;
+  if(x instanceof ArrayBuffer)return new Blob([x],{type:"image/jpeg"});
+  if(x&&x.buffer)return new Blob([x],{type:"image/jpeg"});
+  return null;
+}
+function sizeOf(x){
+  if(!x)return 0;
+  if(isBlob(x))return x.size||0;
+  if(x.byteLength!=null)return x.byteLength;
+  if(x.length!=null)return x.length;
+  return 0;
+}
+async function bytesOf(x){
+  if(!x)return new Uint8Array(0);
+  if(isBlob(x))return new Uint8Array(await x.arrayBuffer());
+  if(x instanceof Uint8Array)return x;
+  if(x instanceof ArrayBuffer)return new Uint8Array(x);
+  if(x.buffer)return new Uint8Array(x.buffer,x.byteOffset||0,x.byteLength||x.length);
+  return new Uint8Array(0);
+}
+var vwUrl=null;
 function toast(txt){
   var t=el("toast");t.textContent=txt;t.className="toast on";
   clearTimeout(t._h);t._h=setTimeout(function(){t.className="toast";},1800);
@@ -491,6 +522,7 @@ async function loadAll(){
   }
   groups=await idbAll("groups");
   var allItems=await idbAll("items");
+  for(var q0=0;q0<allItems.length;q0++){allItems[q0].url=null;allItems[q0].urlFull=null;}
   trash=allItems.filter(function(x){return !!x.del;}).sort(function(a,b){return (b.del||0)-(a.del||0);});
   items=allItems.filter(function(x){return !x.del;});
   groups.sort(function(a,b){return a.name.localeCompare(b.name,"ru");});
@@ -541,7 +573,8 @@ function render(){
   var out="";
   for(var j=0;j<list.length;j++){
     var it=list[j];
-    if(!it.url)it.url=URL.createObjectURL(it.thumb);
+    var tb=blobOf(it.thumb)||blobOf(it.full);
+    if(tb&&!it.url)it.url=URL.createObjectURL(tb);
     var hasName=!!(it.name&&it.name.trim());
     var hasDesc=!!(it.desc&&it.desc.trim());
     var d=hasDesc?xesc(it.desc):"без описания";
@@ -634,7 +667,7 @@ function updateExInfo(){
   if(scope==="shop"&&el("exShop").value)n=items.filter(function(x){return String(x.shop||"").trim()===el("exShop").value;}).length;
   if(scope==="month"&&el("exMonth").value)n=items.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;}).length;
   var mb=0;
-  for(var i=0;i<items.length;i++)mb+=(items[i].full&&items[i].full.size)||0;
+  for(var i=0;i<items.length;i++)mb+=sizeOf(items[i].full);
   el("exInfo").innerHTML="К выгрузке: <b>"+n+"</b> фото. В памяти телефона сейчас занято <b>"+(Math.round(mb/1048576*10)/10)+" МБ</b>. Файл появится в «Загрузках» телефона.";
 }
 
@@ -690,14 +723,14 @@ function fixVH(){
   var h=(window.visualViewport&&window.visualViewport.height)?window.visualViewport.height:window.innerHeight;
   if(h)document.documentElement.style.setProperty("--vh",Math.round(h)+"px");
 }
-function growDesc(){
-  var t=el("edDesc");
+function growTA(t,minPx,maxFrac){
   if(!t)return;
   t.style.height="auto";
   var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight||600;
-  var max=Math.max(200,Math.round(vh*0.5));
-  t.style.height=Math.min(Math.max(t.scrollHeight+6,150),max)+"px";
+  var max=Math.max(minPx+40,Math.round(vh*maxFrac));
+  t.style.height=Math.min(Math.max(t.scrollHeight+6,minPx),max)+"px";
 }
+function growDesc(){growTA(el("edDesc"),150,0.5);}
 if(window.visualViewport){
   window.visualViewport.addEventListener("resize",fixVH);
   window.visualViewport.addEventListener("scroll",fixVH);
@@ -715,6 +748,12 @@ el("edDesc").addEventListener("focus",function(){
   },280);
 });
 
+el("vwDesc").addEventListener("input",function(){growTA(el("vwDesc"),92,0.42);});
+el("vwDesc").addEventListener("focus",function(){
+  fixVH();
+  var t=this;
+  setTimeout(function(){growTA(t,92,0.42);},260);
+});
 async function onFiles(files){
   var arr=Array.prototype.slice.call(files||[]);
   if(!arr.length){toast("Фото не выбралось — нажми «+ Фото» ещё раз");return;}
@@ -733,7 +772,8 @@ async function onFiles(files){
     var r=await askDesc(c,i+1,arr.length);
     if(!r)continue;
     try{
-      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:c.thumb,full:c.full});
+      var fullB=await bytesOf(c.full),thumbB=await bytesOf(c.thumb);
+      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:thumbB,full:fullB});
       saved++;
     }catch(e3){failed++;lastErr=String((e3&&e3.message)||e3);}
   }
@@ -751,10 +791,21 @@ function openView(id){
   for(var i=0;i<items.length;i++)if(items[i].id===id)it=items[i];
   if(!it)return;
   curView=it;
-  if(!it.urlFull)it.urlFull=URL.createObjectURL(it.full);
-  el("vwImg").src=it.urlFull;
+  if(vwUrl){URL.revokeObjectURL(vwUrl);vwUrl=null;}
+  var img=el("vwImg");
+  img.dataset.stage="1";
+  img.onerror=function(){
+    if(img.dataset.stage==="2"){toast("Фото не открылось");return;}
+    img.dataset.stage="2";
+    var b2=blobOf(curView&&curView.thumb);
+    if(b2){if(vwUrl)URL.revokeObjectURL(vwUrl);vwUrl=URL.createObjectURL(b2);img.src=vwUrl;}
+  };
+  var bigB=blobOf(it.full)||blobOf(it.thumb);
+  if(bigB){vwUrl=URL.createObjectURL(bigB);img.src=vwUrl;}else{img.removeAttribute("src");}
   el("vwName").value=it.name||"";
   el("vwDesc").value=it.desc||"";
+  el("vwDesc").style.height="";
+  growTA(el("vwDesc"),92,0.42);
   el("vwPrice").value=it.price||"";
   el("vwShop").value=it.shop||"";
   el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
@@ -763,6 +814,7 @@ function openView(id){
 }
 function closeView(){
   el("viewer").hidden=true;curView=null;
+  if(vwUrl){URL.revokeObjectURL(vwUrl);vwUrl=null;}
   document.body.style.overflow="";
 }
 el("vwClose").onclick=closeView;
@@ -784,7 +836,7 @@ el("vwSave").onclick=async function(){
   curView.desc=el("vwDesc").value.trim();
   curView.price=el("vwPrice").value.trim();
   curView.shop=el("vwShop").value.trim();
-  await idbPut("items",curView);
+  await saveItem(curView);
   await loadAll();render();toast("Подпись сохранена");
 };
 el("vwGroup").onclick=async function(){
@@ -805,7 +857,7 @@ el("vwGroup").onclick=async function(){
       curView.gid=ng.id;
     }else curView.gid=found.id;
   }
-  await idbPut("items",curView);
+  await saveItem(curView);
   await loadAll();render();
   el("vwMeta").textContent=groupName(curView.gid)+" · "+fmtDate(curView.date);
   toast("Группа изменена");
@@ -814,7 +866,7 @@ el("vwDel").onclick=async function(){
   if(!curView)return;
   if(!confirm("Убрать фото в корзину?\nИз корзины его можно вернуть."))return;
   curView.del=Date.now();
-  await idbPut("items",curView);
+  await saveItem(curView);
   closeView();
   await loadAll();render();toast("В корзине — можно вернуть");
 };
@@ -853,7 +905,7 @@ async function exportZip(list,label){
     for(var j=0;j<arr.length;j++){
       var it=arr[j],num=("00"+(j+1)).slice(-2);
       var base=num+(it.name?" "+san(it.name):(it.desc?" "+san(it.desc.split("\n")[0]):(it.shop?" "+san(it.shop):"")));
-      var buf=new Uint8Array(await it.full.arrayBuffer());
+      var buf=await bytesOf(it.full);
       files.push({name:san(gn)+"/"+base+".jpg",data:buf});
       var bits=[];
       if(it.shop)bits.push(it.shop);
@@ -875,7 +927,7 @@ async function exportDocx(list,label){
   var entries=[];
   for(var i=0;i<list.length;i++){
     var it=list[i];
-    var buf=new Uint8Array(await it.full.arrayBuffer());
+    var buf=await bytesOf(it.full);
     var bits=[];
     if(it.shop)bits.push(it.shop);
     if(it.price)bits.push(priceStr(it.price));
@@ -989,7 +1041,7 @@ el("trashList").onclick=async function(ev){
   if(!it)return;
   if(act==="back"){
     delete it.del;
-    await idbPut("items",it);
+    await saveItem(it);
     await loadAll();render();toast("Вернула из корзины");
   }
   if(act==="hard"){
