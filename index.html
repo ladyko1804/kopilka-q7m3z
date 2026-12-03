@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v17 -->
+<!-- версия v18 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -38,7 +38,7 @@ select.shop{border:1px solid var(--line);background:#fff;border-radius:999px;pad
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.plus{color:var(--acc);border-style:dashed}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:110px}
 .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column}
 .card .ph{width:100%;aspect-ratio:1/1;background:#eee;object-fit:cover;display:block}
 .card .tx{padding:9px 10px 11px}
@@ -118,6 +118,13 @@ nav button.on{color:var(--acc);background:var(--acc2)}
         <option value="medal">Сначала с медалями</option>
         <option value="rate">Сначала с высоким рейтингом</option>
         <option value="price">Сначала дешёвые</option>
+      </select>
+      <select class="shop" id="kindSel">
+        <option value="">Все типы</option>
+        <option>Белое</option>
+        <option>Красное</option>
+        <option>Розовое</option>
+        <option>Игристое</option>
       </select>
       <select class="shop" id="medalSel">
         <option value="">Все медали</option>
@@ -444,7 +451,7 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",query="",tab="feed";
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",query="",tab="feed";
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -668,6 +675,7 @@ function render(){
     if(filterGid!=="__all"&&x.gid!==filterGid)return false;
     if(filterShop&&String(x.shop||"").trim()!==filterShop)return false;
     if(filterMedal&&x.medal!==filterMedal)return false;
+    if(filterKind&&x.kind!==filterKind)return false;
     if(query){
       var hay=(String(x.name||"")+" "+String(x.desc||"")+" "+String(x.shop||"")+" "+String(x.addr||"")+" "+String(x.price||"")+" "+String(x.rate||"")+" "+xline(x)+" "+String(x.awards||"")+" "+String(x.pair||"")).toLowerCase();
       if(hay.indexOf(query)<0)return false;
@@ -1178,6 +1186,7 @@ el("exMonth").onchange=updateExInfo;
 el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
 el("sortSel").onchange=function(){render();};
 el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
+el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
 
 document.querySelector("nav").onclick=function(ev){
   var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
