@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v5 -->
+<!-- версия v6 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -65,20 +65,22 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .big{width:100%;padding:16px;font-size:17px}
 .muted{color:var(--muted);font-size:13px;line-height:1.45;margin-top:10px}
 .muted b{color:var(--ink)}
-.sheet{position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;height:var(--vh,100%)}
 .sheet[hidden]{display:none}
-.panel{background:var(--bg);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+.panel{background:var(--bg);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));height:100%;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .panel h3{margin:2px 0 12px;font-size:17px}
-.panel textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.4 inherit;resize:vertical;background:#fff;outline:none}
+.panel textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.45 inherit;resize:none;background:#fff;outline:none;overflow-y:auto;display:block}
 .panel textarea:focus{border-color:var(--acc)}
-.pv{width:100%;max-height:38vh;object-fit:contain;background:#000;border-radius:12px;display:block;margin-bottom:12px}
-.panel .row{display:flex;gap:8px;margin-top:10px}
+.pv{width:100%;max-height:30vh;object-fit:contain;background:#000;border-radius:12px;display:block;margin-bottom:10px}
+.panel .row{display:flex;gap:8px;margin-top:10px;position:sticky;bottom:-14px;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:2}
 .panel .row .btn{flex:1}
 .panel .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
 .viewer{position:fixed;inset:0;background:#111;z-index:60;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
 .viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;font-size:14px;opacity:.85}
 .viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+.viewer.key .img{flex:0 0 26%}
+.viewer.key .img img{max-height:100%}
 .viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
 .viewer .bot{background:#1c1c1c;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
 .viewer .bot textarea{width:100%;min-height:70px;border:0;border-radius:12px;padding:12px;font:16px/1.4 inherit;background:#2b2b2b;color:#fff;outline:none;resize:vertical}
@@ -663,6 +665,7 @@ function askDesc(compressed,pos,total){
     el("edPrev").src=URL.createObjectURL(compressed.full);
     el("edName").value="";
     el("edDesc").value="";
+    el("edDesc").style.height="";
     el("edPrice").value="";
     el("edShop").value="";
     fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
@@ -681,6 +684,36 @@ el("edSkip").onclick=function(){
   if(!pendingCur)return;
   var f=pendingCur.res;pendingCur=null;f(null);
 };
+
+// высота окна с учётом клавиатуры и рост поля описания
+function fixVH(){
+  var h=(window.visualViewport&&window.visualViewport.height)?window.visualViewport.height:window.innerHeight;
+  if(h)document.documentElement.style.setProperty("--vh",Math.round(h)+"px");
+}
+function growDesc(){
+  var t=el("edDesc");
+  if(!t)return;
+  t.style.height="auto";
+  var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight||600;
+  var max=Math.max(200,Math.round(vh*0.5));
+  t.style.height=Math.min(Math.max(t.scrollHeight+6,150),max)+"px";
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",fixVH);
+  window.visualViewport.addEventListener("scroll",fixVH);
+}
+window.addEventListener("resize",fixVH);
+window.addEventListener("orientationchange",function(){setTimeout(fixVH,300);});
+fixVH();
+el("edDesc").addEventListener("input",growDesc);
+el("edDesc").addEventListener("focus",function(){
+  fixVH();
+  var t=this;
+  setTimeout(function(){
+    growDesc();
+    if(t.scrollIntoView)try{t.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){t.scrollIntoView();}
+  },280);
+});
 
 async function onFiles(files){
   var arr=Array.prototype.slice.call(files||[]);
@@ -733,6 +766,18 @@ function closeView(){
   document.body.style.overflow="";
 }
 el("vwClose").onclick=closeView;
+// чтобы клавиатура не съедала поле: на время ввода фото сжимается
+["vwName","vwDesc","vwPrice","vwShop"].forEach(function(id){
+  var node=el(id);
+  if(!node)return;
+  node.addEventListener("focus",function(){el("viewer").className="viewer key";fixVH();});
+  node.addEventListener("blur",function(){
+    setTimeout(function(){
+      var a=document.activeElement;
+      if(!a||!a.closest||!a.closest(".bot"))el("viewer").className="viewer";
+    },150);
+  });
+});
 el("vwSave").onclick=async function(){
   if(!curView)return;
   curView.name=el("vwName").value.trim();
