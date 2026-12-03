@@ -2,7 +2,7 @@
  "items": [
   {
    "id": "wine-marlindo-01",
-   "upd": "20261203234001",
+   "upd": "20261204013001",
    "img": "inbox/wine-marlindo-01.jpg",
    "name": "Mar Lindo Atlantic Wines",
    "desc": "Сухое, свежее, яркая кислотность, лёгкое «морское» послевкусие. Ноты тропических фруктов, грейпфрута, цитруса. 0,75 л.",
@@ -21,11 +21,11 @@
    "awards": "Vivino 3,9 из 5 (800+ оценок), топ-5% вин мира. Винодел Диогу Лопеш — «Винодел года 2022» (Grandes Escolhas)",
    "pair": "Морепродукты, рыба, суши, лёгкие салаты",
    "abv": "",
-   "medal": "Бронза"
+   "medal": ""
   },
   {
    "id": "das-ist-gewurz-02",
-   "upd": "20261203234002",
+   "upd": "20261204013002",
    "img": "inbox/das-ist-gewurz-02.jpg",
    "name": "Das Ist Gewürztraminer",
    "kind": "Белое",
@@ -44,11 +44,11 @@
    "w": 413,
    "h": 1600,
    "abv": "10%",
-   "medal": "Серебро"
+   "medal": "Золото"
   },
   {
    "id": "heninger-gruner-03",
-   "upd": "20261203234003",
+   "upd": "20261204013003",
    "name": "Heninger Grüner Veltliner",
    "kind": "Белое",
    "sweet": "Сухое",
@@ -67,11 +67,11 @@
    "w": 709,
    "h": 1600,
    "abv": "12,3%",
-   "medal": "Золото"
+   "medal": "Серебро"
   },
   {
    "id": "heninger-riesling-04",
-   "upd": "20261203234004",
+   "upd": "20261204013004",
    "name": "Heninger Riesling",
    "kind": "Белое",
    "sweet": "Сухое",
@@ -94,7 +94,7 @@
   },
   {
    "id": "cava-montecasino-05",
-   "upd": "20261203234005",
+   "upd": "20261204013005",
    "img": "inbox/cava-05.jpg",
    "name": "Montecasino Cava Rosé Brut",
    "kind": "Игристое",
@@ -117,7 +117,7 @@
   },
   {
    "id": "cava-brut-06",
-   "upd": "20261203235500",
+   "upd": "20261204013006",
    "img": "inbox/cava-brut-06.jpg",
    "name": "Montecasino Cava Brut",
    "kind": "Игристое",
@@ -125,7 +125,7 @@
    "country": "Испания, Каталония",
    "grape": "Макабео, Шарелло, Парельяда",
    "abv": "11,5%",
-   "medal": "",
+   "medal": "Бронза",
    "rate": "3,7",
    "price": "899,99",
    "awards": "Vivino 3,7 — 70 отзывов. Медалей Decanter/IWC именно за эту бутылку нет: честный супермаркет-вариант, не конкурсный победитель.",
@@ -140,7 +140,7 @@
   },
   {
    "id": "mucho-mas-07",
-   "upd": "20261204001000",
+   "upd": "20261204013007",
    "img": "inbox/mucho-mas-07.jpg",
    "name": "Mucho Más",
    "kind": "Красное",
@@ -151,7 +151,7 @@
    "medal": "Золото",
    "rate": "4,2",
    "price": "",
-   "awards": "Золото Berliner Wine Trophy (2022, 2023), золото AWC Vienna, золото Gilbert & Gaillard — медали именно за эту линейку. Vivino 4,2 при 73 000+ отзывах.",
+   "awards": "Золото Berliner Wein Trophy (2022, 2023), золото AWC Vienna, золото Gilbert & Gaillard. Vivino 4,2 при 73 000+ отзывов.",
    "pair": "Мягкое красное к мясу, сыру, пасте; хорошо и само по себе, без еды",
    "desc": "Мягкое, фруктовое, не кислое и не вяжет. Ноты ежевики, ванили, специй. Производитель — Félix Solís. 0,75 л.",
    "shop": "Магнит",
@@ -163,7 +163,7 @@
   },
   {
    "id": "papo-amarelo-08",
-   "upd": "20261204010000",
+   "upd": "20261204013008",
    "img": "inbox/papo-amarelo-08.jpg",
    "name": "Papo Amarelo Reserva",
    "kind": "Красное",
@@ -171,10 +171,10 @@
    "country": "Португалия, Пенинсула де Сетубал",
    "grape": "Каштелан, Сира, Арагонеш, Каберне Совиньон",
    "abv": "13%",
-   "medal": "",
-   "rate": "4,7",
+   "medal": "Серебро",
+   "rate": "3,8",
    "price": "899,99",
-   "awards": "Линейка Reserva берёт медали: Berliner Wine Trophy, Portugal Wine Trophy. На сайте Магнита — 4,7 (45 отзывов).",
+   "awards": "Золото Portugal Wine Trophy 2019; медали Concours Mondial de Bruxelles и Vinalies Internationales; линейка берёт Berliner Wine Trophy. Vivino ≈3,8, в Магните 4,7 (45 отзывов).",
    "pair": "Плотное красное к стейку, мясу, дичи, выдержанным сырам",
    "desc": "Плотное, «взрослое» вино, выдержка в дубе. Ноты красных фруктов, ягодного джема, мягкое тушёных-фруктовое послевкусие. Adega de Pegões. 0,75 л. Крепость 13%.",
    "shop": "Магнит",
