@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v1 -->
+<!-- версия v3 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -22,6 +22,12 @@ section[hidden]{display:none}
 .searchrow{display:flex;gap:8px;margin:10px 0 8px;align-items:stretch}
 .searchrow input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
 .searchrow input:focus{border-color:var(--acc)}
+.two{display:flex;gap:8px}
+.two input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;outline:none}
+.two input:focus{border-color:var(--acc)}
+select.shop{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--ink);flex:1;min-width:0;max-width:100%}
+.shoprow{display:flex;gap:8px;margin:0 0 8px}
+.shoprow select{width:100%}
 .btn{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:700;white-space:nowrap}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.small{padding:8px 12px;font-size:14px;border-radius:11px}
@@ -96,6 +102,9 @@ nav button.on{color:var(--acc);background:var(--acc2)}
       <button class="btn" id="addBtn">+ Фото</button>
     </div>
     <div class="chips" id="chips"></div>
+    <div class="shoprow" id="shopRow" hidden>
+      <select class="shop" id="shopSel"></select>
+    </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="feedEmpty">Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.</div>
   </section>
@@ -112,9 +121,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
       <select id="exScope">
         <option value="all">Все фото</option>
         <option value="group">Только одна группа</option>
+        <option value="shop">Только один магазин</option>
         <option value="month">Только один месяц</option>
       </select>
       <select id="exGroup" hidden></select>
+      <select id="exShop" hidden></select>
       <select id="exMonth" hidden></select>
 
       <label style="margin-top:14px">В каком виде</label>
@@ -147,6 +158,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
     <textarea id="edDesc" placeholder="Например: вино Prio, сухое красное, понравилось — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
     <div class="lbl">Группа</div>
     <select id="edGroup" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff"></select>
+    <div class="lbl">Цена и магазин — не обязательно</div>
+    <div class="two">
+      <input id="edPrice" inputmode="decimal" placeholder="Цена, ₽">
+      <input id="edShop" placeholder="Магазин">
+    </div>
     <div class="row">
       <button class="btn ghost" id="edSkip">Пропустить</button>
       <button class="btn" id="edSave">Сохранить</button>
@@ -162,6 +178,10 @@ nav button.on{color:var(--acc);background:var(--acc2)}
   <div class="img"><img id="vwImg" alt=""></div>
   <div class="bot">
     <textarea id="vwDesc" placeholder="Описание"></textarea>
+    <div class="two" style="margin-top:8px">
+      <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#2b2b2b;border:0;color:#fff">
+      <input id="vwShop" placeholder="Магазин" style="background:#2b2b2b;border:0;color:#fff">
+    </div>
     <div class="acts">
       <button id="vwGroup">Группа</button>
       <button id="vwSave">Сохранить</button>
@@ -264,7 +284,7 @@ function buildDocxBlob(entries){
     rels+="<Relationship Id=\"rId"+n+"\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/"+name+"\"/>";
     body+=wPic("rId"+n,n,e.w||1000,e.h||1000);
     body+=wP(e.desc||"(без описания)",{size:24});
-    body+=wP(e.date||"",{size:18,color:"8B857A"});
+    body+=wP(e.meta||e.date||"",{size:18,color:"8B857A"});
   }
   if(!entries.length)body+=wP("Пусто",{});
   body+="<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/></w:sectPr>";
@@ -351,7 +371,7 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],filterGid="__all",query="",tab="feed";
+var groups=[],items=[],filterGid="__all",filterShop="",query="",tab="feed";
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -370,6 +390,12 @@ function san(s){
 function groupName(gid){
   for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].name;
   return "Без группы";
+}
+function priceStr(p){
+  p=String(p==null?"":p).trim();
+  if(!p)return "";
+  if(/^\d+([.,]\d{1,2})?$/.test(p))return p.replace(",",".")+" ₽";
+  return p;
 }
 function toast(txt){
   var t=el("toast");t.textContent=txt;t.className="toast on";
@@ -403,6 +429,12 @@ function imgEl(file){
     im.src=u;
   });
 }
+function dataUrlBlob(u){
+  var parts=u.split(","),mime=parts[0].match(/:(.*?);/)[1];
+  var bin=atob(parts[1]),n=bin.length,u8=new Uint8Array(n);
+  for(var i=0;i<n;i++)u8[i]=bin.charCodeAt(i);
+  return new Blob([u8],{type:mime});
+}
 function drawTo(bmp,maxSide,q){
   return new Promise(function(res,rej){
     var w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
@@ -412,6 +444,12 @@ function drawTo(bmp,maxSide,q){
     var ctx=c.getContext("2d");
     ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);
     ctx.drawImage(bmp,0,0,cw,ch);
+    if(!c.toBlob){
+      try{
+        var d=c.toDataURL("image/jpeg",q);
+        return res({blob:dataUrlBlob(d),w:cw,h:ch});
+      }catch(e){return rej(e);}
+    }
     c.toBlob(function(b){
       if(!b)return rej(new Error("no blob"));
       res({blob:b,w:cw,h:ch});
@@ -453,10 +491,28 @@ function render(){
   h+='<button class="chip plus" data-g="__new">+ группа</button>';
   chips.innerHTML=h;
 
+  // магазины (фильтр)
+  var shops={};
+  for(var s0=0;s0<items.length;s0++){
+    var sh=String(items[s0].shop||"").trim();
+    if(sh)shops[sh]=(shops[sh]||0)+1;
+  }
+  var shopKeys=Object.keys(shops).sort(function(a,b){return a.localeCompare(b,"ru");});
+  if(filterShop&&!shops[filterShop])filterShop="";
+  var ss=el("shopSel");
+  var ssh='<option value="">Все магазины · '+items.length+'</option>';
+  for(var s1=0;s1<shopKeys.length;s1++)ssh+='<option value="'+xesc(shopKeys[s1])+'">'+xesc(shopKeys[s1])+' · '+shops[shopKeys[s1]]+'</option>';
+  ss.innerHTML=ssh;ss.value=filterShop;
+  el("shopRow").hidden=shopKeys.length===0;
+
   // лента
   var list=items.filter(function(x){
     if(filterGid!=="__all"&&x.gid!==filterGid)return false;
-    if(query&&String(x.desc||"").toLowerCase().indexOf(query)<0)return false;
+    if(filterShop&&String(x.shop||"").trim()!==filterShop)return false;
+    if(query){
+      var hay=(String(x.desc||"")+" "+String(x.shop||"")+" "+String(x.price||"")).toLowerCase();
+      if(hay.indexOf(query)<0)return false;
+    }
     return true;
   });
   var grid=el("grid");
@@ -465,9 +521,13 @@ function render(){
     var it=list[j];
     if(!it.url)it.url=URL.createObjectURL(it.thumb);
     var d=it.desc?xesc(it.desc):"без описания";
+    var extra=[];
+    if(it.shop)extra.push(xesc(it.shop));
+    if(it.price)extra.push(xesc(priceStr(it.price)));
     out+='<div class="card" data-id="'+it.id+'">'
       +'<img class="ph" loading="lazy" src="'+it.url+'" alt="">'
       +'<div class="tx"><div class="d'+(it.desc?"":" none")+'">'+d+'</div>'
+      +(extra.length?'<div class="m"><span>'+extra.join(" · ")+'</span></div>':'')
       +'<div class="m"><b>'+xesc(groupName(it.gid))+'</b><span>'+fmtDate(it.date)+'</span></div></div></div>';
   }
   grid.innerHTML=out;
@@ -496,6 +556,11 @@ function render(){
   for(var p2=0;p2<groups.length;p2++)egh+='<option value="'+groups[p2].id+'">'+xesc(groups[p2].name)+'</option>';
   eg.innerHTML=egh;
 
+  var es=el("exShop");
+  var esh='<option value="">— выбери магазин —</option>';
+  for(var p3=0;p3<shopKeys.length;p3++)esh+='<option value="'+xesc(shopKeys[p3])+'">'+xesc(shopKeys[p3])+' · '+shops[shopKeys[p3]]+'</option>';
+  es.innerHTML=esh;
+
   var months={};
   for(var q=0;q<items.length;q++){var mm=items[q].date.slice(0,7);months[mm]=(months[mm]||0)+1;}
   var keys=Object.keys(months).sort().reverse();
@@ -517,9 +582,11 @@ function monthName(ym){
 function updateExInfo(){
   var scope=el("exScope").value;
   el("exGroup").hidden=scope!=="group";
+  el("exShop").hidden=scope!=="shop";
   el("exMonth").hidden=scope!=="month";
   var n=items.length;
   if(scope==="group"&&el("exGroup").value)n=items.filter(function(x){return x.gid===el("exGroup").value;}).length;
+  if(scope==="shop"&&el("exShop").value)n=items.filter(function(x){return String(x.shop||"").trim()===el("exShop").value;}).length;
   if(scope==="month"&&el("exMonth").value)n=items.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;}).length;
   var mb=0;
   for(var i=0;i<items.length;i++)mb+=(items[i].full&&items[i].full.size)||0;
@@ -552,6 +619,8 @@ function askDesc(compressed,pos,total){
     el("edTitle").textContent=total>1?("Фото "+pos+" из "+total):"Новое фото";
     el("edPrev").src=URL.createObjectURL(compressed.full);
     el("edDesc").value="";
+    el("edPrice").value="";
+    el("edShop").value="";
     fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
     el("edSheet").hidden=false;
     setTimeout(function(){el("edDesc").focus();},150);
@@ -559,7 +628,7 @@ function askDesc(compressed,pos,total){
 }
 el("edSave").onclick=function(){
   if(!pendingCur)return;
-  var r={desc:el("edDesc").value.trim(),gid:el("edGroup").value};
+  var r={desc:el("edDesc").value.trim(),gid:el("edGroup").value,price:el("edPrice").value.trim(),shop:el("edShop").value.trim()};
   el("edSheet").hidden=true;
   var f=pendingCur.res;pendingCur=null;f(r);
 };
@@ -571,20 +640,31 @@ el("edSkip").onclick=function(){
 
 async function onFiles(files){
   var arr=Array.prototype.slice.call(files||[]);
-  if(!arr.length)return;
-  var saved=0;
+  if(!arr.length){toast("Фото не выбралось — нажми «+ Фото» ещё раз");return;}
+  var saved=0,failed=0,lastErr="";
   for(var i=0;i<arr.length;i++){
-    var c;
+    var c=null;
     try{c=await compress(arr[i]);}
-    catch(e){toast("Не смогла открыть "+arr[i].name);continue;}
+    catch(e){
+      // не смогли пережать — сохраняем как есть, лишь бы фото попало в копилку
+      try{
+        c={thumb:arr[i],full:arr[i],w:1200,h:900};
+        if(!arr[i].type||arr[i].type.indexOf("image/")!==0){throw new Error("это не картинка");}
+      }catch(e2){failed++;lastErr=String((e2&&e2.message)||e2);c=null;}
+    }
+    if(!c)continue;
     var r=await askDesc(c,i+1,arr.length);
     if(!r)continue;
-    await idbPut("items",{id:uid(),gid:r.gid,desc:r.desc,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:c.thumb,full:c.full});
-    saved++;
+    try{
+      await idbPut("items",{id:uid(),gid:r.gid,desc:r.desc,price:r.price,shop:r.shop,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:c.thumb,full:c.full});
+      saved++;
+    }catch(e3){failed++;lastErr=String((e3&&e3.message)||e3);}
   }
   if(saved){
     await loadAll();render();
     toast(saved===1?"Сохранено":"Сохранено: "+saved);
+  }else if(failed){
+    alert("Не получилось сохранить фото: "+lastErr+"\nПопробуй ещё раз или выбери другой снимок.");
   }
 }
 
@@ -597,6 +677,8 @@ function openView(id){
   if(!it.urlFull)it.urlFull=URL.createObjectURL(it.full);
   el("vwImg").src=it.urlFull;
   el("vwDesc").value=it.desc||"";
+  el("vwPrice").value=it.price||"";
+  el("vwShop").value=it.shop||"";
   el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
   el("viewer").hidden=false;
   document.body.style.overflow="hidden";
@@ -609,6 +691,8 @@ el("vwClose").onclick=closeView;
 el("vwSave").onclick=async function(){
   if(!curView)return;
   curView.desc=el("vwDesc").value.trim();
+  curView.price=el("vwPrice").value.trim();
+  curView.shop=el("vwShop").value.trim();
   await idbPut("items",curView);
   await loadAll();render();toast("Подпись сохранена");
 };
@@ -650,6 +734,9 @@ function pickList(scope){
   if(scope==="group"&&el("exGroup").value){
     list=list.filter(function(x){return x.gid===el("exGroup").value;});
   }
+  if(scope==="shop"&&el("exShop").value){
+    list=list.filter(function(x){return String(x.shop||"").trim()===el("exShop").value;});
+  }
   if(scope==="month"&&el("exMonth").value){
     list=list.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;});
   }
@@ -674,10 +761,14 @@ async function exportZip(list,label){
     var gn=order[k],arr=byGroup[gn],lines=[];
     for(var j=0;j<arr.length;j++){
       var it=arr[j],num=("00"+(j+1)).slice(-2);
-      var base=num+(it.desc?" "+san(it.desc.split("\n")[0]):"");
+      var base=num+(it.desc?" "+san(it.desc.split("\n")[0]):(it.shop?" "+san(it.shop):""));
       var buf=new Uint8Array(await it.full.arrayBuffer());
       files.push({name:san(gn)+"/"+base+".jpg",data:buf});
-      lines.push(num+". "+(it.desc||"(без описания)").replace(/\n/g," ")+" — "+fmtDate(it.date));
+      var bits=[];
+      if(it.shop)bits.push(it.shop);
+      if(it.price)bits.push(priceStr(it.price));
+      bits.push(fmtDate(it.date));
+      lines.push(num+". "+(it.desc||"(без описания)").replace(/\n/g," ")+" — "+bits.join(", "));
     }
     files.push({name:san(gn)+"/описания.txt",data:enc.encode(gn+"\n\n"+lines.join("\n")+"\n")});
   }
@@ -691,7 +782,11 @@ async function exportDocx(list,label){
   for(var i=0;i<list.length;i++){
     var it=list[i];
     var buf=new Uint8Array(await it.full.arrayBuffer());
-    entries.push({group:groupName(it.gid),desc:it.desc||"",date:fmtDate(it.date),data:buf,w:it.w||1000,h:it.h||1000});
+    var bits=[];
+    if(it.shop)bits.push(it.shop);
+    if(it.price)bits.push(priceStr(it.price));
+    bits.push(fmtDate(it.date));
+    entries.push({group:groupName(it.gid),desc:it.desc||"",date:fmtDate(it.date),meta:bits.join(" · "),data:buf,w:it.w||1000,h:it.h||1000});
   }
   download(buildDocxBlob(entries),"Копилка_"+san(label)+"_"+todayStr()+".docx");
 }
@@ -703,6 +798,7 @@ el("exGo").onclick=async function(){
   if(!list.length){alert("Под эти условия фото нет.");return;}
   var label="все";
   if(scope==="group")label=groupName(el("exGroup").value);
+  if(scope==="shop")label=el("exShop").value||"магазин";
   if(scope==="month")label=monthName(el("exMonth").value);
   busy(true,"Собираю файл… "+list.length+" фото");
   try{
@@ -769,16 +865,20 @@ el("q").oninput=function(){
 el("addBtn").onclick=function(){el("fileIn").click();};
 el("fab").onclick=function(){el("fileIn").click();};
 el("fileIn").onchange=function(e){
-  var f=e.target.files;e.target.value="";
-  onFiles(f);
+  var arr=Array.prototype.slice.call((e.target.files)||[]);
+  try{e.target.value="";}catch(err){}
+  onFiles(arr);
 };
 el("camIn").onchange=function(e){
-  var f=e.target.files;e.target.value="";
-  onFiles(f);
+  var arr=Array.prototype.slice.call((e.target.files)||[]);
+  try{e.target.value="";}catch(err){}
+  onFiles(arr);
 };
 el("exScope").onchange=updateExInfo;
 el("exGroup").onchange=updateExInfo;
+el("exShop").onchange=updateExInfo;
 el("exMonth").onchange=updateExInfo;
+el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
 
 document.querySelector("nav").onclick=function(ev){
   var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
