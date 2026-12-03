@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v3 -->
+<!-- версия v4 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -113,6 +113,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
     <div class="glist" id="glist"></div>
     <button class="btn big" id="newGroup">+ Новая группа</button>
     <div class="muted">Группы — это полки: «Вино», «Косметика», «Дом», «Подарки». В выгрузке каждая группа станет отдельной папкой.</div>
+    <div id="trashWrap" hidden style="margin-top:18px">
+      <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px">Корзина · <span id="trashCount">0</span></div>
+      <div class="muted" style="margin:0 0 10px">Удалённое лежит здесь и не пропадает. Можно вернуть.</div>
+      <div class="glist" id="trashList"></div>
+    </div>
   </section>
 
   <section id="tab-export" hidden>
@@ -136,7 +141,13 @@ nav button.on{color:var(--acc);background:var(--acc2)}
     </div>
     <button class="btn big" id="exGo">Скачать файл</button>
     <div class="muted" id="exInfo"></div>
-    <div class="muted" style="margin-top:14px"><b>Как хранится.</b> Фото лежат в памяти этого телефона, а не в интернете. Поэтому раз в месяц делай выгрузку — это и есть твоя копия на память. Скачанный файл не пропадёт, даже если приложение удалить.</div>
+    <div class="sec" style="margin-top:14px">
+      <label>Защита</label>
+      <div id="persistInfo" style="font-size:14px;line-height:1.45">Проверяю…</div>
+      <button class="btn ghost" id="persistBtn" style="width:100%;margin-top:10px" hidden>Защитить хранилище</button>
+    </div>
+    <div class="muted" style="margin-top:14px"><b>Как это работает.</b> Фото лежат в памяти этого телефона, а не в интернете: так они быстрее и никуда не уходят. Защита от автоматической очистки включается один раз. Но стереть их может ты сама — «очистка данных» браузера, удаление приложения, сброс телефона. Поэтому раз в месяц делай выгрузку и держи файл не только в телефоне (в облаке, в Telegram «Избранное», на флешке) — это единственная копия, которая переживёт и поломку, и новый телефон.</div>
+    <div class="muted" style="margin-top:10px"><b>Важно:</b> открывай приложение только через иконку на экране. Если открыть адрес в другом браузере — там будет пусто, это не потеря, а другое хранилище.</div>
   </section>
 </main>
 
@@ -371,7 +382,7 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],filterGid="__all",filterShop="",query="",tab="feed";
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",query="",tab="feed";
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -470,7 +481,9 @@ async function loadAll(){
     if(items[i].urlFull){URL.revokeObjectURL(items[i].urlFull);items[i].urlFull=null;}
   }
   groups=await idbAll("groups");
-  items=await idbAll("items");
+  var allItems=await idbAll("items");
+  trash=allItems.filter(function(x){return !!x.del;}).sort(function(a,b){return (b.del||0)-(a.del||0);});
+  items=allItems.filter(function(x){return !x.del;});
   groups.sort(function(a,b){return a.name.localeCompare(b.name,"ru");});
   items.sort(function(a,b){
     if(a.date!==b.date)return a.date<b.date?1:-1;
@@ -549,6 +562,25 @@ function render(){
       +'<button class="iconbtn" data-act="del">✕</button></div>';
   }
   gl.innerHTML=gh;
+
+  // корзина
+  var tw=el("trashWrap");
+  if(trash.length){
+    tw.hidden=false;
+    el("trashCount").textContent=trash.length;
+    var th="";
+    for(var t0=0;t0<trash.length;t0++){
+      var ti=trash[t0];
+      var tlabel=ti.desc||ti.shop||"без описания";
+      th+='<div class="grow" data-tid="'+ti.id+'"><div class="nm" style="font-weight:600">'+xesc(tlabel)+'</div>'
+        +'<button class="btn ghost small" data-act="back">Вернуть</button>'
+        +'<button class="iconbtn" data-act="hard">✕</button></div>';
+    }
+    el("trashList").innerHTML=th;
+  }else{
+    tw.hidden=true;
+    el("trashList").innerHTML="";
+  }
 
   // селекты экспорта
   var eg=el("exGroup");
@@ -721,11 +753,11 @@ el("vwGroup").onclick=async function(){
 };
 el("vwDel").onclick=async function(){
   if(!curView)return;
-  if(!confirm("Удалить это фото совсем?"))return;
-  var id=curView.id;
-  await idbDel("items",id);
+  if(!confirm("Убрать фото в корзину?\nИз корзины его можно вернуть."))return;
+  curView.del=Date.now();
+  await idbPut("items",curView);
   closeView();
-  await loadAll();render();toast("Удалено");
+  await loadAll();render();toast("В корзине — можно вернуть");
 };
 
 // ---------- экспорт ----------
@@ -885,6 +917,57 @@ document.querySelector("nav").onclick=function(ev){
   if(b)setTab(b.getAttribute("data-tab"));
 };
 
+el("trashList").onclick=async function(ev){
+  var row=ev.target.closest?ev.target.closest(".grow"):null;
+  if(!row)return;
+  var act=ev.target.getAttribute("data-act");
+  var tid=row.getAttribute("data-tid");
+  var it=null;
+  for(var i=0;i<trash.length;i++)if(trash[i].id===tid)it=trash[i];
+  if(!it)return;
+  if(act==="back"){
+    delete it.del;
+    await idbPut("items",it);
+    await loadAll();render();toast("Вернула из корзины");
+  }
+  if(act==="hard"){
+    if(!confirm("Удалить навсегда? Восстановить будет нельзя."))return;
+    await idbDel("items",tid);
+    await loadAll();render();toast("Удалено навсегда");
+  }
+};
+
+// ---------- защита хранилища ----------
+async function checkPersist(){
+  var info=el("persistInfo"),btn=el("persistBtn");
+  if(!info)return;
+  if(!(navigator.storage&&navigator.storage.persisted)){
+    info.innerHTML="Этот браузер не умеет защищать хранилище. Фото будут жить, пока ты сама не почистишь данные браузера.";
+    btn.hidden=true;return;
+  }
+  var ok=false;
+  try{ok=await navigator.storage.persisted();}catch(e){}
+  if(ok){
+    info.innerHTML="<b>Защищено.</b> Браузер не удалит фото сам, даже если на телефоне кончится место.";
+    btn.hidden=true;
+  }else{
+    info.innerHTML="<b>Пока не защищено.</b> Браузер может стереть фото, если ему не хватит места.";
+    btn.hidden=false;
+  }
+  try{
+    if(navigator.storage.estimate){
+      var est=await navigator.storage.estimate();
+      if(est&&est.quota)info.innerHTML+="<br>Всего под фото доступно около "+Math.round(est.quota/1048576)+" МБ.";
+    }
+  }catch(e){}
+}
+el("persistBtn").onclick=async function(){
+  try{await navigator.storage.persist();}catch(e){}
+  await checkPersist();
+  var ok=false;try{ok=await navigator.storage.persisted();}catch(e){}
+  toast(ok?"Хранилище защищено":"Браузер не дал защиту — попробуй после установки иконкой");
+};
+
 // ---------- старт ----------
 (async function(){
   try{
@@ -899,6 +982,7 @@ document.querySelector("nav").onclick=function(ev){
   }
   render();
   setTab("feed");
+  checkPersist();
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(function(){});
   }
