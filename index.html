@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- версия v1 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f5f0">
+<title>Копилка — фото с описанием</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#23211d;--muted:#8b857a;--line:#e4e0d7;--acc:#2f6d4f;--acc2:#e8f0ea;--warn:#b4553f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
+header{padding:16px 16px 6px}
+.h1{font-size:26px;font-weight:800;letter-spacing:-.4px}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+main{padding:0 12px}
+section[hidden]{display:none}
+.searchrow{display:flex;gap:8px;margin:10px 0 8px;align-items:stretch}
+.searchrow input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
+.searchrow input:focus{border-color:var(--acc)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:700;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:11px}
+.btn.red{background:#fff;color:var(--warn);border:1px solid #e8cfc7}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.plus{color:var(--acc);border-style:dashed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:14px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.card .ph{width:100%;aspect-ratio:1/1;background:#eee;object-fit:cover;display:block}
+.card .tx{padding:9px 10px 11px}
+.card .d{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.card .m{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:6px;align-items:center}
+.card .m b{font-weight:600;color:var(--acc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .d.none{color:var(--muted);font-style:italic}
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:36px 20px;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
+nav button{flex:1;border:0;background:none;padding:9px 4px;font-size:13px;font-weight:600;color:var(--muted);border-radius:12px}
+nav button.on{color:var(--acc);background:var(--acc2)}
+.fab{position:fixed;right:16px;bottom:96px;z-index:31;border:0;background:var(--acc);color:#fff;border-radius:50%;width:58px;height:58px;font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(47,109,79,.35)}
+.glist{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
+.grow{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
+.grow .nm{flex:1;font-weight:700;font-size:16px;word-break:break-word}
+.grow .cnt{font-size:13px;color:var(--muted)}
+.iconbtn{border:0;background:none;font-size:18px;padding:6px 8px;color:var(--muted)}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.sec label{display:block;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.sec select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;margin-bottom:8px;color:var(--ink)}
+.sec select[hidden]{display:none}
+.big{width:100%;padding:16px;font-size:17px}
+.muted{color:var(--muted);font-size:13px;line-height:1.45;margin-top:10px}
+.muted b{color:var(--ink)}
+.sheet{position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+.panel h3{margin:2px 0 12px;font-size:17px}
+.panel textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.4 inherit;resize:vertical;background:#fff;outline:none}
+.panel textarea:focus{border-color:var(--acc)}
+.pv{width:100%;max-height:38vh;object-fit:contain;background:#000;border-radius:12px;display:block;margin-bottom:12px}
+.panel .row{display:flex;gap:8px;margin-top:10px}
+.panel .row .btn{flex:1}
+.panel .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.viewer{position:fixed;inset:0;background:#111;z-index:60;display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;font-size:14px;opacity:.85}
+.viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+.viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .bot{background:#1c1c1c;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+.viewer .bot textarea{width:100%;min-height:70px;border:0;border-radius:12px;padding:12px;font:16px/1.4 inherit;background:#2b2b2b;color:#fff;outline:none;resize:vertical}
+.viewer .acts{display:flex;gap:8px;margin-top:10px}
+.viewer .acts button{flex:1;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#333;color:#fff}
+.viewer .acts .del{background:#4a2118;color:#f0b4a4}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#23211d;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:.95}
+.busy{position:fixed;inset:0;background:rgba(247,245,240,.9);z-index:70;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--acc)}
+.busy[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h1">Копилка</div>
+  <div class="sub" id="countLine">фото с описанием по группам</div>
+</header>
+
+<main>
+  <section id="tab-feed">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Поиск по описанию" autocomplete="off">
+      <button class="btn" id="addBtn">+ Фото</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="feedEmpty">Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.</div>
+  </section>
+
+  <section id="tab-groups" hidden>
+    <div class="glist" id="glist"></div>
+    <button class="btn big" id="newGroup">+ Новая группа</button>
+    <div class="muted">Группы — это полки: «Вино», «Косметика», «Дом», «Подарки». В выгрузке каждая группа станет отдельной папкой.</div>
+  </section>
+
+  <section id="tab-export" hidden>
+    <div class="sec">
+      <label>Что выгрузить</label>
+      <select id="exScope">
+        <option value="all">Все фото</option>
+        <option value="group">Только одна группа</option>
+        <option value="month">Только один месяц</option>
+      </select>
+      <select id="exGroup" hidden></select>
+      <select id="exMonth" hidden></select>
+
+      <label style="margin-top:14px">В каком виде</label>
+      <select id="exFmt">
+        <option value="zip">ZIP — папки по группам, фото файлами</option>
+        <option value="docx">Word — фото и подпись под каждым</option>
+      </select>
+    </div>
+    <button class="btn big" id="exGo">Скачать файл</button>
+    <div class="muted" id="exInfo"></div>
+    <div class="muted" style="margin-top:14px"><b>Как хранится.</b> Фото лежат в памяти этого телефона, а не в интернете. Поэтому раз в месяц делай выгрузку — это и есть твоя копия на память. Скачанный файл не пропадёт, даже если приложение удалить.</div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="feed" class="on">Лента</button>
+  <button data-tab="groups">Группы</button>
+  <button data-tab="export">Скачать</button>
+</nav>
+
+<button class="fab" id="fab" aria-label="Добавить фото">+</button>
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+
+<div class="sheet" id="edSheet" hidden>
+  <div class="panel">
+    <h3 id="edTitle">Новое фото</h3>
+    <img class="pv" id="edPrev" alt="">
+    <div class="lbl">Описание — что это и зачем</div>
+    <textarea id="edDesc" placeholder="Например: вино Prio, сухое красное, понравилось — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
+    <div class="lbl">Группа</div>
+    <select id="edGroup" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff"></select>
+    <div class="row">
+      <button class="btn ghost" id="edSkip">Пропустить</button>
+      <button class="btn" id="edSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="top">
+    <button class="btn ghost small" id="vwClose" style="background:#2a2a2a;color:#fff;border-color:#3a3a3a">Закрыть</button>
+    <div id="vwMeta"></div>
+  </div>
+  <div class="img"><img id="vwImg" alt=""></div>
+  <div class="bot">
+    <textarea id="vwDesc" placeholder="Описание"></textarea>
+    <div class="acts">
+      <button id="vwGroup">Группа</button>
+      <button id="vwSave">Сохранить</button>
+      <button class="del" id="vwDel">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden>Собираю файл…</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var el=function(id){return document.getElementById(id)};
+
+// ==== BUILDERS START ====
+var CRC_T=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function buildZip(files){
+  var enc=new TextEncoder();
+  var chunks=[],central=[],offset=0,total=0;
+  var now=new Date();
+  var dosTime=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF;
+  var dosDate=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    var name=enc.encode(f.name);
+    var data=f.data;
+    if(!(data instanceof Uint8Array))data=new Uint8Array(data);
+    var crc=crc32(data);
+    var lh=new Uint8Array(30+name.length);
+    var dv=new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);
+    dv.setUint16(8,0,true);dv.setUint16(10,dosTime,true);dv.setUint16(12,dosDate,true);
+    dv.setUint32(14,crc,true);dv.setUint32(18,data.length,true);dv.setUint32(22,data.length,true);
+    dv.setUint16(26,name.length,true);dv.setUint16(28,0,true);
+    lh.set(name,30);
+    chunks.push(lh,data);
+    var cd=new Uint8Array(46+name.length);
+    var cv=new DataView(cd.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+    cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,dosTime,true);cv.setUint16(14,dosDate,true);
+    cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+    cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+    cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+    cd.set(name,46);
+    central.push(cd);
+    offset+=lh.length+data.length;
+    total++;
+  }
+  var cdSize=0;
+  for(var j=0;j<central.length;j++)cdSize+=central[j].length;
+  var eocd=new Uint8Array(22);
+  var ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+  ev.setUint16(8,total,true);ev.setUint16(10,total,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+  var all=chunks.concat(central,[eocd]);
+  return new Blob(all,{type:"application/zip"});
+}
+function xesc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
+function wP(text,o){
+  o=o||{};
+  var rPr=(o.bold?"<w:b/>":"")+(o.size?"<w:sz w:val=\""+o.size+"\"/><w:szCs w:val=\""+o.size+"\"/>":"")+(o.color?"<w:color w:val=\""+o.color+"\"/>":"");
+  var pPr=o.spaceBefore?"<w:spacing w:before=\""+o.spaceBefore+"\" w:after=\"80\"/>":"";
+  var pPrXml=(pPr||rPr)?"<w:pPr>"+pPr+(rPr?"<w:rPr>"+rPr+"</w:rPr>":"")+"</w:pPr>":"";
+  var runXml=(rPr?"<w:rPr>"+rPr+"</w:rPr>":"")+"<w:t xml:space=\"preserve\">";
+  var parts=String(text==null?"":text).split("\n");
+  var inner="";
+  for(var i=0;i<parts.length;i++){
+    if(i>0)inner+="</w:t><w:br/><w:t xml:space=\"preserve\">";
+    inner+=xesc(parts[i]);
+  }
+  return "<w:p>"+pPrXml+"<w:r>"+runXml+inner+"</w:t></w:r></w:p>";
+}
+function wPic(rid,pid,w,h){
+  var EMU=9525,MAXW=5900000;
+  var cx=Math.round(w*EMU),cy=Math.round(h*EMU);
+  if(cx>MAXW){var k=MAXW/cx;cx=Math.round(cx*k);cy=Math.round(cy*k);}
+  return "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"40\"/></w:pPr><w:r><w:drawing>"
+   +"<wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\">"
+   +"<wp:extent cx=\""+cx+"\" cy=\""+cy+"\"/>"
+   +"<wp:docPr id=\""+pid+"\" name=\"Picture "+pid+"\"/>"
+   +"<a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">"
+   +"<pic:pic><pic:nvPicPr><pic:cNvPr id=\""+pid+"\" name=\"image"+pid+".jpeg\"/><pic:cNvPicPr/></pic:nvPicPr>"
+   +"<pic:blipFill><a:blip r:embed=\""+rid+"\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>"
+   +"<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\""+cx+"\" cy=\""+cy+"\"/></a:xfrm>"
+   +"<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>"
+   +"</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>";
+}
+function buildDocxBlob(entries){
+  var body="",media=[],rels="",cur=null;
+  for(var i=0;i<entries.length;i++){
+    var e=entries[i];
+    var g=e.group||"Без группы";
+    if(g!==cur){body+=wP(g,{bold:true,size:32,spaceBefore:260});cur=g;}
+    var n=i+1;
+    var name="image"+n+".jpeg";
+    media.push({name:"word/media/"+name,data:e.data});
+    rels+="<Relationship Id=\"rId"+n+"\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/"+name+"\"/>";
+    body+=wPic("rId"+n,n,e.w||1000,e.h||1000);
+    body+=wP(e.desc||"(без описания)",{size:24});
+    body+=wP(e.date||"",{size:18,color:"8B857A"});
+  }
+  if(!entries.length)body+=wP("Пусто",{});
+  body+="<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/></w:sectPr>";
+  var doc="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\""
+   +" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\""
+   +" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\""
+   +" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\""
+   +" xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">"
+   +"<w:body>"+body+"</w:body></w:document>";
+  var ct="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
+   +"<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"
+   +"<Default Extension=\"xml\" ContentType=\"application/xml\"/>"
+   +"<Default Extension=\"jpeg\" ContentType=\"image/jpeg\"/>"
+   +"<Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>"
+   +"</Types>";
+  var rootRels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
+   +"<Relationship Id=\"rId0\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>"
+   +"</Relationships>";
+  var docRels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"+rels+"</Relationships>";
+  var enc=new TextEncoder();
+  var files=[
+    {name:"[Content_Types].xml",data:enc.encode(ct)},
+    {name:"_rels/.rels",data:enc.encode(rootRels)},
+    {name:"word/document.xml",data:enc.encode(doc)},
+    {name:"word/_rels/document.xml.rels",data:enc.encode(docRels)}
+  ].concat(media);
+  return new Blob([buildZipData(files)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function buildZipData(files){
+  var blob=buildZip(files);
+  return blob;
+}
+// ==== BUILDERS END ====
+
+if(typeof module!=="undefined"&&module.exports){module.exports={buildZip:buildZip,buildDocxBlob:buildDocxBlob,crc32:crc32};}
+</script>
+
+<script>
+"use strict";
+var el=function(id){return document.getElementById(id)};
+
+// ---------- хранилище ----------
+var DBNAME="kopilka", db=null;
+function openDB(){
+  return new Promise(function(res,rej){
+    var r=indexedDB.open(DBNAME,1);
+    r.onupgradeneeded=function(e){
+      var d=e.target.result;
+      if(!d.objectStoreNames.contains("items"))d.createObjectStore("items",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("groups"))d.createObjectStore("groups",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("meta"))d.createObjectStore("meta",{keyPath:"k"});
+    };
+    r.onsuccess=function(){db=r.result;res(db)};
+    r.onerror=function(){rej(r.error)};
+  });
+}
+function idbAll(store){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readonly"),rq=tx.objectStore(store).getAll();
+    rq.onsuccess=function(){res(rq.result||[])};
+    rq.onerror=function(){rej(rq.error)};
+  });
+}
+function idbPut(store,val){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readwrite");tx.objectStore(store).put(val);
+    tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)};
+  });
+}
+function idbDel(store,key){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);
+    tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)};
+  });
+}
+function idbGet(store,key){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readonly"),rq=tx.objectStore(store).get(key);
+    rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){rej(rq.error)};
+  });
+}
+
+var groups=[],items=[],filterGid="__all",query="",tab="feed";
+var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
+
+// ---------- утилиты ----------
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function pad2(n){return n<10?"0"+n:""+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+function fmtDate(s){
+  if(!s)return "";
+  var a=s.split("-");
+  if(a.length!==3)return s;
+  return a[2]+"."+a[1]+"."+a[0];
+}
+function san(s){
+  return String(s||"").replace(/[\\\/:*?"<>|\n\r\t]+/g," ").replace(/\s+/g," ").trim().slice(0,60)||"фото";
+}
+function groupName(gid){
+  for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].name;
+  return "Без группы";
+}
+function toast(txt){
+  var t=el("toast");t.textContent=txt;t.className="toast on";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.className="toast";},1800);
+}
+function busy(on,txt){
+  var b=el("busy");
+  if(on){b.textContent=txt||"Собираю файл…";b.hidden=false;}else{b.hidden=true;}
+}
+function download(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove();},15000);
+}
+
+// ---------- сжатие фото ----------
+function bitmapOf(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){
+      return createImageBitmap(file);
+    }).catch(function(){return imgEl(file);});
+  }
+  return imgEl(file);
+}
+function imgEl(file){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){URL.revokeObjectURL(u);res(im);};
+    im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("fail"));};
+    im.src=u;
+  });
+}
+function drawTo(bmp,maxSide,q){
+  return new Promise(function(res,rej){
+    var w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+    var k=Math.min(1,maxSide/Math.max(w,h));
+    var cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+    var c=document.createElement("canvas");c.width=cw;c.height=ch;
+    var ctx=c.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);
+    ctx.drawImage(bmp,0,0,cw,ch);
+    c.toBlob(function(b){
+      if(!b)return rej(new Error("no blob"));
+      res({blob:b,w:cw,h:ch});
+    },"image/jpeg",q);
+  });
+}
+async function compress(file){
+  var bmp=await bitmapOf(file);
+  var full=await drawTo(bmp,1600,0.8);
+  var thumb=await drawTo(bmp,420,0.62);
+  return {thumb:thumb.blob,full:full.blob,w:full.w,h:full.h};
+}
+
+// ---------- загрузка ----------
+async function loadAll(){
+  for(var i=0;i<items.length;i++){
+    if(items[i].url){URL.revokeObjectURL(items[i].url);items[i].url=null;}
+    if(items[i].urlFull){URL.revokeObjectURL(items[i].urlFull);items[i].urlFull=null;}
+  }
+  groups=await idbAll("groups");
+  items=await idbAll("items");
+  groups.sort(function(a,b){return a.name.localeCompare(b.name,"ru");});
+  items.sort(function(a,b){
+    if(a.date!==b.date)return a.date<b.date?1:-1;
+    return (b.ts||0)-(a.ts||0);
+  });
+}
+
+// ---------- отрисовка ----------
+function render(){
+  // чипы групп
+  var chips=el("chips");
+  var h='<button class="chip '+(filterGid==="__all"?"on":"")+'" data-g="__all">Все · '+items.length+'</button>';
+  for(var i=0;i<groups.length;i++){
+    var g=groups[i];
+    var n=items.filter(function(x){return x.gid===g.id;}).length;
+    h+='<button class="chip '+(filterGid===g.id?"on":"")+'" data-g="'+g.id+'">'+xesc(g.name)+' · '+n+'</button>';
+  }
+  h+='<button class="chip plus" data-g="__new">+ группа</button>';
+  chips.innerHTML=h;
+
+  // лента
+  var list=items.filter(function(x){
+    if(filterGid!=="__all"&&x.gid!==filterGid)return false;
+    if(query&&String(x.desc||"").toLowerCase().indexOf(query)<0)return false;
+    return true;
+  });
+  var grid=el("grid");
+  var out="";
+  for(var j=0;j<list.length;j++){
+    var it=list[j];
+    if(!it.url)it.url=URL.createObjectURL(it.thumb);
+    var d=it.desc?xesc(it.desc):"без описания";
+    out+='<div class="card" data-id="'+it.id+'">'
+      +'<img class="ph" loading="lazy" src="'+it.url+'" alt="">'
+      +'<div class="tx"><div class="d'+(it.desc?"":" none")+'">'+d+'</div>'
+      +'<div class="m"><b>'+xesc(groupName(it.gid))+'</b><span>'+fmtDate(it.date)+'</span></div></div></div>';
+  }
+  grid.innerHTML=out;
+  el("feedEmpty").hidden=list.length>0;
+  if(!items.length)el("feedEmpty").innerHTML="Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.";
+  else if(!list.length)el("feedEmpty").innerHTML="По этому запросу ничего нет.";
+
+  el("countLine").textContent=items.length+" фото · "+groups.length+" групп";
+
+  // группы
+  var gl=el("glist"),gh="";
+  if(!groups.length)gh='<div class="empty">Групп пока нет. Придумай полки: «Вино», «Косметика», «Дом».</div>';
+  for(var m=0;m<groups.length;m++){
+    var gg=groups[m];
+    var nn=items.filter(function(x){return x.gid===gg.id;}).length;
+    gh+='<div class="grow" data-gid="'+gg.id+'"><div class="nm">'+xesc(gg.name)+'</div>'
+      +'<div class="cnt">'+nn+'</div>'
+      +'<button class="iconbtn" data-act="ren">✎</button>'
+      +'<button class="iconbtn" data-act="del">✕</button></div>';
+  }
+  gl.innerHTML=gh;
+
+  // селекты экспорта
+  var eg=el("exGroup");
+  var egh='<option value="">— выбери группу —</option>';
+  for(var p2=0;p2<groups.length;p2++)egh+='<option value="'+groups[p2].id+'">'+xesc(groups[p2].name)+'</option>';
+  eg.innerHTML=egh;
+
+  var months={};
+  for(var q=0;q<items.length;q++){var mm=items[q].date.slice(0,7);months[mm]=(months[mm]||0)+1;}
+  var keys=Object.keys(months).sort().reverse();
+  var em=el("exMonth");
+  var emh="";
+  for(var r=0;r<keys.length;r++)emh+='<option value="'+keys[r]+'">'+monthName(keys[r])+" · "+months[keys[r]]+'</option>';
+  em.innerHTML=emh||'<option value="">— нет фото —</option>';
+
+  updateExInfo();
+}
+var MONTHS=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+var MONTHS_NOM=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+function monthName(ym){
+  var a=ym.split("-");
+  var mi=parseInt(a[1],10)-1;
+  return (MONTHS_NOM[mi]||a[1])+" "+a[0];
+}
+
+function updateExInfo(){
+  var scope=el("exScope").value;
+  el("exGroup").hidden=scope!=="group";
+  el("exMonth").hidden=scope!=="month";
+  var n=items.length;
+  if(scope==="group"&&el("exGroup").value)n=items.filter(function(x){return x.gid===el("exGroup").value;}).length;
+  if(scope==="month"&&el("exMonth").value)n=items.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;}).length;
+  var mb=0;
+  for(var i=0;i<items.length;i++)mb+=(items[i].full&&items[i].full.size)||0;
+  el("exInfo").innerHTML="К выгрузке: <b>"+n+"</b> фото. В памяти телефона сейчас занято <b>"+(Math.round(mb/1048576*10)/10)+" МБ</b>. Файл появится в «Загрузках» телефона.";
+}
+
+// ---------- вкладки ----------
+function setTab(t){
+  tab=t;
+  el("tab-feed").hidden=t!=="feed";
+  el("tab-groups").hidden=t!=="groups";
+  el("tab-export").hidden=t!=="export";
+  var b=document.querySelectorAll("nav button");
+  for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-tab")===t?"on":"");
+  el("fab").hidden=t!=="feed";
+  window.scrollTo(0,0);
+}
+
+// ---------- добавление ----------
+function fillGroupSelect(sel,selGid){
+  var h='<option value="">Без группы</option>';
+  for(var i=0;i<groups.length;i++)h+='<option value="'+groups[i].id+'">'+xesc(groups[i].name)+'</option>';
+  sel.innerHTML=h;
+  sel.value=selGid||"";
+}
+
+function askDesc(compressed,pos,total){
+  return new Promise(function(res){
+    pendingCur={res:res};
+    el("edTitle").textContent=total>1?("Фото "+pos+" из "+total):"Новое фото";
+    el("edPrev").src=URL.createObjectURL(compressed.full);
+    el("edDesc").value="";
+    fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
+    el("edSheet").hidden=false;
+    setTimeout(function(){el("edDesc").focus();},150);
+  });
+}
+el("edSave").onclick=function(){
+  if(!pendingCur)return;
+  var r={desc:el("edDesc").value.trim(),gid:el("edGroup").value};
+  el("edSheet").hidden=true;
+  var f=pendingCur.res;pendingCur=null;f(r);
+};
+el("edSkip").onclick=function(){
+  el("edSheet").hidden=true;
+  if(!pendingCur)return;
+  var f=pendingCur.res;pendingCur=null;f(null);
+};
+
+async function onFiles(files){
+  var arr=Array.prototype.slice.call(files||[]);
+  if(!arr.length)return;
+  var saved=0;
+  for(var i=0;i<arr.length;i++){
+    var c;
+    try{c=await compress(arr[i]);}
+    catch(e){toast("Не смогла открыть "+arr[i].name);continue;}
+    var r=await askDesc(c,i+1,arr.length);
+    if(!r)continue;
+    await idbPut("items",{id:uid(),gid:r.gid,desc:r.desc,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:c.thumb,full:c.full});
+    saved++;
+  }
+  if(saved){
+    await loadAll();render();
+    toast(saved===1?"Сохранено":"Сохранено: "+saved);
+  }
+}
+
+// ---------- просмотр ----------
+function openView(id){
+  var it=null;
+  for(var i=0;i<items.length;i++)if(items[i].id===id)it=items[i];
+  if(!it)return;
+  curView=it;
+  if(!it.urlFull)it.urlFull=URL.createObjectURL(it.full);
+  el("vwImg").src=it.urlFull;
+  el("vwDesc").value=it.desc||"";
+  el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
+  el("viewer").hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeView(){
+  el("viewer").hidden=true;curView=null;
+  document.body.style.overflow="";
+}
+el("vwClose").onclick=closeView;
+el("vwSave").onclick=async function(){
+  if(!curView)return;
+  curView.desc=el("vwDesc").value.trim();
+  await idbPut("items",curView);
+  await loadAll();render();toast("Подпись сохранена");
+};
+el("vwGroup").onclick=async function(){
+  if(!curView)return;
+  var names=groups.map(function(g){return g.name;});
+  var cur=names.indexOf(groupName(curView.gid));
+  var list=names.concat(["Без группы"]);
+  var pick=prompt("В какую группу? Напиши название (или оставь как есть):\n"+list.join(", "),cur>=0?names[cur]:"Без группы");
+  if(pick===null)return;
+  pick=pick.trim();
+  if(!pick)return;
+  if(pick==="Без группы"){curView.gid="";}
+  else{
+    var found=groups.filter(function(g){return g.name.toLowerCase()===pick.toLowerCase();})[0];
+    if(!found){
+      var ng={id:uid(),name:pick,ts:Date.now()};
+      await idbPut("groups",ng);groups.push(ng);
+      curView.gid=ng.id;
+    }else curView.gid=found.id;
+  }
+  await idbPut("items",curView);
+  await loadAll();render();
+  el("vwMeta").textContent=groupName(curView.gid)+" · "+fmtDate(curView.date);
+  toast("Группа изменена");
+};
+el("vwDel").onclick=async function(){
+  if(!curView)return;
+  if(!confirm("Удалить это фото совсем?"))return;
+  var id=curView.id;
+  await idbDel("items",id);
+  closeView();
+  await loadAll();render();toast("Удалено");
+};
+
+// ---------- экспорт ----------
+function pickList(scope){
+  var list=items.slice();
+  if(scope==="group"&&el("exGroup").value){
+    list=list.filter(function(x){return x.gid===el("exGroup").value;});
+  }
+  if(scope==="month"&&el("exMonth").value){
+    list=list.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;});
+  }
+  list.sort(function(a,b){
+    var ga=groupName(a.gid),gb=groupName(b.gid);
+    if(ga!==gb)return ga.localeCompare(gb,"ru");
+    if(a.date!==b.date)return a.date<b.date?-1:1;
+    return (a.ts||0)-(b.ts||0);
+  });
+  return list;
+}
+
+async function exportZip(list,label){
+  var files=[],byGroup={},order=[];
+  for(var i=0;i<list.length;i++){
+    var g=groupName(list[i].gid);
+    if(!byGroup[g]){byGroup[g]=[];order.push(g);}
+    byGroup[g].push(list[i]);
+  }
+  var enc=new TextEncoder();
+  for(var k=0;k<order.length;k++){
+    var gn=order[k],arr=byGroup[gn],lines=[];
+    for(var j=0;j<arr.length;j++){
+      var it=arr[j],num=("00"+(j+1)).slice(-2);
+      var base=num+(it.desc?" "+san(it.desc.split("\n")[0]):"");
+      var buf=new Uint8Array(await it.full.arrayBuffer());
+      files.push({name:san(gn)+"/"+base+".jpg",data:buf});
+      lines.push(num+". "+(it.desc||"(без описания)").replace(/\n/g," ")+" — "+fmtDate(it.date));
+    }
+    files.push({name:san(gn)+"/описания.txt",data:enc.encode(gn+"\n\n"+lines.join("\n")+"\n")});
+  }
+  var head="Копилка — фото с описанием\n"+label+"\nВсего фото: "+list.length+"\n\nПапки — по группам. В каждой папке лежит файл «описания.txt»: подписи по порядку номеров.\n";
+  files.push({name:"Читай меня.txt",data:enc.encode(head)});
+  download(buildZip(files),"Копилка_"+san(label)+"_"+todayStr()+".zip");
+}
+
+async function exportDocx(list,label){
+  var entries=[];
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    var buf=new Uint8Array(await it.full.arrayBuffer());
+    entries.push({group:groupName(it.gid),desc:it.desc||"",date:fmtDate(it.date),data:buf,w:it.w||1000,h:it.h||1000});
+  }
+  download(buildDocxBlob(entries),"Копилка_"+san(label)+"_"+todayStr()+".docx");
+}
+
+el("exGo").onclick=async function(){
+  var scope=el("exScope").value;
+  var fmt=el("exFmt").value;
+  var list=pickList(scope);
+  if(!list.length){alert("Под эти условия фото нет.");return;}
+  var label="все";
+  if(scope==="group")label=groupName(el("exGroup").value);
+  if(scope==="month")label=monthName(el("exMonth").value);
+  busy(true,"Собираю файл… "+list.length+" фото");
+  try{
+    if(fmt==="zip")await exportZip(list,label);
+    else await exportDocx(list,label);
+    busy(false);
+    toast("Файл скачивается — смотри «Загрузки»");
+  }catch(e){
+    busy(false);
+    alert("Не получилось собрать файл: "+e.message);
+  }
+};
+
+// ---------- группы ----------
+el("newGroup").onclick=async function(){
+  var n=prompt("Название группы:","");
+  if(n===null)return;
+  n=n.trim();
+  if(!n)return;
+  if(groups.some(function(g){return g.name.toLowerCase()===n.toLowerCase();})){alert("Такая группа уже есть.");return;}
+  await idbPut("groups",{id:uid(),name:n,ts:Date.now()});
+  await loadAll();render();toast("Группа создана");
+};
+el("glist").onclick=async function(ev){
+  var row=ev.target.closest?ev.target.closest(".grow"):null;
+  if(!row)return;
+  var act=ev.target.getAttribute("data-act");
+  var gid=row.getAttribute("data-gid");
+  var g=groups.filter(function(x){return x.id===gid;})[0];
+  if(!g)return;
+  if(act==="ren"){
+    var n=prompt("Новое название группы:",g.name);
+    if(n===null)return;
+    n=n.trim();if(!n)return;
+    g.name=n;await idbPut("groups",g);await loadAll();render();
+  }
+  if(act==="del"){
+    var cnt=items.filter(function(x){return x.gid===gid;}).length;
+    var ok=confirm("Удалить группу «"+g.name+"»?"+(cnt?"\nФото ("+cnt+") останутся, попадут в «Без группы».":""));
+    if(!ok)return;
+    for(var i=0;i<items.length;i++){if(items[i].gid===gid){items[i].gid="";await idbPut("items",items[i]);}}
+    await idbDel("groups",gid);
+    await loadAll();render();
+  }
+};
+
+// ---------- обработчики ----------
+el("chips").onclick=function(ev){
+  var b=ev.target.closest?ev.target.closest(".chip"):null;
+  if(!b)return;
+  var g=b.getAttribute("data-g");
+  if(g==="__new"){el("newGroup").click();return;}
+  filterGid=g;render();
+};
+el("grid").onclick=function(ev){
+  var c=ev.target.closest?ev.target.closest(".card"):null;
+  if(!c)return;
+  openView(c.getAttribute("data-id"));
+};
+el("q").oninput=function(){
+  query=el("q").value.trim().toLowerCase();
+  render();
+};
+el("addBtn").onclick=function(){el("fileIn").click();};
+el("fab").onclick=function(){el("fileIn").click();};
+el("fileIn").onchange=function(e){
+  var f=e.target.files;e.target.value="";
+  onFiles(f);
+};
+el("camIn").onchange=function(e){
+  var f=e.target.files;e.target.value="";
+  onFiles(f);
+};
+el("exScope").onchange=updateExInfo;
+el("exGroup").onchange=updateExInfo;
+el("exMonth").onchange=updateExInfo;
+
+document.querySelector("nav").onclick=function(ev){
+  var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
+  if(b)setTab(b.getAttribute("data-tab"));
+};
+
+// ---------- старт ----------
+(async function(){
+  try{
+    if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();
+  }catch(e){}
+  try{
+    await openDB();
+    await loadAll();
+  }catch(e){
+    document.body.innerHTML='<div style="padding:40px;font:16px -apple-system,sans-serif">Не удалось открыть хранилище. Обнови страницу.</div>';
+    return;
+  }
+  render();
+  setTab("feed");
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
