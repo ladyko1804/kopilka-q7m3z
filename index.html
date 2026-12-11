@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v31 -->
+<!-- версия v32 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -754,13 +754,14 @@ async function pullInbox(){
       var gid=await groupIdByName(x.group||"");
       await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
-      if(doneN%40===0){try{await loadAll();render();}catch(e){}}
+      if(doneN%40===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю: "+added+" из "+list.length;}catch(e){}}
     }catch(e){}
   }
   async function worker(){ while(idx<list.length){ await one(list[idx++]); } }
   var ws=[]; for(var wi=0;wi<6;wi++) ws.push(worker());
   await Promise.all(ws);
   if(changed){try{await idbPut("meta",{k:"inbox",ids:seen});}catch(e){}}
+  if(changed){try{await loadAll();render();}catch(e){}}
   return added;
 }
 
