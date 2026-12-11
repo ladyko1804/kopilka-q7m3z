@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v32 -->
+<!-- версия v34 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -93,7 +93,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .panel .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
 .viewer{position:fixed;inset:0;background:#f8f4ea;z-index:60;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
-.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:var(--ink);font-size:14px;opacity:.95}
+.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 110px;color:var(--ink);font-size:14px;opacity:.95}
 .viewer .top button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
 .viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
 .viewer.key .img{flex:0 0 18%}
@@ -105,6 +105,8 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
 .viewer .bot{background:var(--card);box-shadow:0 -6px 24px rgba(60,50,30,.08);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-height:72%;overflow-y:auto}
 .viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:16px/1.45 inherit;background:#fff;color:var(--ink);border:1px solid var(--line);outline:none;resize:none;overflow-y:auto;display:block}
+.vwback{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top));z-index:65;background:#fff;color:#23211d;border:1px solid #d9d3c6;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(60,50,30,.18)}
+.viewer.zoom .vwback{display:none}
 .viewer .acts{display:flex;gap:8px;margin-top:10px}
 .viewer .acts button{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#fff;color:var(--ink)}
 .viewer .acts .del{background:#fdeeE9;color:#a4422a}
@@ -343,10 +345,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 
 <div class="viewer" id="viewer" hidden>
   <div class="top">
-    <button class="btn ghost small" id="vwClose" style="background:#fff;color:#23211d;border:1px solid #e4e0d7">Закрыть</button>
+    <button class="btn ghost small" id="vwClose" style="visibility:hidden">‹ Назад</button>
     <div id="vwMeta"></div>
   </div>
   <div class="img"><img id="vwImg" alt=""></div>
+  <button id="vwBack" class="vwback">‹ Назад</button>
   <div class="bot">
     <input id="vwName" class="inp" placeholder="Название" style="background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;margin-bottom:8px">
     <div class="two" style="margin-bottom:8px">
@@ -1127,6 +1130,7 @@ function closeView(){
   document.body.style.overflow="";
 }
 el("vwClose").onclick=closeView;
+el("vwBack").onclick=closeView;
 var vwZoom=false;
 function setZoom(on){
   vwZoom=!!on;
