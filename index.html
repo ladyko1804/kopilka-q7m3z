@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v30 -->
+<!-- версия v31 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -165,6 +165,9 @@ nav button.on{color:var(--acc);background:var(--acc2)}
         <option value="p2">700–1200 ₽</option>
         <option value="p3">1200–2000 ₽</option>
         <option value="p4">от 2000 ₽</option>
+      </select>
+      <select class="shop" id="grapeSel">
+        <option value="">Сорт</option>
       </select>
       <select class="shop" id="foodSel">
         <option value="">Еда</option>
@@ -566,7 +569,7 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",top10=false,query="",tab="feed";
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",filterGrape="",top10=false,query="",tab="feed";
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -782,6 +785,17 @@ function render(){
   }
   var shopKeys=Object.keys(shops).sort(function(a,b){return a.localeCompare(b,"ru");});
   if(filterShop&&!shops[filterShop])filterShop="";
+  var gsel=el("grapeSel");
+  if(gsel){
+    var gc={};
+    for(var gi=0;gi<items.length;gi++){
+      String(items[gi].grape||"").split(",").forEach(function(g){g=g.trim();if(g)gc[g]=(gc[g]||0)+1;});
+    }
+    var gk=Object.keys(gc).sort(function(a,b){return gc[b]-gc[a];}).slice(0,20);
+    var gh='<option value="">Сорт</option>';
+    for(var gj=0;gj<gk.length;gj++)gh+='<option value="'+xesc(gk[gj])+'">'+xesc(gk[gj])+' · '+gc[gk[gj]]+'</option>';
+    gsel.innerHTML=gh;gsel.value=filterGrape;
+  }
   var ss=el("shopSel");
   var ssh='<option value="">Все магазины · '+items.length+'</option>';
   for(var s1=0;s1<shopKeys.length;s1++)ssh+='<option value="'+xesc(shopKeys[s1])+'">'+xesc(shopKeys[s1])+' · '+shops[shopKeys[s1]]+'</option>';
@@ -802,6 +816,7 @@ function render(){
       if(filterPrice==="p3"&&!(px>=1200&&px<2000))return false;
       if(filterPrice==="p4"&&!(px>=2000))return false;
     }
+    if(filterGrape&&((x.grape||"")+" "+(x.name||"")).toLowerCase().indexOf(filterGrape.toLowerCase())<0)return false;
     if(filterFood&&(String(x.food||"")+" "+String(x.pair||"")).toLowerCase().indexOf(filterFood)<0)return false;
     if(filterOcc&&String(x.occ||"").toLowerCase().indexOf(filterOcc)<0)return false;
     if(filterTag==="int"&&x.tag!=="int")return false;
@@ -1349,6 +1364,7 @@ el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
 el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
 el("sweetSel").onchange=function(){filterSweet=el("sweetSel").value;render();};
 el("priceSel").onchange=function(){filterPrice=el("priceSel").value;render();};
+el("grapeSel").onchange=function(){filterGrape=el("grapeSel").value;render();};
 el("foodSel").onchange=function(){filterFood=el("foodSel").value;render();};
 el("occSel").onchange=function(){filterOcc=el("occSel").value;render();};
 el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
