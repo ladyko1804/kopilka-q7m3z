@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v26 -->
+<!-- версия v27 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -158,6 +158,15 @@ nav button.on{color:var(--acc);background:var(--acc2)}
         <option value="p3">1200–2000 ₽</option>
         <option value="p4">от 2000 ₽</option>
       </select>
+      <select class="shop" id="occSel">
+        <option value="">Повод</option>
+        <option>вечер</option>
+        <option>торжество</option>
+        <option>новый год</option>
+        <option>к десерту</option>
+        <option>к рыбе</option>
+        <option>подарок</option>
+      </select>
       <select class="shop" id="tagSel">
         <option value="">Все</option>
         <option value="int">✨ Интересное</option>
@@ -291,6 +300,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
       <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#2b2b2b;border:0;color:#fff">
       <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:#2b2b2b;border:0;color:#fff">
     </div>
+    <div class="two" style="margin-top:8px">
+      <input id="vwMyRate" inputmode="decimal" placeholder="Моя оценка 0–5" style="background:#2b2b2b;border:0;color:#fff">
+      <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:#2b2b2b;border:0;color:#fff">
+    </div>
+    <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
     <input id="vwShop" class="inp" placeholder="Магазин" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
     <a id="vwLink" class="lnk" hidden target="_blank" rel="noopener">Открыть в Магните</a>
@@ -492,7 +506,7 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",top10=false,query="",tab="feed";
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",top10=false,query="",tab="feed";
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -675,7 +689,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",awards:x.awards||"",pair:x.pair||"",tag:x.tag||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",awards:x.awards||"",pair:x.pair||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%40===0){try{await loadAll();render();}catch(e){}}
     }catch(e){}
@@ -728,6 +742,7 @@ function render(){
       if(filterPrice==="p3"&&!(px>=1200&&px<2000))return false;
       if(filterPrice==="p4"&&!(px>=2000))return false;
     }
+    if(filterOcc&&String(x.occ||"").toLowerCase().indexOf(filterOcc)<0)return false;
     if(filterTag==="int"&&x.tag!=="int")return false;
     if(filterTag==="cup"&&!x.medal)return false;
     if(filterTag==="viv"&&!x.rate)return false;
@@ -759,6 +774,8 @@ function render(){
     var d=hasDesc?xesc(it.desc):"без описания";
     var extra=[];
     if(it.rate)extra.push("★ "+xesc(it.rate));
+    if(it.myrate)extra.push("моя "+xesc(it.myrate));
+    if(it.occ)extra.push(xesc(it.occ));
     if(it.shop)extra.push(xesc(it.shop));
     if(it.addr)extra.push(xesc(it.addr));
     if(it.price)extra.push(xesc(priceStr(it.price)));
@@ -766,9 +783,9 @@ function render(){
       +'<img class="ph" loading="lazy" src="'+it.url+'" alt="">'
       +'<div class="tx">'
       +(hasName?'<div class="t">'+xesc(it.name)+'</div>':'')
-      +((it.rate||it.medal||it.tag==="int")?'<div class="badges">'
+      +((it.rate||it.medal||it.awd||it.tag==="int")?'<div class="badges">'
           +(it.rate?'<span class="badge b-viv">★ '+xesc(it.rate)+'</span>':'')
-          +(it.medal?'<span class="badge b-cup" title="'+xesc(it.awards||it.medal)+'">🏆 '+xesc(it.medal)+'</span>':'')
+          +((it.medal||it.awd)?'<span class="badge b-cup" title="'+xesc(it.awards||it.awd||it.medal)+'">🏆 '+xesc(it.medal||it.awd)+'</span>':'')
           +(it.tag==="int"?'<span class="badge b-int">✨ интересное</span>':'')
         +'</div>':'')
       +(xshort(it)?'<div class="m"><span>'+xesc(xshort(it))+'</span></div>':'')
@@ -1013,6 +1030,9 @@ function openView(id){
   el("vwShop").value=it.shop||"";
   el("vwAddr").value=it.addr||"";
   el("vwRate").value=it.rate||"";
+  el("vwMyRate").value=it.myrate||"";
+  el("vwMyNote").value=it.mynote||"";
+  el("vwAwd").value=it.awd||"";
   fillX("vw-",it);
   el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
   var vwL=el("vwLink");
@@ -1055,6 +1075,9 @@ el("vwSave").onclick=async function(){
   curView.shop=el("vwShop").value.trim();
   curView.addr=el("vwAddr").value.trim();
   curView.rate=el("vwRate").value.trim();
+  curView.myrate=el("vwMyRate").value.trim().replace(".",",");
+  curView.mynote=el("vwMyNote").value.trim();
+  curView.awd=el("vwAwd").value.trim();
   var xv=grab("vw-");
   for(var xk in xv)curView[xk]=xv[xk];
   await saveItem(curView);
@@ -1264,6 +1287,7 @@ el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
 el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
 el("sweetSel").onchange=function(){filterSweet=el("sweetSel").value;render();};
 el("priceSel").onchange=function(){filterPrice=el("priceSel").value;render();};
+el("occSel").onchange=function(){filterOcc=el("occSel").value;render();};
 el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
 el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
 var bigMode=false;
