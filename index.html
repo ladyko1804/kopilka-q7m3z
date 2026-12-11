@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v27 -->
+<!-- версия v28 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f7f5f0;--card:#fff;--ink:#23211d;--muted:#8b857a;--line:#e4e0d7;--acc:#2f6d4f;--acc2:#e8f0ea;--warn:#b4553f}
+:root{--bg:#f8f4ea;--card:#fffdf7;--ink:#23211d;--muted:#8b857a;--line:#e4e0d7;--acc:#2f6d4f;--acc2:#e8f0ea;--warn:#b4553f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body.big .grid{grid-template-columns:1fr}
@@ -91,9 +91,9 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .panel .row{display:flex;gap:8px;margin-top:10px;position:sticky;bottom:-14px;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:2}
 .panel .row .btn{flex:1}
 .panel .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
-.viewer{position:fixed;inset:0;background:#111;z-index:60;display:flex;flex-direction:column}
+.viewer{position:fixed;inset:0;background:#f8f4ea;z-index:60;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
-.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;font-size:14px;opacity:.85}
+.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:var(--ink);font-size:14px;opacity:.85}
 .viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
 .viewer.key .img{flex:0 0 18%}
 .viewer.zoom .img{flex:1 1 auto;padding:0;overflow:hidden}
@@ -102,11 +102,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .viewer .img img{cursor:zoom-in}
 .viewer.key .img img{max-height:100%}
 .viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
-.viewer .bot{background:#1c1c1c;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-height:72%;overflow-y:auto}
-.viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:16px/1.45 inherit;background:#2b2b2b;color:#fff;outline:none;resize:none;overflow-y:auto;display:block}
+.viewer .bot{background:var(--card);box-shadow:0 -6px 24px rgba(60,50,30,.08);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-height:72%;overflow-y:auto}
+.viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:16px/1.45 inherit;background:#fff;color:var(--ink);border:1px solid var(--line);outline:none;resize:none;overflow-y:auto;display:block}
 .viewer .acts{display:flex;gap:8px;margin-top:10px}
-.viewer .acts button{flex:1;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#333;color:#fff}
-.viewer .acts .del{background:#4a2118;color:#f0b4a4}
+.viewer .acts button{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#fff;color:var(--ink)}
+.viewer .acts .del{background:#fdeeE9;color:#a4422a}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#23211d;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:.95}
 .busy{position:fixed;inset:0;background:rgba(247,245,240,.9);z-index:70;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--acc)}
@@ -157,6 +157,19 @@ nav button.on{color:var(--acc);background:var(--acc2)}
         <option value="p2">700–1200 ₽</option>
         <option value="p3">1200–2000 ₽</option>
         <option value="p4">от 2000 ₽</option>
+      </select>
+      <select class="shop" id="foodSel">
+        <option value="">Еда</option>
+        <option>рыба</option>
+        <option>морепродукты</option>
+        <option>мясо</option>
+        <option>птица</option>
+        <option>сыр</option>
+        <option>фрукты</option>
+        <option>десерт</option>
+        <option>овощи</option>
+        <option>паста</option>
+        <option>аперитив</option>
       </select>
       <select class="shop" id="occSel">
         <option value="">Повод</option>
@@ -285,32 +298,32 @@ nav button.on{color:var(--acc);background:var(--acc2)}
   </div>
   <div class="img"><img id="vwImg" alt=""></div>
   <div class="bot">
-    <input id="vwName" class="inp" placeholder="Название" style="background:#2b2b2b;border:0;color:#fff;font-weight:700;margin-bottom:8px">
+    <input id="vwName" class="inp" placeholder="Название" style="background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;margin-bottom:8px">
     <div class="two" style="margin-bottom:8px">
-      <select class="inp" id="vw-kind" style="background:#2b2b2b;border:0;color:#fff"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Лекарство</option></select>
-      <select class="inp" id="vw-sweet" style="background:#2b2b2b;border:0;color:#fff"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
+      <select class="inp" id="vw-kind" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Лекарство</option></select>
+      <select class="inp" id="vw-sweet" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
     </div>
     <div class="two" style="margin-bottom:8px">
-      <input class="inp" id="vw-country" placeholder="Страна" style="background:#2b2b2b;border:0;color:#fff">
-      <input class="inp" id="vw-abv" inputmode="decimal" placeholder="Крепость, %" style="background:#2b2b2b;border:0;color:#fff">
+      <input class="inp" id="vw-country" placeholder="Страна" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+      <input class="inp" id="vw-abv" inputmode="decimal" placeholder="Крепость, %" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
     </div>
-    <textarea class="inp auto" id="vw-grape" rows="1" placeholder="Сорт / купаж" style="background:#2b2b2b;border:0;color:#fff;margin-bottom:8px"></textarea>
+    <textarea class="inp auto" id="vw-grape" rows="1" placeholder="Сорт / купаж" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-bottom:8px"></textarea>
     <textarea id="vwDesc" placeholder="Описание"></textarea>
     <div class="two" style="margin-top:8px">
-      <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#2b2b2b;border:0;color:#fff">
-      <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:#2b2b2b;border:0;color:#fff">
+      <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+      <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
     </div>
     <div class="two" style="margin-top:8px">
-      <input id="vwMyRate" inputmode="decimal" placeholder="Моя оценка 0–5" style="background:#2b2b2b;border:0;color:#fff">
-      <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:#2b2b2b;border:0;color:#fff">
+      <input id="vwMyRate" inputmode="decimal" placeholder="Моя оценка 0–5" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+      <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
     </div>
-    <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
-    <input id="vwShop" class="inp" placeholder="Магазин" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
-    <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
+    <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <input id="vwShop" class="inp" placeholder="Магазин" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <a id="vwLink" class="lnk" hidden target="_blank" rel="noopener">Открыть в Магните</a>
-    <select id="vw-medal" class="inp" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
-    <textarea id="vw-awards" class="inp auto" rows="2" placeholder="Награды" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px"></textarea>
-    <input id="vw-pair" class="inp" placeholder="С чем пить" style="background:#2b2b2b;border:0;color:#fff;margin-top:8px">
+    <select id="vw-medal" class="inp" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
+    <textarea id="vw-awards" class="inp auto" rows="2" placeholder="Награды" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
+    <input id="vw-pair" class="inp" placeholder="С чем пить" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <div class="acts">
       <button id="vwGroup">Группа</button>
       <button id="vwSave">Сохранить</button>
@@ -506,7 +519,7 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",top10=false,query="",tab="feed";
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",top10=false,query="",tab="feed";
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -689,7 +702,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",awards:x.awards||"",pair:x.pair||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%40===0){try{await loadAll();render();}catch(e){}}
     }catch(e){}
@@ -742,6 +755,7 @@ function render(){
       if(filterPrice==="p3"&&!(px>=1200&&px<2000))return false;
       if(filterPrice==="p4"&&!(px>=2000))return false;
     }
+    if(filterFood&&(String(x.food||"")+" "+String(x.pair||"")).toLowerCase().indexOf(filterFood)<0)return false;
     if(filterOcc&&String(x.occ||"").toLowerCase().indexOf(filterOcc)<0)return false;
     if(filterTag==="int"&&x.tag!=="int")return false;
     if(filterTag==="cup"&&!x.medal)return false;
@@ -1287,6 +1301,7 @@ el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
 el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
 el("sweetSel").onchange=function(){filterSweet=el("sweetSel").value;render();};
 el("priceSel").onchange=function(){filterPrice=el("priceSel").value;render();};
+el("foodSel").onchange=function(){filterFood=el("foodSel").value;render();};
 el("occSel").onchange=function(){filterOcc=el("occSel").value;render();};
 el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
 el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
