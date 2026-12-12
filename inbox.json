@@ -4854,7 +4854,7 @@
   },
   {
    "id": "mg-413c8f83f6",
-   "upd": "20261212081638",
+   "upd": "20261212154925",
    "img": "inbox/mg-413c8f83f6.jpg",
    "name": "African King Шенен Блан белое сухое 13% 750мл",
    "desc": "Белое, сухое, 13%.\nОценка на Магните 4,8 по 115 отзывам (Vivino не проверял).\nВино с полки Магнита, снято в каталог для выбора.",
@@ -4871,10 +4871,11 @@
    "grape": "",
    "abv": "13%",
    "medal": "",
-   "rate": "",
-   "awards": "Магнит 4,8 (115 отз.)",
+   "rate": "3,7",
+   "awards": "Vivino 3,7 (4 715 оценок)",
    "pair": "",
-   "link": "https://magnit.ru/search?term=African%20King%20%D0%A8%D0%B5%D0%BD%D0%B5%D0%BD%20%D0%91%D0%BB%D0%B0%D0%BD%20%D0%B1%D0%B5%D0%BB%D0%BE%D0%B5%20%D1%81%D1%83%D1%85%D0%BE%D0%B5%2013%25%20750%D0%BC%D0%BB"
+   "link": "https://magnit.ru/search?term=African%20King%20%D0%A8%D0%B5%D0%BD%D0%B5%D0%BD%20%D0%91%D0%BB%D0%B0%D0%BD%20%D0%B1%D0%B5%D0%BB%D0%BE%D0%B5%20%D1%81%D1%83%D1%85%D0%BE%D0%B5%2013%25%20750%D0%BC%D0%BB",
+   "note": "Vivino 3,7 — ниже порога 3,8"
   },
   {
    "id": "mg-63069a410a",
