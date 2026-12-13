@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v46 -->
+<!-- версия v47 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -113,6 +113,14 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .viewer .acts .del{background:#fdeeE9;color:#a4422a}
 .info{padding:4px 4px 30px}
 .info h2{font-size:19px;margin:18px 0 8px;letter-spacing:-.2px}
+[hidden]{display:none !important}
+.deglab{display:block;font-size:14px;font-weight:600;color:#3a362f}
+.degrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.degrow input,.degrow textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+.degrow .row2{display:flex;gap:8px;margin-top:6px}
+.degrow .row2 input{flex:1}
+.degrow .rm{border:0;background:#fbeaea;color:#a33;border-radius:10px;padding:0 12px;font-size:16px}
+.degsaved{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
 .grapes{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 18px}
 .g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .g b{font-size:16px;color:#23211d}
@@ -233,6 +241,49 @@ nav button.on{color:var(--acc);background:var(--acc2)}
       <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px">Корзина · <span id="trashCount">0</span></div>
       <div class="muted" style="margin:0 0 10px">Удалённое лежит здесь и не пропадает. Можно вернуть.</div>
       <div class="glist" id="trashList"></div>
+    </div>
+  </section>
+
+  <section id="tab-deg" hidden>
+    <div class="info">
+      <h2>Дегустация Винью Верде</h2>
+      <img src="deg/vinho_verde.jpg" alt="Пять бутылок Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 14px">
+      <p>Пять бутылок, один вечер. Задача — понять, какой стиль твой: лёгкий купаж с Лоурейру или плотный Альваринью из Монсана.</p>
+
+      <h2>Почему именно такой порядок</h2>
+      <p>Правило дегустации: сначала самое лёгкое и нейтральное, в конце — самое ароматное и плотное. Если начать с Альваринью, всё остальное покажется водой, поэтому он идёт последним. Внутри ряда — от простого купажа к сложному:</p>
+      <div class="grapes">
+        <div class="g"><b>1. Dona Flor</b><div class="gg">9,5%, самое лёгкое и нейтральное — разминка для вкуса</div></div>
+        <div class="g"><b>2. Alma Forte (Terreiro)</b><div class="gg">11%, с лёгкими пузырьками — покажет, нравится ли тебе фризанте</div></div>
+        <div class="g"><b>3. Casal da Seara Branco</b><div class="gg">10%, чистый Лоурейру с Аринту — классика стиля</div></div>
+        <div class="g"><b>4. Lindeza Grande Escolha</b><div class="gg">11,5%, Лоурейру + Альваринью — самый сложный купаж</div></div>
+        <div class="g"><b>5. Adega de Monção Escolha</b><div class="gg">12%, Альваринью моносорт из Монсана — финал, самое плотное</div></div>
+      </div>
+
+      <h2>Вино 1. Dona Flor Vinho Verde DOC — 3,9</h2>
+      <p>Vivino 3,9 по 342 оценкам. 9,5%, сахар 4–18 г/дм³, Лоурейру, Аринту, Тражадура. Урожай 2024, розлив 04.12.2025. Самое лёгкое из пятёрки: цитрус, белые цветы, почти нет тела. Этикетка: акварельный букет — пион, персики, виноградная гроздь. С чем: салаты, лёгкий сыр, аперитив, просто так.</p>
+
+      <h2>Вино 2. Alma Forte, Terreiro — 4,1</h2>
+      <p>Vivino 4,1 по 1 262 оценкам. 11%, фризанте, то есть с лёгкими пузырьками. Свежее, фруктовое, цитрусовое, с коротким финишем. Этикетка: зелёная, с туканом и цветами гибискуса. С чем: креветки, лёгкие закуски, аперитив, овощи на гриле.</p>
+
+      <h2>Вино 3. Casal da Seara Branco — 4,1</h2>
+      <p>4,1 по линейке (7 862 оценки), отдельную страницу под эту бутылку Vivino не дал. 10%, Лоурейро и Аринту, Vinho Verde DOC. Мягкое, цветочное, с минеральностью и лавровым оттенком — классический вкус Лоурейру. Этикетка: светлая с бирюзовым орнаментом в стиле азулежу, «DESDE 1949» сверху. С чем: рыба на гриле, мидии, козий сыр.</p>
+
+      <h2>Вино 4. Lindeza Grande Escolha — 4,1</h2>
+      <p>Vivino 4,1 по 11 308 оценкам — самая надёжная оценка из пятёрки. 11,5%, Лоурейру, Альваринью, Тражадура, сахар 8–12 г/дм³. Урожай 2025, розлив 16.09.2026. Белые цветы, лавр, цитрус, лёгкие пузырьки; самое ароматное и сложное из купажей. Этикетка: светлая, орнамент в стиле азулежу, крупно «LINDEZA». С чем: устрицы, креветки, сардины, суши.</p>
+
+      <h2>Вино 5. Adega de Monção Vinho Verde Escolha — без оценки</h2>
+      <p>Vivino эту бутылку не отдаёт, оценки нет — моя рекомендация по региону и сорту. 12%, Альваринью и Тражадура, Монсан-и-Мелгасу, DOC Vinho Verde. Урожай 2025, розлив 19.03.2026. Самое плотное и ароматное: персик, цитрус, белые цветы, солоноватый финиш. Этикетка: тёмная бутылка, жёлто-кремовая этикетка с видом виноградников над рекой. С чем: рыба, морепродукты, бакальяу.</p>
+
+      <h2>Протокол дегустации</h2>
+      <p>Дата, участники, оценки. Сохраняется в этом телефоне — потом откроешь и вспомнишь, кто что сказал.</p>
+      <label class="deglab">Дата<input type="date" id="degDate" class="inp" style="margin-top:6px"></label>
+      <div id="degPeople" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" id="degAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">+ участник</button>
+        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+      </div>
+      <div id="degList" style="margin-top:16px"></div>
     </div>
   </section>
 
@@ -422,6 +473,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
   <button data-tab="feed" class="on">Лента</button>
   <button data-tab="groups">Группы</button>
   <button data-tab="export">Скачать</button>
+  <button data-tab="deg">🥂 Дегустация</button>
   <button data-tab="info">Инфо</button>
 </nav>
 
@@ -1102,6 +1154,7 @@ function setTab(t){
   el("tab-feed").hidden=t!=="feed";
   el("tab-groups").hidden=t!=="groups";
   el("tab-export").hidden=t!=="export";
+  el("tab-deg").hidden=t!=="deg";
   el("tab-info").hidden=t!=="info";
   var b=document.querySelectorAll("nav button");
   for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-tab")===t?"on":"");
@@ -1537,6 +1590,68 @@ el("boughtSel").onchange=function(){filterBought=el("boughtSel").value;render();
 el("grapeSel").onchange=function(){filterGrape=el("grapeSel").value;render();};
 el("foodSel").onchange=function(){filterFood=el("foodSel").value;render();};
 el("occSel").onchange=function(){filterOcc=el("occSel").value;render();};
+
+/* ---------- дегустация ---------- */
+var degPeople=[];
+function degEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function degRender(){
+  var box=el("degPeople"); if(!box)return;
+  box.innerHTML=degPeople.map(function(p,i){
+    return '<div class="degrow">'
+      + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
+      + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
+      + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
+      + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
+      + '</div>';
+  }).join("");
+}
+function degLoad(){
+  try{degPeople=JSON.parse(localStorage.getItem("degPeople")||"[]");}catch(e){degPeople=[];}
+  if(!Array.isArray(degPeople))degPeople=[];
+  var d=localStorage.getItem("degDate"); if(d)el("degDate").value=d;
+  degRender(); degListRender();
+}
+function degListRender(){
+  var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
+  var box=el("degList"); if(!box)return;
+  if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций пока нет.</p>';return;}
+  box.innerHTML=arr.map(function(t,i){
+    var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
+    var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
+    return '<div class="degsaved"><b>'+(t.date||"без даты")+'</b> · участников: '+(t.people||[]).length
+      + '<div style="margin-top:4px">'+degEsc(pp)+'</div>'
+      + (notes?'<div style="margin-top:4px;white-space:pre-wrap">'+degEsc(notes)+'</div>':'')
+      + '<div style="margin-top:6px"><button type="button" class="rm" data-del="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
+  }).join("");
+}
+el("degAddPerson").onclick=function(){degPeople.push({name:"",score:"",note:""});degRender();};
+el("degPeople").oninput=function(e){
+  var t=e.target; if(!t||!t.dataset||t.dataset.i===undefined)return;
+  var i=parseInt(t.dataset.i,10); if(!degPeople[i])return;
+  degPeople[i][t.dataset.f]=t.value;
+  localStorage.setItem("degPeople",JSON.stringify(degPeople));
+};
+el("degPeople").onclick=function(e){
+  var t=e.target; if(!t||!t.dataset||t.dataset.rm===undefined)return;
+  degPeople.splice(parseInt(t.dataset.rm,10),1);
+  localStorage.setItem("degPeople",JSON.stringify(degPeople));
+  degRender();
+};
+el("degDate").onchange=function(){localStorage.setItem("degDate",el("degDate").value);};
+el("degSave").onclick=function(){
+  var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
+  arr.unshift({date:el("degDate").value,people:degPeople.slice(),ts:Date.now()});
+  localStorage.setItem("kopilka_tastings",JSON.stringify(arr));
+  degListRender(); toast("Дегустация сохранена");
+};
+el("degList").onclick=function(e){
+  var t=e.target; if(!t||!t.dataset||t.dataset.del===undefined)return;
+  var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
+  arr.splice(parseInt(t.dataset.del,10),1);
+  localStorage.setItem("kopilka_tastings",JSON.stringify(arr));
+  degListRender();
+};
+degLoad();
 el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
 el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
 var bigMode=false;
