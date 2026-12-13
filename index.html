@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v59 -->
+<!-- версия v60 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -19,7 +19,9 @@ body.big .card .ph{aspect-ratio:auto;height:44vh;max-height:44vh}
 body.big .card .t{font-size:17px}
 body.big .card .d{-webkit-line-clamp:4;font-size:14px}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
-header{padding:16px 16px 6px}
+header{padding:16px 16px 6px;position:relative}
+#refreshBtn{position:absolute;right:14px;top:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+#refreshBtn:disabled{opacity:.6}
 .h1{font-size:26px;font-weight:800;letter-spacing:-.4px}
 .sub{font-size:13px;color:var(--muted);margin-top:2px}
 main{padding:0 12px}
@@ -154,6 +156,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 <header>
   <div class="h1">Копилка</div>
   <div class="sub" id="countLine">фото с описанием по группам</div>
+  <button id="refreshBtn" type="button">⟳ Обновить</button>
 </header>
 
 <main>
@@ -1762,6 +1765,19 @@ el("degList").onclick=function(e){
   degListRender();
 };
 degLoad();
+
+el("refreshBtn").onclick=async function(){
+  var b=el("refreshBtn"); if(!b)return;
+  b.disabled=true; b.textContent="Обновляю…";
+  try{
+    if("serviceWorker" in navigator){
+      var reg=await navigator.serviceWorker.getRegistration();
+      if(reg){ try{ await reg.update(); }catch(e){} }
+    }
+    await fetch("inbox.json?cb="+Date.now(),{cache:"no-store"});
+  }catch(e){}
+  location.replace(location.pathname+"?u="+Date.now());
+};
 el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
 el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
 var bigMode=false;
