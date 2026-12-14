@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v62 -->
+<!-- версия v63 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -300,6 +300,35 @@ nav button.on{color:var(--acc);background:var(--acc2)}
         <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
       </div>
       <div id="degList" style="margin-top:16px"></div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:26px 0 18px">
+      <h2>Дегустация Armentia y Madrazo Reserva 2018</h2>
+      <img src="inbox/armentia-reserva-18.jpg" alt="Armentia y Madrazo Reserva 2018" style="width:100%;max-width:420px;border-radius:14px;border:1px solid var(--line);margin:6px 0 14px">
+      <p>Одно вино, один вечер. Задача — понять, нравится ли тебе классическая Риоха с выдержкой: сухая, с кожей и табаком, а не с джемом.</p>
+
+      <h2>Подготовка</h2>
+      <p>В холодильник на 25–30 минут, потом открыть и дать постоять 15–20 минут. Температура подачи 16–18 °C — прохладнее комнаты, но не холоднее. Бокал обычный, не флюте: вину нужно место для воздуха. Если в комнате жарко, держи бутылку в ведре с водой и парой кубиков льда — не в морозилке.</p>
+
+      <h2>Что искать — четыре шага</h2>
+      <div class="grapes">
+        <div class="g"><b>1. Цвет</b><div class="gg">Рубин с кирпичным ободком — это признак выдержки, 2018 год даёт себя знать. Держи бокал на белом фоне.</div></div>
+        <div class="g"><b>2. Нос</b><div class="gg">Вишня и сушёные фрукты, дальше кожа, табак и ваниль от дуба. Вдохни один раз тихо, потом коротко — резкий вдох убивает тонкие ноты.</div></div>
+        <div class="g"><b>3. Рот</b><div class="gg">Танины мягкие, не вяжут. Кислота средняя, тело среднее+, 13,5%. Держи вино во рту 3–4 секунды: сухость по краям языка — это танины.</div></div>
+        <div class="g"><b>4. Финиш</b><div class="gg">Долгий, с сухофруктами и лёгким кофе. Если финиш обрывается через секунду — вино либо холодное, либо недодышалось.</div></div>
+      </div>
+
+      <h2>С чем и о чём спросить друзей</h2>
+      <p>На стол: баранина, говядина, хамон, выдержанные сыры, тёмный шоколад. Вопросы для компании, чтобы разговор пошёл: «чем пахнет — ягодами или кожей?», «кажется сухим или сладковатым?», «к какому мясу просится?». Сладковатый привкус у сухого вина — это не сахар, а спелый фрукт и дуб; для подруги, которая не пьёт сладкое, объясни это заранее.</p>
+
+      <h2>Протокол дегустации — Риоха</h2>
+      <p>Дата, участники, оценки. Хранится в этом телефоне отдельно от Винью Верде.</p>
+      <label class="deglab">Дата<input type="date" id="degRDate" class="inp" style="margin-top:6px"></label>
+      <div id="degRPeople" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" id="degRAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">+ участник</button>
+        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+      </div>
+      <div id="degRList" style="margin-top:16px"></div>
     </div>
   </section>
 
@@ -1771,6 +1800,61 @@ el("degList").onclick=function(e){
   degListRender();
 };
 degLoad();
+
+// --- вторая дегустация: Риоха ---
+(function(){
+  var people=[], P="degR_people", D="degR_date", L="kopilka_tastings_red";
+  var box=el("degRPeople"), list=el("degRList"), date=el("degRDate");
+  function render(){
+    if(!box)return;
+    box.innerHTML=people.map(function(p,i){
+      return '<div class="degrow">'
+        + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
+        + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
+        + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
+        + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
+        + '</div>';
+    }).join("");
+  }
+  function renderList(){
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    if(!list)return;
+    if(!arr.length){list.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций Риохи пока нет.</p>';return;}
+    list.innerHTML=arr.map(function(t,i){
+      var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
+      var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
+      return '<div class="degsaved"><b>'+(t.date||"без даты")+'</b> · участников: '+(t.people||[]).length
+        + '<div style="margin-top:4px">'+degEsc(pp)+'</div>'
+        + (notes?'<div style="margin-top:4px;white-space:pre-wrap">'+degEsc(notes)+'</div>':'')
+        + '<div style="margin-top:6px"><button type="button" class="rm" data-del="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
+    }).join("");
+  }
+  try{people=JSON.parse(localStorage.getItem(P)||"[]");}catch(e){people=[];}
+  if(!Array.isArray(people))people=[];
+  var d=localStorage.getItem(D); if(d&&date)date.value=d;
+  render(); renderList();
+  el("degRAddPerson").onclick=function(){people.push({name:"",score:"",note:""});render();};
+  box.oninput=function(e){
+    var t=e.target; if(!t||!t.dataset||t.dataset.i===undefined)return;
+    var i=parseInt(t.dataset.i,10); if(!people[i])return;
+    people[i][t.dataset.f]=t.value; localStorage.setItem(P,JSON.stringify(people));
+  };
+  box.onclick=function(e){
+    var t=e.target; if(!t||!t.dataset||t.dataset.rm===undefined)return;
+    people.splice(parseInt(t.dataset.rm,10),1); localStorage.setItem(P,JSON.stringify(people)); render();
+  };
+  date.onchange=function(){localStorage.setItem(D,date.value);};
+  el("degRSave").onclick=function(){
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    arr.unshift({date:date.value,people:people.slice(),ts:Date.now()});
+    localStorage.setItem(L,JSON.stringify(arr)); renderList(); toast("Дегустация Риохи сохранена");
+  };
+  list.onclick=function(e){
+    var t=e.target; if(!t||!t.dataset||t.dataset.del===undefined)return;
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    arr.splice(parseInt(t.dataset.del,10),1); localStorage.setItem(L,JSON.stringify(arr)); renderList();
+  };
+})();
 
 el("refreshBtn").onclick=async function(){
   var b=el("refreshBtn"); if(!b)return;
