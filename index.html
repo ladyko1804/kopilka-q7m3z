@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v77 -->
+<!-- версия v78 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1842,7 +1842,7 @@ function degRender(){
       + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
       + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
       + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
-      + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
+      + '<textarea rows="2" placeholder="Ответы на вопросы по номерам или что почувствовал" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
       + '</div>';
   }).join("");
 }
@@ -1983,7 +1983,7 @@ degLoad();
         + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
         + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
         + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
-        + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
+        + '<textarea rows="2" placeholder="Ответы на вопросы по номерам или что почувствовал" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
         + '</div>';
     }).join("");
   }
