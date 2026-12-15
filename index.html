@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v74 -->
+<!-- версия v75 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -149,6 +149,13 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .toast.on{opacity:.95}
 .busy{position:fixed;inset:0;background:rgba(247,245,240,.9);z-index:70;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--acc)}
 .busy[hidden]{display:none}
+
+.degcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;cursor:pointer}
+.degcard b{display:block;font-size:17px;letter-spacing:-.2px}
+.degcard .sub2{font-size:13px;color:var(--muted);margin-top:3px}
+.degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2ecdf;color:#7c7668}
+.degcard .degtag.soon{background:#e8f1eb;color:#2f6d4f}
+.degback{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -1874,6 +1881,56 @@ el("degList").onclick=function(e){
   degListRender();
 };
 degLoad();
+
+// --- список дегустаций вместо сразу содержимого ---
+(function(){
+  var sec=document.getElementById("tab-deg"); if(!sec)return;
+  var info=sec.querySelector(".info"); if(!info)return;
+  var kids=Array.prototype.slice.call(info.children);
+  var hr=kids.filter(function(n){return n.tagName==="HR";})[0];
+  if(!hr)return;
+  var hi=kids.indexOf(hr);
+  var vvNodes=kids.slice(0,hi), rjNodes=kids.slice(hi+1);
+  info.innerHTML="";
+
+  var idx=document.createElement("div"); idx.id="degIndex";
+  idx.innerHTML='<h2>Дегустации</h2>'
+   +'<p>Две дегустации. Свежие сверху: белая ещё не проводилась, красная уже прошла.</p>'
+   +'<div class="degcard" data-k="vv"><b>Выбор Вино Верде</b>'
+   +'<div class="sub2">белое · Винью Верде · пять бутылок</div>'
+   +'<span class="degtag soon">ещё не проводилась</span></div>'
+   +'<div class="degcard" data-k="rj"><b>Тоби свободен!</b>'
+   +'<div class="sub2">красное сухое · Armentia y Madrazo Reserva 2018 · повод — увольнение</div>'
+   +'<span class="degtag">проведена</span></div>';
+
+  function makeView(id, nodes, title){
+    var v=document.createElement("div"); v.id=id; v.hidden=true;
+    var back=document.createElement("button"); back.type="button"; back.className="degback"; back.textContent="‹ Все дегустации";
+    back.onclick=function(){ v.hidden=true; idx.hidden=false; window.scrollTo(0,0); };
+    v.appendChild(back);
+    nodes.forEach(function(n){ v.appendChild(n); });
+    var h=v.querySelector("h2"); if(h) h.textContent=title;
+    return v;
+  }
+  var vv=makeView("degVV", vvNodes, "Выбор Вино Верде");
+  var rj=makeView("degRJ", rjNodes, "Тоби свободен!");
+
+  info.appendChild(idx); info.appendChild(vv); info.appendChild(rj);
+
+  idx.onclick=function(e){
+    var c=e.target.closest ? e.target.closest(".degcard") : null;
+    if(!c)return;
+    idx.hidden=true;
+    if(c.dataset.k==="vv"){ vv.hidden=false; } else { rj.hidden=false; }
+    window.scrollTo(0,0);
+  };
+
+  // при входе во вкладку — всегда сначала список
+  var tabBtn=document.querySelector('button[data-tab="deg"]');
+  if(tabBtn){ tabBtn.addEventListener("click", function(){
+    setTimeout(function(){ vv.hidden=true; rj.hidden=true; idx.hidden=false; },0);
+  }); }
+})();
 
 // --- кнопка «Карта» на схеме Риохи ---
 (function(){
