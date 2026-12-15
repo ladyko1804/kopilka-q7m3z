@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v100 -->
+<!-- версия v101 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -785,6 +785,17 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <h3>Раздел</h3>
     <div id="catPick" style="display:flex;flex-direction:column;gap:8px"></div>
     <button class="btn ghost" id="catCancel" style="width:100%;margin-top:12px">Отмена</button>
+  </div>
+</div>
+
+<div class="sheet" id="dlSheet" hidden>
+  <div class="panel" style="height:auto">
+    <h3>Скачать</h3>
+    <button class="btn" id="dlDocx" style="width:100%;padding:16px;font-size:16px">Каталог Word — всё с фото и описаниями</button>
+    <button class="btn ghost" id="dlApp" style="width:100%;margin-top:10px;padding:16px;font-size:16px">Приложение и данные — для восстановления</button>
+    <div class="muted" id="dlInfo" style="margin-top:10px"></div>
+    <button class="btn ghost" id="dlOld" style="width:100%;margin-top:10px;font-size:14px">Старая выгрузка: папки ZIP и Word по группе</button>
+    <button class="btn ghost" id="dlClose" style="width:100%;margin-top:10px">Закрыть</button>
   </div>
 </div>
 
@@ -2454,5 +2465,287 @@ function degUniq(arr){
   return out;
 }
 </script>
+<script>
+(function(){
+"use strict";
+var MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function pad2(n){return n<10?"0"+n:""+n;}
+function appVer(){var m=document.documentElement.innerHTML.match(/версия (v[0-9]+)/);return m?m[1]:"";}
+function nowStr(){var d=new Date();return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+", "+pad2(d.getHours())+":"+pad2(d.getMinutes());}
+function ymd(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+
+function wp(text,style,opts){
+  opts=opts||{};
+  var pPr='<w:pPr><w:pStyle w:val="'+style+'"/>'+(opts.ind?('<w:ind w:left="'+opts.ind+'"/>'):'')+'</w:pPr>';
+  var bm=opts.bm?('<w:bookmarkStart w:id="'+opts.bmId+'" w:name="'+opts.bm+'"/>'):'';
+  var bme=opts.bm?('<w:bookmarkEnd w:id="'+opts.bmId+'"/>'):'';
+  var parts=String(text==null?"":text).split("\n"), inner="";
+  for(var i=0;i<parts.length;i++){ if(i>0)inner+='</w:t><w:br/><w:t xml:space="preserve">'; inner+=xesc(parts[i]); }
+  return '<w:p>'+pPr+bm+'<w:r><w:t xml:space="preserve">'+inner+'</w:t></w:r>'+bme+'</w:p>';
+}
+function wtoc(anchor,text,lvl){
+  return '<w:p><w:pPr><w:spacing w:after="40"/><w:ind w:left="'+((lvl-1)*360)+'"/></w:pPr>'+
+    '<w:hyperlink w:anchor="'+anchor+'" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">'+xesc(text)+'</w:t></w:r></w:hyperlink></w:p>';
+}
+function wkv(label,val){
+  return '<w:p><w:pPr><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="6b665c"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">'+xesc(label)+': </w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">'+xesc(val)+'</w:t></w:r></w:p>';
+}
+
+var STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+
+'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:color w:val="23211d"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60"/></w:pPr><w:rPr><w:b/><w:sz w:val="56"/><w:color w:val="2f6d4f"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="22"/><w:color w:val="6b665c"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="380" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="40"/><w:color w:val="2f6d4f"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="120"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="30"/><w:color w:val="8a5a2b"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="260" w:after="70"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="26"/><w:color w:val="23211d"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:rPr><w:i/><w:color w:val="2f6d4f"/><w:sz w:val="21"/></w:rPr></w:style>'+
+'<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1f5c3a"/><w:u w:val="single"/></w:rPr></w:style>'+
+'</w:styles>';
+
+function medalRank(m){return m==="Золото"?3:m==="Серебро"?2:m==="Бронза"?1:0;}
+
+function wPicW(rid,pid,w,h,maxW){
+  var EMU=9525;var cx=Math.round(w*EMU),cy=Math.round(h*EMU);
+  if(cx>maxW){var k=maxW/cx;cx=Math.round(cx*k);cy=Math.round(cy*k);}
+  return '<w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+pid+'" name="Picture '+pid+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+pid+'" name="image'+pid+'.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rid+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+}
+async function buildCatalog(){
+  var all=window.items||[];
+  var tree={};
+  var catOrder=["alcohol","beauty","health","things","other"];
+  var catTitles={alcohol:"Алкоголь",beauty:"Красота",health:"Здоровье",things:"Вещи",other:"Прочее"};
+  all.forEach(function(it){
+    var cat=catOf(it.gid)||"other";
+    var g=groupName(it.gid);
+    if(!tree[cat])tree[cat]={};
+    if(!tree[cat][g])tree[cat][g]=[];
+    tree[cat][g].push(it);
+  });
+  var struct=[],secNo=0;
+  catOrder.forEach(function(c){
+    if(!tree[c])return;
+    var gs=Object.keys(tree[c]).sort(function(a,b){return a.localeCompare(b,"ru");});
+    var groups=[];
+    gs.forEach(function(g){
+      var arr=tree[c][g].slice().sort(function(a,b){
+        var d=medalRank(b.medal)-medalRank(a.medal); if(d)return d;
+        var r=rateNum(b)-rateNum(a); if(r)return r;
+        return String(a.name||"").localeCompare(String(b.name||""),"ru");
+      });
+      groups.push({name:g,items:arr});
+    });
+    secNo++;
+    struct.push({cat:c,title:catTitles[c]||"Прочее",no:secNo,groups:groups});
+  });
+
+  var body="";
+  var toc="";
+  var bmId=1;
+
+  body+=wp("Копилка — каталог","Title",{});
+  body+=wp("Все карточки с фото, описаниями и характеристиками","Subtitle",{});
+  body+=wp("Скачано: "+nowStr(),"Subtitle",{});
+  body+=wp("Версия приложения: "+appVer()+" · позиций: "+all.length+" · разделов: "+struct.length,"Subtitle",{});
+  body+=wp("Содержание ниже нажимается и переносит в нужный раздел. Файл один, без разрывов на страницы.","Subtitle",{});
+  body+=wp("Содержание","Heading1",{});
+
+  var gi=0, anchors=[];
+  struct.forEach(function(s){
+    var a="sec"+s.no;
+    toc+=wtoc(a,s.no+". "+s.title,1);
+    s.groups.forEach(function(g,k){
+      gi++;
+      var ag="sec"+s.no+"g"+k;
+      toc+=wtoc(ag,s.no+"."+(k+1)+". "+g.name+" ("+g.items.length+")",2);
+      g._anchor=ag;
+    });
+    s._anchor=a;
+  });
+  body+=toc;
+  body+=wp("","Normal",{});
+
+  var media=[],rels="",imgN=0;
+  async function addImg(bytes,w,h){
+    imgN++;
+    var name="image"+imgN+".jpeg";
+    media.push({name:"word/media/"+name,data:bytes});
+    rels+='<Relationship Id="rId'+imgN+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/'+name+'"/>';
+    return wPicW("rId"+imgN,imgN,w||1000,h||1000,3100000);
+  }
+
+  for(var si=0;si<struct.length;si++){
+    var s=struct[si];
+    body+=wp(s.no+". "+s.title,"Heading1",{bm:s._anchor,bmId:bmId++});
+    for(var k=0;k<s.groups.length;k++){
+      var g=s.groups[k];
+      body+=wp(s.no+"."+(k+1)+". "+g.name+" · "+g.items.length,"Heading2",{bm:g._anchor,bmId:bmId++});
+      for(var i=0;i<g.items.length;i++){
+        var it=g.items[i];
+        var idx=(i+1)+".";
+        body+=wp(idx+" "+(it.name||"Без названия"),"Heading3",{});
+        if(it.why) body+=wp(it.why,"Quote",{});
+        var bytes=await bytesOf(it.full);
+        if(bytes&&bytes.length>0) body+=await addImg(bytes,it.w||1000,it.h||1000);
+        if(it.desc) body+=wp(it.desc,"Normal",{});
+        var xl=xline(it); if(xl) body+=wkv("Характеристики",xl);
+        var loc=[]; if(it.price)loc.push(priceStr(it.price)); if(it.shop)loc.push(it.shop); if(it.addr)loc.push(it.addr);
+        if(loc.length) body+=wkv("Цена и где",loc.join(" · "));
+        if(it.rate) body+=wkv("Оценка Vivino",it.rate);
+        if(it.medal) body+=wkv("Медаль",it.medal);
+        if(it.awards) body+=wkv("Награды",it.awards);
+        if(it.pair) body+=wkv("С чем",it.pair);
+        if(it.myrate) body+=wkv("Моя оценка",it.myrate);
+        if(it.mynote) body+=wkv("Моя заметка",it.mynote);
+        if(it.bought) body+=wkv("Куплено","да");
+        if(it.link) body+=wkv("Ссылка",it.link);
+        body+=wp("","Normal",{});
+        if(i%12===11){ if(window.busy)busy(true,"Каталог: "+Math.min(i+1,g.items.length)+" из "+g.items.length); await new Promise(function(r){setTimeout(r,0);}); }
+      }
+    }
+  }
+  body+='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+
+  var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'+
+   ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'+
+   ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'+
+   ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'+
+   ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
+   '<w:body>'+body+'</w:body></w:document>';
+
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+   '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+   '<Default Extension="xml" ContentType="application/xml"/>'+
+   '<Default Extension="jpeg" ContentType="image/jpeg"/>'+
+   '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+
+   '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'+
+   '</Types>';
+
+  var rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+   '<Relationship Id="rId0" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'+
+   '</Relationships>';
+
+  var docRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+   '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+   rels+'</Relationships>';
+
+  var enc=new TextEncoder();
+  var files=[
+    {name:"[Content_Types].xml",data:enc.encode(ct)},
+    {name:"_rels/.rels",data:enc.encode(rootRels)},
+    {name:"word/document.xml",data:enc.encode(doc)},
+    {name:"word/styles.xml",data:enc.encode(STYLES)},
+    {name:"word/_rels/document.xml.rels",data:enc.encode(docRels)}
+  ].concat(media);
+  return buildZip(files);
+}
+
+async function buildBackup(){
+  var enc=new TextEncoder();
+  var files=[],idxText="";
+  var names=["index.html","sw.js","manifest.json","icon-192.png","icon-512.png","icon.svg","robots.txt"];
+  for(var i=0;i<names.length;i++){
+    try{
+      var r=await fetch(names[i]+"?cb="+Date.now());
+      if(!r.ok)continue;
+      var buf=new Uint8Array(await r.arrayBuffer());
+      files.push({name:names[i],data:buf});
+      if(names[i]==="index.html")idxText=new TextDecoder().decode(buf);
+    }catch(e){}
+  }
+  var degs={};
+  (idxText.match(/deg\/[A-Za-z0-9_\-\.]+\.(jpg|jpeg|png)/g)||[]).forEach(function(p){degs[p]=1;});
+  var degList=Object.keys(degs);
+  for(var d=0;d<degList.length;d++){
+    try{var r2=await fetch(degList[d]+"?cb="+Date.now());if(r2.ok)files.push({name:degList[d],data:new Uint8Array(await r2.arrayBuffer())});}catch(e){}
+  }
+  var all=(window.items||[]).concat(window.trash||[]);
+  var out=[];
+  for(var k=0;k<all.length;k++){
+    var it=all[k],copy={};
+    for(var key in it){ if(key==="url"||key==="urlFull"||key==="thumb"||key==="full")continue; copy[key]=it[key]; }
+    var bytes=await bytesOf(it.full);
+    if(bytes&&bytes.length>0){ copy.img="inbox/"+it.id+".jpg"; files.push({name:"inbox/"+it.id+".jpg",data:bytes}); }
+    out.push(copy);
+  }
+  files.push({name:"inbox.json",data:enc.encode(JSON.stringify({items:out},null,1))});
+  var readme=[
+   "КОПИЛКА — резервная копия приложения и всех данных",
+   "===================================================",
+   "",
+   "Скачано: "+nowStr(),
+   "Версия приложения: "+appVer(),
+   "Позиций: "+all.length+" (включая корзину)",
+   "",
+   "ЧТО В АРХИВЕ",
+   "- index.html   — всё приложение целиком: интерфейс, логика, стили. Один файл.",
+   "- sw.js        — service worker (офлайн-режим).",
+   "- manifest.json, icon*.png/svg, robots.txt — иконки и настройки установки.",
+   "- deg/*.jpg    — картинки вкладки «Дегустация».",
+   "- inbox.json   — ВСЕ карточки: названия, описания, цены, магазины, оценки, медали, группы.",
+   "- inbox/*.jpg  — фото карточек.",
+   "",
+   "КАК ВОССТАНОВИТЬ",
+   "1. Распаковать архив в папку.",
+   "2. Выложить папку на любой статический хостинг (GitHub Pages) — адрес заработает сразу.",
+   "   При первом открытии приложение само подтянет inbox.json и покажет все карточки.",
+   "3. Если хостинга нет — открыть index.html локально: карточки тоже подтянутся из inbox.json.",
+   "",
+   "КАК ПОПРОСИТЬ АГЕНТА СОБРАТЬ ЗАНОВО",
+   "«Вот архив приложения Копилка (версия "+appVer()+"). Восстанови его: index.html, sw.js,",
+   "manifest.json, inbox.json и папки inbox/ и deg/. Затем опубликуй на GitHub Pages» — этого достаточно.",
+   "",
+   "ЕСЛИ ЧТО-ТО ПОТЕРЯЛОСЬ",
+   "Все данные — в inbox.json (текст) и inbox/*.jpg (фото). Ничего не сокращено и не удалено.",
+   ""
+  ].join("\n");
+  files.push({name:"ЧИТАЙ МЕНЯ.txt",data:enc.encode(readme)});
+  return buildZip(files);
+}
+
+function dl(blob,name){download(blob,name);}
+
+var sheet=document.getElementById("dlSheet");
+function openDl(){
+  el("dlInfo").textContent="Позиций: "+(window.items||[]).length+" · версия "+appVer()+" · "+nowStr();
+  sheet.hidden=false;
+}
+el("dlClose").onclick=function(){sheet.hidden=true;};
+el("dlDocx").onclick=async function(){
+  sheet.hidden=true;
+  busy(true,"Собираю каталог…");
+  try{
+    var z=await buildCatalog();
+    dl(z,"Копилка_каталог_"+ymd()+".docx");
+    toast("Каталог скачивается");
+  }catch(e){ alert("Не получилось собрать каталог: "+e.message); }
+  busy(false);
+};
+el("dlApp").onclick=async function(){
+  sheet.hidden=true;
+  busy(true,"Собираю архив приложения…");
+  try{
+    var z=await buildBackup();
+    dl(z,"Копилка_приложение_v"+appVer().replace("v","")+"_"+ymd()+".zip");
+    toast("Архив скачивается");
+  }catch(e){ alert("Не получилось собрать архив: "+e.message); }
+  busy(false);
+};
+el("dlOld").onclick=function(){sheet.hidden=true;setTab("export");};
+
+var nav=document.querySelector("nav");
+if(nav){
+  nav.addEventListener("click",function(ev){
+    var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
+    if(b&&b.getAttribute("data-tab")==="export"){ev.stopImmediatePropagation();openDl();}
+  },true);
+}
+})();
+</script>
+
 </body>
 </html>
