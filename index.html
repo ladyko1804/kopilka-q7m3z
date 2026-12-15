@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v80 -->
+<!-- версия v81 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -156,6 +156,12 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2ecdf;color:#7c7668}
 .degcard .degtag.soon{background:#e8f1eb;color:#2f6d4f}
 .degback{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+
+.lockbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.lockbtn-on{background:#2f6d4f;color:#fff;border-color:#2f6d4f}
+.locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#f6f3ec}
+.locked .degrow .rm{display:none}
+label.locked input{pointer-events:none;background:#f6f3ec}
 </style>
 </head>
 <body>
@@ -1881,6 +1887,50 @@ el("degList").onclick=function(e){
   degListRender();
 };
 degLoad();
+
+// --- блокировка полей дегустации: править только по кнопке ---
+(function(){
+  function setup(p){
+    var box=document.getElementById(p+"People");
+    var add=document.getElementById(p+"AddPerson");
+    var date=document.getElementById(p+"Date");
+    if(!box||!add)return;
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="lockbtn"; btn.textContent="✎ Редактировать";
+    var host = date ? date.closest("label") : box;
+    host.parentNode.insertBefore(btn, host);
+
+    var editing=false;
+    function apply(){
+      box.classList.toggle("locked", !editing);
+      box.querySelectorAll("input,textarea").forEach(function(el){ el.readOnly=!editing; });
+      if(date){
+        date.readOnly=!editing;
+        var lbl=date.closest("label"); if(lbl) lbl.classList.toggle("locked", !editing);
+      }
+      add.style.display = editing ? "" : "none";
+      btn.textContent = editing ? "Готово — закрыть редактирование" : "✎ Редактировать";
+      btn.classList.toggle("lockbtn-on", editing);
+    }
+    btn.onclick=function(){ editing=!editing; apply(); if(editing){ var i=box.querySelector("input,textarea"); if(i) try{i.focus();}catch(e){} } };
+    new MutationObserver(function(){
+      if(!editing){ box.querySelectorAll("input,textarea").forEach(function(el){ el.readOnly=true; }); add.style.display="none"; }
+    }).observe(box,{childList:true,subtree:true});
+    apply();
+  }
+  setup("deg");
+  setup("degR");
+
+  // удаление сохранённой дегустации — только с подтверждением
+  document.addEventListener("click", function(e){
+    var t=e.target;
+    if(t && t.dataset && t.dataset.del!==undefined){
+      if(!window.confirm("Удалить сохранённую дегустацию? Это навсегда.")){
+        e.stopPropagation(); e.preventDefault();
+      }
+    }
+  }, true);
+})();
 
 // --- список дегустаций вместо сразу содержимого ---
 (function(){
