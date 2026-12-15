@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v87 -->
+<!-- версия v88 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1244,8 +1244,7 @@ function render(){
   // магазины (фильтр)
   var shops={};
   for(var s0=0;s0<items.length;s0++){
-    var sh=String(items[s0].shop||"").trim();
-    if(sh)shops[sh]=(shops[sh]||0)+1;
+    String(items[s0].shop||"").split(",").forEach(function(sh){sh=sh.trim();if(sh)shops[sh]=(shops[sh]||0)+1;});
   }
   var shopKeys=Object.keys(shops).sort(function(a,b){return a.localeCompare(b,"ru");});
   if(filterShop&&!shops[filterShop])filterShop="";
@@ -1269,7 +1268,7 @@ function render(){
   // лента
   var list=items.filter(function(x){
     if(filterGid!=="__all"&&x.gid!==filterGid)return false;
-    if(filterShop&&String(x.shop||"").trim()!==filterShop)return false;
+    if(filterShop&&String(x.shop||"").split(",").map(function(s){return s.trim();}).indexOf(filterShop)<0)return false;
     if(filterMedal&&x.medal!==filterMedal)return false;
     if(filterKind&&x.kind!==filterKind)return false;
     if(filterSweet&&x.sweet!==filterSweet)return false;
@@ -1413,7 +1412,7 @@ function updateExInfo(){
   el("exMonth").hidden=scope!=="month";
   var n=items.length;
   if(scope==="group"&&el("exGroup").value)n=items.filter(function(x){return x.gid===el("exGroup").value;}).length;
-  if(scope==="shop"&&el("exShop").value)n=items.filter(function(x){return String(x.shop||"").trim()===el("exShop").value;}).length;
+  if(scope==="shop"&&el("exShop").value)n=items.filter(function(x){return String(x.shop||"").split(",").map(function(s){return s.trim();}).indexOf(el("exShop").value)>=0;}).length;
   if(scope==="month"&&el("exMonth").value)n=items.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;}).length;
   var mb=0;
   for(var i=0;i<items.length;i++)mb+=sizeOf(items[i].full);
