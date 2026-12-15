@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v91 -->
+<!-- версия v92 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1204,15 +1204,23 @@ async function loadAll(){
 }
 
 // ---------- приём заметок из чата (inbox.json) ----------
+var _gpend={};
 async function groupIdByName(name){
   name=String(name||"").trim();
   if(!name)return "";
   for(var i=0;i<groups.length;i++)if(groups[i].name.toLowerCase()===name.toLowerCase())return groups[i].id;
+  var k=name.toLowerCase();
+  if(_gpend[k])return _gpend[k];
   var g={id:uid(),name:name,ts:Date.now()};
-  await idbPut("groups",g);groups.push(g);
-  return g.id;
+  _gpend[k]=(async function(){await idbPut("groups",g);groups.push(g);return g.id;})();
+  var id=await _gpend[k];
+  delete _gpend[k];
+  return id;
 }
+var inboxBusy=false;
 async function pullInbox(){
+  if(inboxBusy)return 0;
+  inboxBusy=true;
   if(!window.fetch)return 0;
   var meta=null;
   try{meta=await idbGet("meta","inbox");}catch(e){}
@@ -1254,7 +1262,23 @@ async function pullInbox(){
   await Promise.all(ws);
   if(changed){try{await idbPut("meta",{k:"inbox",ids:seen});}catch(e){}}
   if(changed){try{await loadAll();render();}catch(e){}}
+  inboxBusy=false;
   return added;
+}
+
+async function mergeGroups(){
+  var seen={},dups={};
+  for(var i=0;i<groups.length;i++){
+    var k=groups[i].name.trim().toLowerCase();
+    if(seen[k]&&seen[k]!==groups[i].id)dups[groups[i].id]=seen[k];
+    else seen[k]=groups[i].id;
+  }
+  var ids=Object.keys(dups);
+  if(!ids.length)return 0;
+  for(var j=0;j<items.length;j++){if(dups[items[j].gid]){items[j].gid=dups[items[j].gid];await saveItem(items[j]);}}
+  for(var t=0;t<trash.length;t++){if(dups[trash[t].gid]){trash[t].gid=dups[trash[t].gid];await saveItem(trash[t]);}}
+  for(var d=0;d<ids.length;d++)await idbDel("groups",ids[d]);
+  return ids.length;
 }
 
 // ---------- отрисовка ----------
@@ -2238,6 +2262,8 @@ el("persistBtn").onclick=async function(){
   setTab("feed");
   checkPersist();
   try{
+    var merged=await mergeGroups();
+    if(merged){await loadAll();render();}
     var addedIn=await pullInbox();
     if(addedIn){await loadAll();render();toast("Из чата добавлено: "+addedIn);}
   }catch(e){}
