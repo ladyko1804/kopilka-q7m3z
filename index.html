@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v85 -->
+<!-- версия v87 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -162,6 +162,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#f6f3ec}
 .locked .degrow .rm{display:none}
 label.locked input{pointer-events:none;background:#f6f3ec}
+#degSave,#degRSave{display:none}
 </style>
 </head>
 <body>
@@ -1890,6 +1891,7 @@ function degLoad(){
 }
 function degListRender(){
   var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
+  arr=degUniq(arr);
   var box=el("degList"); if(!box)return;
   if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций пока нет.</p>';return;}
   box.innerHTML=arr.map(function(t,i){
@@ -2068,6 +2070,7 @@ degLoad();
   }
   function renderList(){
     var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    arr=degUniq(arr);
     if(!list)return;
     if(!arr.length){list.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций Риохи пока нет.</p>';return;}
     list.innerHTML=arr.map(function(t,i){
@@ -2237,6 +2240,28 @@ el("persistBtn").onclick=async function(){
   wrapViv(document.getElementById("degVV"));
   wrapViv(document.getElementById("degRJ"));
 })();
+
+// --- кнопка «Сохранить» скрыта (поля и так сохраняются), дубли в списке убираем ---
+(function(){
+  function key(t){ return (t.date||"")+"|"+JSON.stringify((t.people||[]).map(function(p){return [p.name||"",p.score||"",p.note||""];})); }
+  ["kopilka_tastings","kopilka_tastings_red"].forEach(function(k){
+    try{
+      var arr=JSON.parse(localStorage.getItem(k)||"[]"); if(!Array.isArray(arr))return;
+      var seen={}, out=[];
+      arr.forEach(function(t){ var kk=key(t); if(seen[kk])return; seen[kk]=1; out.push(t); });
+      if(out.length!==arr.length){ localStorage.setItem(k, JSON.stringify(out)); }
+    }catch(e){}
+  });
+})();
+
+function degUniq(arr){
+  var seen={}, out=[];
+  (arr||[]).forEach(function(t){
+    var kk=(t.date||"")+"|"+JSON.stringify((t.people||[]).map(function(p){return [p.name||"",p.score||"",p.note||""];}));
+    if(seen[kk])return; seen[kk]=1; out.push(t);
+  });
+  return out;
+}
 </script>
 </body>
 </html>
