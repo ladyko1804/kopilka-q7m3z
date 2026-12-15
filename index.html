@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v92 -->
+<!-- версия v96 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1061,7 +1061,14 @@ function idbGet(store,key){
   });
 }
 
-var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",filterGrape="",filterBought="",top10=false,query="",tab="feed";
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",filterGrape="",filterBought="",top10=false,query="",tab="feed",filterCat="";
+var CATS=[["alcohol","Алкоголь"],["beauty","Красота"],["health","Здоровье"],["things","Вещи"],["other","Прочее"]];
+var CATMAP={"вино":"alcohol","портвейн":"alcohol","дегустация":"alcohol","неподтвержденное":"alcohol","разное":"alcohol",
+  "косметика":"beauty","мыло":"beauty","красота":"beauty","уход":"beauty","крем":"beauty",
+  "лекарства":"health","аптека":"health","здоровье":"health","витамины":"health",
+  "термокружки":"things","термосы":"things","дом":"things","вещи":"things","быт":"things","техника":"things","подарки":"things"};
+function catOf(gid){for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].cat||"other";return "other";}
+function isAlcoholView(){if(filterCat)return filterCat==="alcohol";if(filterGid!=="__all")return catOf(filterGid)==="alcohol";return false;}
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
 // ---------- утилиты ----------
@@ -1186,6 +1193,16 @@ async function compress(file){
 }
 
 // ---------- загрузка ----------
+async function backfillCats(){
+  var changed=false;
+  for(var i=0;i<groups.length;i++){
+    if(!groups[i].cat){
+      groups[i].cat=CATMAP[String(groups[i].name||"").trim().toLowerCase()]||"other";
+      await idbPut("groups",groups[i]);changed=true;
+    }
+  }
+  return changed;
+}
 async function loadAll(){
   for(var i=0;i<items.length;i++){
     if(items[i].url){URL.revokeObjectURL(items[i].url);items[i].url=null;}
@@ -1281,13 +1298,43 @@ async function mergeGroups(){
   return ids.length;
 }
 
+function ensureCatUI(){
+  if(el("catChips"))return;
+  var cats=document.createElement("div");
+  cats.className="chips";cats.id="catChips";
+  var chips=el("chips");
+  chips.parentNode.insertBefore(cats,chips);
+  var wr=document.createElement("div");
+  wr.className="shoprow";wr.id="wineRow";
+  var anchor=el("sortSel")?el("sortSel").parentNode:null;
+  if(anchor)anchor.parentNode.insertBefore(wr,anchor.nextSibling);
+  ["kindSel","sweetSel","grapeSel","foodSel","occSel","tagSel","top10Btn"].forEach(function(id){
+    var n=el(id);if(n&&wr)wr.appendChild(n);
+  });
+}
+
 // ---------- отрисовка ----------
 function render(){
+  ensureCatUI();
+  // чипы категорий
+  var catCounts={};
+  for(var ci=0;ci<items.length;ci++){var ck=catOf(items[ci].gid);catCounts[ck]=(catCounts[ck]||0)+1;}
+  var cc='<button class="chip '+(filterCat===""?"on":"")+'" data-c="__all">Всё · '+items.length+'</button>';
+  for(var cj=0;cj<CATS.length;cj++){
+    var kk=CATS[cj][0];
+    if(!catCounts[kk])continue;
+    cc+='<button class="chip '+(filterCat===kk?"on":"")+'" data-c="'+kk+'">'+CATS[cj][1]+' · '+catCounts[kk]+'</button>';
+  }
+  el("catChips").innerHTML=cc;
+  el("catChips").scrollLeft=0;
+
   // чипы групп
   var chips=el("chips");
-  var h='<button class="chip '+(filterGid==="__all"?"on":"")+'" data-g="__all">Все · '+items.length+'</button>';
+  var baseCount=filterCat?catCounts[filterCat]||0:items.length;
+  var h='<button class="chip '+(filterGid==="__all"?"on":"")+'" data-g="__all">Все · '+baseCount+'</button>';
   for(var i=0;i<groups.length;i++){
     var g=groups[i];
+    if(filterCat&&(g.cat||"other")!==filterCat)continue;
     var n=items.filter(function(x){return x.gid===g.id;}).length;
     h+='<button class="chip '+(filterGid===g.id?"on":"")+'" data-g="'+g.id+'">'+xesc(g.name)+' · '+n+'</button>';
   }
@@ -1318,9 +1365,12 @@ function render(){
   ss.innerHTML=ssh;ss.value=filterShop;
   el("shopSel").hidden=shopKeys.length===0;
 
+  if(el("wineRow"))el("wineRow").hidden=!isAlcoholView();
+
   // лента
   var list=items.filter(function(x){
     if(filterGid!=="__all"&&x.gid!==filterGid)return false;
+    if(filterCat&&catOf(x.gid)!==filterCat)return false;
     if(filterShop&&String(x.shop||"").split(",").map(function(s){return s.trim();}).indexOf(filterShop)<0)return false;
     if(filterMedal&&x.medal!==filterMedal)return false;
     if(filterKind&&x.kind!==filterKind)return false;
@@ -1880,6 +1930,14 @@ el("glist").onclick=async function(ev){
 };
 
 // ---------- обработчики ----------
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("#catChips .chip"):null;
+  if(!b)return;
+  var c=b.getAttribute("data-c");
+  filterCat=(c==="__all")?"":c;
+  filterGid="__all";
+  render();
+});
 el("chips").onclick=function(ev){
   var b=ev.target.closest?ev.target.closest(".chip"):null;
   if(!b)return;
@@ -2266,6 +2324,7 @@ el("persistBtn").onclick=async function(){
     if(merged){await loadAll();render();}
     var addedIn=await pullInbox();
     if(addedIn){await loadAll();render();toast("Из чата добавлено: "+addedIn);}
+    await backfillCats();render();
   }catch(e){}
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(function(){});
