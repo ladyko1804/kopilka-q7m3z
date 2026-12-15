@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v96 -->
+<!-- версия v100 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -87,6 +87,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .muted b{color:var(--ink)}
 .sheet{position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;height:var(--vh,100%)}
 .sheet[hidden]{display:none}
+#whereSheet,#catSheet{z-index:70}
 .panel{background:var(--bg);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));height:100%;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .panel h3{margin:2px 0 12px;font-size:17px}
 .panel textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.45 inherit;resize:none;background:#fff;outline:none;overflow-y:auto;display:block}
@@ -779,12 +780,30 @@ label.locked input{pointer-events:none;background:#f6f3ec}
 <input type="file" id="fileIn" accept="image/*" multiple hidden>
 <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
 
+<div class="sheet" id="catSheet" hidden>
+  <div class="panel" style="height:auto">
+    <h3>Раздел</h3>
+    <div id="catPick" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn ghost" id="catCancel" style="width:100%;margin-top:12px">Отмена</button>
+  </div>
+</div>
+
+<div class="sheet" id="whereSheet" hidden>
+  <div class="panel" style="height:auto">
+    <h3>Где купить</h3>
+    <div class="muted" id="whereHint" style="margin:0 0 10px"></div>
+    <div id="whereLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn ghost" id="whereClose" style="width:100%;margin-top:12px">Закрыть</button>
+  </div>
+</div>
+
 <div class="sheet" id="edSheet" hidden>
   <div class="panel">
     <h3 id="edTitle">Новое фото</h3>
     <img class="pv" id="edPrev" alt="">
     <div class="lbl">Название — коротко, в одну строку</div>
     <input class="inp" id="edName" placeholder="Например: Вино Prio">
+    <div id="edWine1">
     <div class="lbl">Тип</div>
     <div class="two">
       <select class="inp" id="ed-kind"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
@@ -795,8 +814,10 @@ label.locked input{pointer-events:none;background:#f6f3ec}
       <input class="inp" id="ed-abv" inputmode="decimal" placeholder="Крепость, %">
     </div>
     <textarea class="inp auto" id="ed-grape" rows="1" placeholder="Сорт / купаж" style="margin-top:8px"></textarea>
+    </div>
     <div class="lbl">Вкус и аромат, заметки</div>
     <textarea id="edDesc" placeholder="Например: вино Prio, сухое красное, понравилось — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
+    <div id="edWine2">
     <div class="lbl">Медаль — лучшее в магазине</div>
     <select class="inp" id="ed-medal"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
     <div class="lbl">Почему это стоит взять</div>
@@ -804,6 +825,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <div class="lbl">Награды и с чем пить — не обязательно</div>
     <textarea class="inp auto" id="ed-awards" rows="2" placeholder="Награды, рейтинг в прессе"></textarea>
     <input class="inp" id="ed-pair" placeholder="С чем пить / к чему" style="margin-top:8px">
+    </div>
     <div class="lbl">Группа</div>
     <select id="edGroup" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff"></select>
     <div class="lbl">Цена и магазин — не обязательно</div>
@@ -858,6 +880,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <button id="vwStoryBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">📖 История винодельни</button>
     <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#f6f3ec;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#4a463f"></div>
     <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:15px;font-weight:700">Где купить</button>
     <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#2f6d4f"> Уже покупала / пробовала</label>
     <input id="vwShop" class="inp" placeholder="Магазин" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
@@ -1067,7 +1090,20 @@ var CATMAP={"вино":"alcohol","портвейн":"alcohol","дегустац�
   "косметика":"beauty","мыло":"beauty","красота":"beauty","уход":"beauty","крем":"beauty",
   "лекарства":"health","аптека":"health","здоровье":"health","витамины":"health",
   "термокружки":"things","термосы":"things","дом":"things","вещи":"things","быт":"things","техника":"things","подарки":"things"};
+function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1];return "Прочее";}
 function catOf(gid){for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].cat||"other";return "other";}
+var VW_WINE_BOX=["vw-kind","vw-sweet","vw-country","vw-abv","vwMyRate","vwAwd"];
+var VW_WINE_EL=["vw-grape","vwRate","vw-medal","vw-awards","vw-pair","vwStoryBtn","vwStore"];
+function applyViewerCat(cat){
+  var alc=(cat==="alcohol");
+  VW_WINE_BOX.forEach(function(id){var n=el(id);if(!n)return;var b=n.closest?n.closest(".two"):null;(b||n).style.display=alc?"":"none";});
+  VW_WINE_EL.forEach(function(id){var n=el(id);if(n)n.style.display=alc?"":"none";});
+}
+function applyEditorCat(cat){
+  var alc=(cat==="alcohol");
+  if(el("edWine1"))el("edWine1").style.display=alc?"":"none";
+  if(el("edWine2"))el("edWine2").style.display=alc?"":"none";
+}
 function isAlcoholView(){if(filterCat)return filterCat==="alcohol";if(filterGid!=="__all")return catOf(filterGid)==="alcohol";return false;}
 var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
 
@@ -1365,7 +1401,9 @@ function render(){
   ss.innerHTML=ssh;ss.value=filterShop;
   el("shopSel").hidden=shopKeys.length===0;
 
-  if(el("wineRow"))el("wineRow").hidden=!isAlcoholView();
+  var _alcView=isAlcoholView();
+  var _rows=document.querySelectorAll(".shoprow");
+  for(var _ri=0;_ri<_rows.length;_ri++)_rows[_ri].hidden=!_alcView;
 
   // лента
   var list=items.filter(function(x){
@@ -1456,6 +1494,7 @@ function render(){
     var nn=items.filter(function(x){return x.gid===gg.id;}).length;
     gh+='<div class="grow" data-gid="'+gg.id+'"><div class="nm">'+xesc(gg.name)+'</div>'
       +'<div class="cnt">'+nn+'</div>'
+      +'<button class="btn ghost small" data-act="cat" style="font-size:12px;padding:5px 8px">'+catName(gg.cat||"other")+'</button>'
       +'<button class="iconbtn" data-act="ren">✎</button>'
       +'<button class="iconbtn" data-act="del">✕</button></div>';
   }
@@ -1559,6 +1598,7 @@ function askDesc(compressed,pos,total){
     el("edRate").value="";
     fillX("ed-",null);
     fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
+    applyEditorCat(catOf(el("edGroup").value));
     el("edSheet").hidden=false;
     setTimeout(function(){el("edDesc").focus();},150);
   });
@@ -1705,6 +1745,7 @@ function openView(id){
     } else { sb.style.display="none"; }
   })();
   fillX("vw-",it);
+  applyViewerCat(catOf(it.gid));
   el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
   var vwL=el("vwLink");
   if(it.link){vwL.href=it.link;vwL.hidden=false;}else{vwL.removeAttribute("href");vwL.hidden=true;}
@@ -1727,6 +1768,23 @@ function closeView(){
 }
 el("storyBack").onclick=function(){el("storyWrap").hidden=true;};
 el("vwClose").onclick=closeView;
+function openWhere(){
+  if(!curView)return;
+  var q=encodeURIComponent(curView.name||"");
+  var list=[
+    ["Яндекс Маркет","https://market.yandex.ru/search?text="+q],
+    ["Ozon","https://www.ozon.ru/search/?text="+q],
+    ["Wildberries","https://www.wildberries.ru/catalog/0/search.aspx?search="+q],
+    ["Авито — объявления","https://www.avito.ru/all?q="+q],
+    ["Яндекс — поиск и отзывы","https://yandex.ru/search/?text="+q+"%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C"]
+  ];
+  var box=el("whereLinks");
+  box.innerHTML=list.map(function(x){return '<a class="btn" style="text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="'+x[1]+'">'+x[0]+'</a>';}).join("");
+  el("whereHint").textContent=(curView.name||"")+" — откроется поиск по названию. Если хочешь, пришли мне ссылку или название, и я сама сравню цены с доставкой, включая Авито.";
+  el("whereSheet").hidden=false;
+}
+el("vwWhere").onclick=openWhere;
+el("whereClose").onclick=function(){el("whereSheet").hidden=true;};
 el("vwBack").onclick=closeView;
 var vwZoom=false;
 function setZoom(on){
@@ -1903,8 +1961,10 @@ el("newGroup").onclick=async function(){
   n=n.trim();
   if(!n)return;
   if(groups.some(function(g){return g.name.toLowerCase()===n.toLowerCase();})){alert("Такая группа уже есть.");return;}
-  await idbPut("groups",{id:uid(),name:n,ts:Date.now()});
-  await loadAll();render();toast("Группа создана");
+  var cat=await pickCat(CATMAP[n.toLowerCase()]||"other");
+  if(cat===null)return;
+  await idbPut("groups",{id:uid(),name:n,ts:Date.now(),cat:cat});
+  await loadAll();render();toast("Группа создана: "+catName(cat));
 };
 el("glist").onclick=async function(ev){
   var row=ev.target.closest?ev.target.closest(".grow"):null;
@@ -1918,6 +1978,11 @@ el("glist").onclick=async function(ev){
     if(n===null)return;
     n=n.trim();if(!n)return;
     g.name=n;await idbPut("groups",g);await loadAll();render();
+  }
+  if(act==="cat"){
+    var c=await pickCat(g.cat||"other");
+    if(c===null)return;
+    g.cat=c;await idbPut("groups",g);await loadAll();render();toast("Раздел: "+catName(c));
   }
   if(act==="del"){
     var cnt=items.filter(function(x){return x.gid===gid;}).length;
@@ -2303,6 +2368,17 @@ el("persistBtn").onclick=async function(){
   var ok=false;try{ok=await navigator.storage.persisted();}catch(e){}
   toast(ok?"Хранилище защищено":"Браузер не дал защиту — попробуй после установки иконкой");
 };
+
+function pickCat(current){
+  return new Promise(function(res){
+    var box=el("catPick");
+    box.innerHTML=CATS.map(function(c){return '<button class="btn '+(c[0]===current?'':'ghost')+'" data-c="'+c[0]+'" style="width:100%">'+c[1]+'</button>';}).join("");
+    el("catSheet").hidden=false;
+    function done(v){el("catSheet").hidden=true;box.onclick=null;el("catCancel").onclick=null;res(v);}
+    box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("button[data-c]"):null;if(!b)return;done(b.getAttribute("data-c"));};
+    el("catCancel").onclick=function(){done(null);};
+  });
+}
 
 // ---------- старт ----------
 (async function(){
