@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v64 -->
+<!-- версия v65 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1810,6 +1810,24 @@ el("degList").onclick=function(e){
   degListRender();
 };
 degLoad();
+
+// --- поля комментариев в дегустациях растут под текст ---
+(function(){
+  function grow(t){ if(!t)return; t.style.height="auto"; var h=Math.max(90, t.scrollHeight+4); t.style.height=h+"px"; }
+  function growAll(){ document.querySelectorAll(".degrow textarea").forEach(grow); }
+  document.addEventListener("input", function(e){
+    var t=e.target;
+    if(t && t.tagName==="TEXTAREA" && t.closest && t.closest(".degrow")) grow(t);
+  });
+  var tm=null;
+  function later(){ clearTimeout(tm); tm=setTimeout(growAll,80); }
+  try{
+    new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
+  setTimeout(growAll,400);
+  setTimeout(growAll,1200);
+  window.addEventListener("resize", growAll);
+})();
 
 // --- вторая дегустация: Риоха ---
 (function(){
