@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v90 -->
+<!-- версия v91 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -59,6 +59,7 @@ textarea.inp{resize:none;line-height:1.35;overflow-y:auto;font-family:inherit}
 .medal{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;letter-spacing:.2px}
 .medal.Золото{background:#c19a2e}.medal.Серебро{background:#8f99a3}.medal.Бронза{background:#a56a41}
 .card .d.none{color:var(--muted);font-style:italic}
+.card .why{font-size:12px;line-height:1.3;color:#245640;background:var(--acc2);border-radius:9px;padding:6px 8px;margin-top:6px}
 .badges{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 6px}
 .badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;line-height:1.5}
 .b-viv{background:#efe6ff;color:#5b2a86}
@@ -194,7 +195,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
         <option>Белое</option>
         <option>Красное</option>
         <option>Розовое</option>
-        <option>Игристое</option><option>Портвейн</option>
+        <option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option>
       </select>
       <select class="shop" id="sweetSel">
         <option value="">Сладость</option>
@@ -786,7 +787,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <input class="inp" id="edName" placeholder="Например: Вино Prio">
     <div class="lbl">Тип</div>
     <div class="two">
-      <select class="inp" id="ed-kind"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option></select>
+      <select class="inp" id="ed-kind"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
       <select class="inp" id="ed-sweet"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
     </div>
     <div class="two" style="margin-top:8px">
@@ -798,6 +799,8 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <textarea id="edDesc" placeholder="Например: вино Prio, сухое красное, понравилось — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
     <div class="lbl">Медаль — лучшее в магазине</div>
     <select class="inp" id="ed-medal"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
+    <div class="lbl">Почему это стоит взять</div>
+    <textarea class="inp auto" id="ed-why" rows="2" placeholder="Коротко: почему именно это лучшее"></textarea>
     <div class="lbl">Награды и с чем пить — не обязательно</div>
     <textarea class="inp auto" id="ed-awards" rows="2" placeholder="Награды, рейтинг в прессе"></textarea>
     <input class="inp" id="ed-pair" placeholder="С чем пить / к чему" style="margin-top:8px">
@@ -835,7 +838,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
   <div class="bot">
     <input id="vwName" class="inp" placeholder="Название" style="background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;margin-bottom:8px">
     <div class="two" style="margin-bottom:8px">
-      <select class="inp" id="vw-kind" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option></select>
+      <select class="inp" id="vw-kind" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
       <select class="inp" id="vw-sweet" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
     </div>
     <div class="two" style="margin-bottom:8px">
@@ -860,6 +863,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <a id="vwLink" class="lnk" hidden target="_blank" rel="noopener">Открыть в Магните</a>
     <select id="vw-medal" class="inp" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
+    <textarea id="vw-why" class="inp auto" rows="2" placeholder="Почему стоит взять" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
     <textarea id="vw-awards" class="inp auto" rows="2" placeholder="Награды" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
     <input id="vw-pair" class="inp" placeholder="С чем пить" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <div class="acts">
@@ -1109,11 +1113,11 @@ async function bytesOf(x){
   if(x.buffer)return new Uint8Array(x.buffer,x.byteOffset||0,x.byteLength||x.length);
   return new Uint8Array(0);
 }
-var XF=["kind","sweet","country","grape","abv","medal","awards","pair"];
+var XF=["kind","sweet","country","grape","abv","medal","why","awards","pair"];
 function grab(p){var o={};for(var i=0;i<XF.length;i++){var n=el(p+XF[i]);o[XF[i]]=n?String(n.value||"").trim():"";}return o;}
 function fillX(p,it){for(var i=0;i<XF.length;i++){var n=el(p+XF[i]);if(n)n.value=(it&&it[XF[i]])||"";}}
 function xshort(it){var a=[];["kind","sweet","country","abv"].forEach(function(f){if(it[f])a.push(it[f]);});return a.join(" · ");}
-function xline(it){var a=[];for(var i=0;i<XF.length;i++){var f=XF[i];if(f!=="awards"&&f!=="pair"&&f!=="medal"&&it[f])a.push(it[f]);}return a.join(" · ");}
+function xline(it){var a=[];for(var i=0;i<XF.length;i++){var f=XF[i];if(f!=="awards"&&f!=="pair"&&f!=="medal"&&f!=="why"&&it[f])a.push(it[f]);}return a.join(" · ");}
 var vwUrl=null;
 function toast(txt){
   var t=el("toast");t.textContent=txt;t.className="toast on";
@@ -1240,7 +1244,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",story:x.story||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",story:x.story||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%40===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю: "+added+" из "+list.length;}catch(e){}}
     }catch(e){}
@@ -1358,6 +1362,7 @@ function render(){
         +'</div>':'')
       +(xshort(it)?'<div class="m"><span>'+xesc(xshort(it))+'</span></div>':'')
       +((hasName||hasDesc)?'<div class="d'+(hasDesc?"":" none")+'">'+d+'</div>':'')
+      +(it.why?'<div class="why">'+xesc(it.why)+'</div>':'')
       +(extra.length?'<div class="m"><span>'+extra.join(" · ")+'</span></div>':'')
       +(it.link?'<div class="m"><a class="lnk" href="'+xesc(it.link)+'" target="_blank" rel="noopener">Открыть в Магните</a></div>':'')
       +'<div class="m"><b>'+xesc(groupName(it.gid))+'</b><span>'+fmtDate(it.date)+'</span></div></div></div>';
@@ -1563,7 +1568,7 @@ async function onFiles(files){
     if(!r)continue;
     try{
       var fullB=await bytesOf(c.full),thumbB=await bytesOf(c.thumb);
-      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,addr:r.addr,rate:r.rate,kind:r.kind,sweet:r.sweet,country:r.country,grape:r.grape,abv:r.abv,medal:r.medal,awards:r.awards,pair:r.pair,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:thumbB,full:fullB});
+      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,addr:r.addr,rate:r.rate,kind:r.kind,sweet:r.sweet,country:r.country,grape:r.grape,abv:r.abv,medal:r.medal,why:r.why,awards:r.awards,pair:r.pair,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:thumbB,full:fullB});
       saved++;
     }catch(e3){failed++;lastErr=String((e3&&e3.message)||e3);}
   }
@@ -1759,6 +1764,7 @@ async function exportZip(list,label){
       if(it.rate)bits.push("★ "+it.rate);
     if(it.medal)bits.unshift("МЕДАЛЬ: "+it.medal);
       if(it.medal)bits.unshift("МЕДАЛЬ: "+it.medal);
+      if(it.why)bits.push("Почему: "+it.why);
       bits.push(fmtDate(it.date));
       var line=num+". ";
       if(it.name)line+=it.name+" — ";
