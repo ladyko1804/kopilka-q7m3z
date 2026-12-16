@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v101 -->
+<!-- версия v102 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -895,7 +895,6 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#2f6d4f"> Уже покупала / пробовала</label>
     <input id="vwShop" class="inp" placeholder="Магазин" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
-    <a id="vwLink" class="lnk" hidden target="_blank" rel="noopener">Открыть в Магните</a>
     <select id="vw-medal" class="inp" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
     <textarea id="vw-why" class="inp auto" rows="2" placeholder="Почему стоит взять" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
     <textarea id="vw-awards" class="inp auto" rows="2" placeholder="Награды" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
@@ -1301,6 +1300,7 @@ async function pullInbox(){
     if(!x||!x.id)return;
     var ver=String(x.upd||"1");
     if(seen[x.id]===ver)return;
+    if(x.gone){try{await idbDel("items",String(x.id));}catch(e){}seen[x.id]=ver;changed=true;return;}
     try{
       var bytes=new Uint8Array(0),thumbB=bytes;
       if(x.img){
@@ -1487,7 +1487,6 @@ function render(){
       +((hasName||hasDesc)?'<div class="d'+(hasDesc?"":" none")+'">'+d+'</div>':'')
       +(it.why?'<div class="why">'+xesc(it.why)+'</div>':'')
       +(extra.length?'<div class="m"><span>'+extra.join(" · ")+'</span></div>':'')
-      +(it.link?'<div class="m"><a class="lnk" href="'+xesc(it.link)+'" target="_blank" rel="noopener">Открыть в Магните</a></div>':'')
       +'<div class="m"><b>'+xesc(groupName(it.gid))+'</b><span>'+fmtDate(it.date)+'</span></div></div></div>';
   }
   grid.innerHTML=out;
@@ -1758,9 +1757,7 @@ function openView(id){
   fillX("vw-",it);
   applyViewerCat(catOf(it.gid));
   el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
-  var vwL=el("vwLink");
-  if(it.link){vwL.href=it.link;vwL.hidden=false;}else{vwL.removeAttribute("href");vwL.hidden=true;}
-  setZoom(false);
+    setZoom(false);
   ["vw-grape","vw-awards"].forEach(function(id){var n=el(id);if(n){n.style.height="";}});
   el("viewer").hidden=false;
   if(!vwPushed){ try{ history.pushState({vw:1},""); vwPushed=true; }catch(e){} }
@@ -2598,7 +2595,7 @@ async function buildCatalog(){
         if(it.myrate) body+=wkv("Моя оценка",it.myrate);
         if(it.mynote) body+=wkv("Моя заметка",it.mynote);
         if(it.bought) body+=wkv("Куплено","да");
-        if(it.link) body+=wkv("Ссылка",it.link);
+
         body+=wp("","Normal",{});
         if(i%12===11){ if(window.busy)busy(true,"Каталог: "+Math.min(i+1,g.items.length)+" из "+g.items.length); await new Promise(function(r){setTimeout(r,0);}); }
       }
