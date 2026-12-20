@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v104 -->
+<!-- версия v105 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1295,6 +1295,7 @@ async function pullInbox(){
     data=await r.json();
   }catch(e){return 0;}
   var list=(data&&data.items)||[];
+  try{var cl0=el("countLine");if(cl0)cl0.textContent="Загружаю карточки… "+list.length+" шт., подожди";}catch(e){}
   var added=0,changed=false,idx=0,doneN=0;
   async function one(x){
     if(!x||!x.id)return;
@@ -1318,7 +1319,7 @@ async function pullInbox(){
       var gid=await groupIdByName(x.group||"");
       await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",story:x.story||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
-      if(doneN%40===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю: "+added+" из "+list.length;}catch(e){}}
+      if(doneN%5===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю карточки: "+added+" из "+list.length+" — подожди, это один раз";}catch(e){}}
     }catch(e){}
   }
   async function worker(){ while(idx<list.length){ await one(list[idx++]); } }
