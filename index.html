@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v105 -->
+<!-- версия v106 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1305,8 +1305,12 @@ async function pullInbox(){
     try{
       var bytes=new Uint8Array(0),thumbB=bytes;
       if(x.img){
-        var ir=await fetch(x.img,{cache:"no-store"});
-        if(!ir.ok)return;
+        var ir=null;
+        for(var tr=0;tr<3;tr++){
+          try{ir=await fetch(x.img,{cache:"no-store"});if(ir.ok)break;}catch(e){}
+          await new Promise(function(r){setTimeout(r,1500);});
+        }
+        if(!ir||!ir.ok)return;
         bytes=new Uint8Array(await ir.arrayBuffer());
         thumbB=bytes;
         try{
