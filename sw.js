@@ -1,4 +1,4 @@
-var CACHE = "kopilka-v104";
+var CACHE = "kopilka-v105";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
