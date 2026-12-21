@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v112 -->
+<!-- версия v113 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -103,14 +103,14 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .viewer .top button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
 .viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
 .viewer.key .img{flex:0 0 18%}
-.viewer.zoom .img{flex:1 1 auto;padding:0;overflow:hidden}
+.viewer.zoom .img{flex:1 1 auto;padding:0;overflow:auto;-webkit-overflow-scrolling:touch;align-items:flex-start;justify-content:flex-start}
 .viewer.zoom .bot{display:none}
-.viewer.zoom .img img{max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-out}
+.viewer.zoom .img img{max-width:none;max-height:none;width:210%;height:auto;cursor:zoom-out;display:block}
 .viewer .img img{cursor:zoom-in}
 .viewer.key .img img{max-height:100%}
 .viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
 .viewer .bot{background:var(--card);box-shadow:0 -6px 24px rgba(60,50,30,.08);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-height:72%;overflow-y:auto}
-.viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:16px/1.45 inherit;background:#fff;color:var(--ink);border:1px solid var(--line);outline:none;resize:none;overflow-y:auto;display:block}
+.viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:17.5px/1.5 inherit;background:#fff;color:var(--ink);border:1px solid var(--line);outline:none;resize:none;overflow-y:auto;display:block}
 .vwback{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top));z-index:65;background:#fff;color:#23211d;border:1px solid #d9d3c6;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(60,50,30,.18)}
 .viewer.zoom .vwback{display:none}
 .viewer .acts{display:flex;gap:8px;margin-top:10px}
@@ -1752,7 +1752,10 @@ function drawLinks(txt){
       var it=items[i];
       if(!it.name||it.name.length<4)continue;
       if(curView&&it.id===curView.id)continue;
-      if(low.indexOf(it.name.toLowerCase())>=0)refs.push(it);
+      var full=String(it.name||"");
+      var key=full.replace(/\s*[—–]\s.*$/,"").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s{2,}/g," ").replace(/^\s+|\s+$/g,"");
+      if(full.length>=4&&low.indexOf(full.toLowerCase())>=0)refs.push(it);
+      else if(key.length>=4&&low.indexOf(key.toLowerCase())>=0)refs.push(it);
     }
   }catch(e){}
   if(!out.length&&!refs.length){box.innerHTML="";box.style.display="none";return;}
@@ -1845,10 +1848,19 @@ function closeView(){
 }
 el("storyBack").onclick=function(){el("storyWrap").hidden=true;};
 el("vwClose").onclick=closeView;
+function findQuery(n){
+  var raw=String(n||"");
+  var q=raw.replace(/\s*[—–]\s.*$/,"");
+  q=q.replace(/\([^)]*\)/g," ");
+  q=q.replace(/\b\d+(?:[.,]\d+)?\s*(?:г|гр|мл|л|мг|шт|саше|мкм)(?=\s|$|[,;.)])/gi," ");
+
+  q=q.replace(/\s{2,}/g," ").replace(/^\s+|\s+$/g,"");
+  return q||raw.trim();
+}
 function openWhere(itm){
   var it=itm||curView;
   if(!it)return;
-  var q=encodeURIComponent(it.name||"");
+  var q=encodeURIComponent(findQuery(it.name||""));
   var beauty=(typeof catOf==="function" && catOf(it.gid)==="beauty");
   var list=[];
   if(beauty){
