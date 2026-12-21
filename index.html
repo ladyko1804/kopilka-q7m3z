@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v114 -->
+<!-- версия v115 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -923,6 +923,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
 <div class="busy" id="busy" hidden>Собираю файл…</div>
 <div class="toast" id="toast"></div>
 
+<div id="fsWrap" hidden style="position:fixed;inset:0;background:#0b0b0b;z-index:200;display:flex;align-items:center;justify-content:center;padding:6px"><img id="fsImg" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>
 <script>
 "use strict";
 var el=function(id){return document.getElementById(id)};
@@ -2878,6 +2879,5 @@ if(nav){
 })();
 </script>
 
-<div id="fsWrap" hidden style="position:fixed;inset:0;background:#0b0b0b;z-index:200;display:flex;align-items:center;justify-content:center;padding:6px"><img id="fsImg" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>
 </body>
 </html>
