@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v113 -->
+<!-- версия v114 -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7f5f0">
 <title>Копилка — фото с описанием</title>
@@ -727,6 +727,15 @@ label.locked input{pointer-events:none;background:#f6f3ec}
 
       <h2>Как тренироваться</h2>
       <p>Писать своими словами: «компот», «варенье», «кожа», «дерево», «шоколад», «свежая вишня» — без правильных терминов. Через неделю своих слов накопится десяток, и начнёшь узнавать сама. Сравнивать два вина рядом всегда легче, чем одно: разница в запахе заметна сразу.</p>
+
+      <h2>18. Бэкап и сохранность</h2>
+      <p>С 21 декабря 2026 настроен внешний бэкап: по средам и воскресеньям в 12:00 по Москве архив документов, задач и данных приложений уходит в Telegram. Копия лежит вне машины — даже если машину удалят, архив останется в переписке.</p>
+      <div class="grapes">
+        <div class="g"><b>Системный таймер, а не задача агента</b><div class="gg">работает и пока агент на паузе; расписание самого агента на паузе не запускается</div></div>
+        <div class="g"><b>Работает, пока машина жива</b><div class="gg">если машину удалят, таймер пропадёт, но копии к этому моменту уже будут в Telegram</div></div>
+        <div class="g"><b>Чего в архиве нет</b><div class="gg">папка со всем, что агент отдавал раньше (930 МБ), и данные DofaMin — они только в телефоне</div><div class="gg">раз в неделю приходит напоминание выгрузить их вручную</div></div>
+        <div class="g"><b>Код приложений</b><div class="gg">и так лежит на GitHub — отдельно бэкапить не нужно</div></div>
+      </div>
     </div>
   </section>
 
@@ -1896,7 +1905,14 @@ function setZoom(on){
   vwZoom=!!on;
   el("viewer").classList.toggle("zoom",vwZoom);
 }
-el("vwImg").addEventListener("click",function(){setZoom(!vwZoom);});
+function openFs(src){
+  var w=el("fsWrap"),i=el("fsImg");
+  if(!w||!i||!src)return;
+  i.src=src;
+  w.hidden=false;
+}
+el("fsWrap").addEventListener("click",function(){el("fsWrap").hidden=true;el("fsImg").removeAttribute("src");});
+el("vwImg").addEventListener("click",function(){openFs(el("vwImg").src);});
 // чтобы клавиатура не съедала поле: на время ввода фото сжимается
 ["vwName","vwDesc","vwRed","vwPrice","vwShop"].forEach(function(id){
   var node=el(id);
@@ -2118,6 +2134,12 @@ el("chips").onclick=function(ev){
   filterGid=g;render();
 };
 el("grid").onclick=function(ev){
+  var ph=ev.target.closest?ev.target.closest(".card .ph"):null;
+  if(ph){
+    var pc=ph.closest(".card"); var pid=pc?pc.getAttribute("data-id"):"";
+    var pi=null;for(var qi=0;qi<items.length;qi++)if(items[qi].id===pid)pi=items[qi];
+    if(pi&&pi.url){openFs(pi.url);return;}
+  }
   var fb=ev.target.closest?ev.target.closest(".findbtn"):null;
   if(fb){
     var fid=fb.getAttribute("data-find");
@@ -2856,5 +2878,6 @@ if(nav){
 })();
 </script>
 
+<div id="fsWrap" hidden style="position:fixed;inset:0;background:#0b0b0b;z-index:200;display:flex;align-items:center;justify-content:center;padding:6px"><img id="fsImg" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>
 </body>
 </html>
