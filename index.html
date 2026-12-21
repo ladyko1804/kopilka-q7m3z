@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v109 -->
+<!-- версия v110 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1383,6 +1383,12 @@ function render(){
   el("catChips").innerHTML=cc;
   el("catChips").scrollLeft=0;
 
+  if(filterGid&&filterGid!=="__all"){
+    var _fg=null,_fgN=0;
+    for(var _fi=0;_fi<groups.length;_fi++)if(groups[_fi].id===filterGid)_fg=groups[_fi];
+    if(_fg)_fgN=items.filter(function(x){return x.gid===_fg.id;}).length;
+    if(!_fg||_fgN===0)filterGid="__all";
+  }
   // чипы групп
   var chips=el("chips");
   var baseCount=filterCat?catCounts[filterCat]||0:items.length;
@@ -1391,6 +1397,7 @@ function render(){
     var g=groups[i];
     if(filterCat&&(g.cat||"other")!==filterCat)continue;
     var n=items.filter(function(x){return x.gid===g.id;}).length;
+    if(n===0)continue;
     h+='<button class="chip '+(filterGid===g.id?"on":"")+'" data-g="'+g.id+'">'+xesc(g.name)+' · '+n+'</button>';
   }
   h+='<button class="chip plus" data-g="__new">+ группа</button>';
