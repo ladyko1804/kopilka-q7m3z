@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v106 -->
+<!-- версия v107 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -59,6 +59,7 @@ textarea.inp{resize:none;line-height:1.35;overflow-y:auto;font-family:inherit}
 .medal{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;letter-spacing:.2px}
 .medal.Золото{background:#c19a2e}.medal.Серебро{background:#8f99a3}.medal.Бронза{background:#a56a41}
 .card .d.none{color:var(--muted);font-style:italic}
+.card .dred{font-size:13px;line-height:1.3;color:#c0392b;font-weight:600;margin-top:5px;white-space:pre-wrap;word-break:break-word}
 .card .why{font-size:12px;line-height:1.3;color:#245640;background:var(--acc2);border-radius:9px;padding:6px 8px;margin-top:6px}
 .badges{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 6px}
 .badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;line-height:1.5}
@@ -880,6 +881,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     </div>
     <textarea class="inp auto" id="vw-grape" rows="1" placeholder="Сорт / купаж" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-bottom:8px"></textarea>
     <textarea id="vwDesc" placeholder="Описание"></textarea>
+    <textarea id="vwRed" placeholder="Красная строка — выводится красным" style="margin-top:8px;min-height:34px;color:#c0392b;font-weight:600"></textarea>
     <div class="two" style="margin-top:8px">
       <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
       <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
@@ -1321,7 +1323,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",story:x.story||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%5===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю карточки: "+added+" из "+list.length+" — подожди, это один раз";}catch(e){}}
     }catch(e){}
@@ -1490,6 +1492,7 @@ function render(){
         +'</div>':'')
       +(xshort(it)?'<div class="m"><span>'+xesc(xshort(it))+'</span></div>':'')
       +((hasName||hasDesc)?'<div class="d'+(hasDesc?"":" none")+'">'+d+'</div>':'')
+      +(it.red?'<div class="dred">'+xesc(it.red)+'</div>':'')
       +(it.why?'<div class="why">'+xesc(it.why)+'</div>':'')
       +(extra.length?'<div class="m"><span>'+extra.join(" · ")+'</span></div>':'')
       +'<div class="m"><b>'+xesc(groupName(it.gid))+'</b><span>'+fmtDate(it.date)+'</span></div></div></div>';
@@ -1673,6 +1676,7 @@ el("edDesc").addEventListener("focus",function(){
 });
 
 el("vwDesc").addEventListener("input",function(){growTA(el("vwDesc"),92,0.42);});
+el("vwRed").addEventListener("input",function(){growTA(el("vwRed"),34,0.42);});
 el("vwDesc").addEventListener("focus",function(){
   fixVH();
   var t=this;
@@ -1730,6 +1734,9 @@ function openView(id){
   el("vwDesc").value=it.desc||"";
   el("vwDesc").style.height="";
   growTA(el("vwDesc"),92,0.42);
+  el("vwRed").value=it.red||"";
+  el("vwRed").style.height="";
+  growTA(el("vwRed"),34,0.42);
   el("vwPrice").value=it.price||"";
   el("vwShop").value=it.shop||"";
   el("vwAddr").value=it.addr||"";
@@ -1767,7 +1774,7 @@ function openView(id){
   el("viewer").hidden=false;
   if(!vwPushed){ try{ history.pushState({vw:1},""); vwPushed=true; }catch(e){} }
   document.body.style.overflow="hidden";
-  setTimeout(function(){growTA(el("vwDesc"),92,0.42);["vw-grape","vw-awards"].forEach(function(id){growTA(el(id),34,0.2);});},40);
+  setTimeout(function(){growTA(el("vwDesc"),92,0.42);growTA(el("vwRed"),34,0.42);["vw-grape","vw-awards"].forEach(function(id){growTA(el(id),34,0.2);});},40);
 }
 var vwPushed=false;
 window.addEventListener("popstate",function(){
@@ -1806,7 +1813,7 @@ function setZoom(on){
 }
 el("vwImg").addEventListener("click",function(){setZoom(!vwZoom);});
 // чтобы клавиатура не съедала поле: на время ввода фото сжимается
-["vwName","vwDesc","vwPrice","vwShop"].forEach(function(id){
+["vwName","vwDesc","vwRed","vwPrice","vwShop"].forEach(function(id){
   var node=el(id);
   if(!node)return;
   node.addEventListener("focus",function(){el("viewer").className="viewer key";fixVH();});
@@ -1821,6 +1828,7 @@ el("vwSave").onclick=async function(){
   if(!curView)return;
   curView.name=el("vwName").value.trim();
   curView.desc=el("vwDesc").value.trim();
+  curView.red=el("vwRed").value.trim();
   curView.price=el("vwPrice").value.trim();
   curView.shop=el("vwShop").value.trim();
   curView.addr=el("vwAddr").value.trim();
@@ -1915,7 +1923,7 @@ async function exportZip(list,label){
       if(it.name)line+=it.name+" — ";
       var xl=xline(it);
       if(xl)line+=xl+" — ";
-      line+=(it.desc||"(без описания)").replace(/\n/g," ")+" — "+bits.join(", ");
+      line+=(it.desc||"(без описания)").replace(/\n/g," ")+(it.red?" "+it.red:"")+" — "+bits.join(", ");
       lines.push(line);
     }
     files.push({name:san(gn)+"/описания.txt",data:enc.encode(gn+"\n\n"+lines.join("\n")+"\n")});
@@ -1941,6 +1949,7 @@ async function exportDocx(list,label){
     if(xl2)fullDesc=xl2+(fullDesc?"\n\n"+fullDesc:"");
     if(it.awards)fullDesc+="\n\nНаграды: "+it.awards;
     if(it.pair)fullDesc+="\nС чем: "+it.pair;
+    if(it.red)fullDesc+=(fullDesc?"\n\n":"")+it.red;
     entries.push({group:groupName(it.gid),name:it.name||"",desc:fullDesc,date:fmtDate(it.date),meta:bits.join(" · "),data:buf,w:it.w||1000,h:it.h||1000});
   }
   download(buildDocxBlob(entries),"Копилка_"+san(label)+"_"+todayStr()+".docx");
@@ -2485,6 +2494,11 @@ function wp(text,style,opts){
   for(var i=0;i<parts.length;i++){ if(i>0)inner+='</w:t><w:br/><w:t xml:space="preserve">'; inner+=xesc(parts[i]); }
   return '<w:p>'+pPr+bm+'<w:r><w:t xml:space="preserve">'+inner+'</w:t></w:r>'+bme+'</w:p>';
 }
+function wpr(text){
+  var parts=String(text==null?"":text).split("\n"), inner="";
+  for(var i=0;i<parts.length;i++){ if(i>0)inner+='</w:t><w:br/><w:t xml:space="preserve">'; inner+=xesc(parts[i]); }
+  return '<w:p><w:pPr><w:pStyle w:val="Normal"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="C0392B"/></w:rPr><w:t xml:space="preserve">'+inner+'</w:t></w:r></w:p>';
+}
 function wtoc(anchor,text,lvl){
   return '<w:p><w:pPr><w:spacing w:after="40"/><w:ind w:left="'+((lvl-1)*360)+'"/></w:pPr>'+
     '<w:hyperlink w:anchor="'+anchor+'" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">'+xesc(text)+'</w:t></w:r></w:hyperlink></w:p>';
@@ -2590,6 +2604,7 @@ async function buildCatalog(){
         var bytes=await bytesOf(it.full);
         if(bytes&&bytes.length>0) body+=await addImg(bytes,it.w||1000,it.h||1000);
         if(it.desc) body+=wp(it.desc,"Normal",{});
+        if(it.red) body+=wpr(it.red);
         var xl=xline(it); if(xl) body+=wkv("Характеристики",xl);
         var loc=[]; if(it.price)loc.push(priceStr(it.price)); if(it.shop)loc.push(it.shop); if(it.addr)loc.push(it.addr);
         if(loc.length) body+=wkv("Цена и где",loc.join(" · "));
