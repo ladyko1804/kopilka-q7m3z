@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v107 -->
+<!-- версия v108 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -881,6 +881,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     </div>
     <textarea class="inp auto" id="vw-grape" rows="1" placeholder="Сорт / купаж" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-bottom:8px"></textarea>
     <textarea id="vwDesc" placeholder="Описание"></textarea>
+    <div id="vwLinks" style="display:none;margin:8px 0 4px"></div>
     <textarea id="vwRed" placeholder="Красная строка — выводится красным" style="margin-top:8px;min-height:34px;color:#c0392b;font-weight:600"></textarea>
     <div class="two" style="margin-top:8px">
       <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
@@ -1675,7 +1676,7 @@ el("edDesc").addEventListener("focus",function(){
   },280);
 });
 
-el("vwDesc").addEventListener("input",function(){growTA(el("vwDesc"),92,0.42);});
+el("vwDesc").addEventListener("input",function(){growTA(el("vwDesc"),92,0.42);drawLinks(el("vwDesc").value);});
 el("vwRed").addEventListener("input",function(){growTA(el("vwRed"),34,0.42);});
 el("vwDesc").addEventListener("focus",function(){
   fixVH();
@@ -1714,6 +1715,33 @@ async function onFiles(files){
 }
 
 // ---------- просмотр ----------
+function linkLabel(u){
+  try{
+    var d=decodeURIComponent(u);
+    if(d.indexOf("chromewebstore.google.com")>=0){
+      var seg=(d.split("/detail/")[1]||"").split("/")[0].replace(/-/g," ").trim();
+      seg=seg.replace(/\s+/g," ");
+      return "Chrome Web Store — "+(seg.length>34?seg.slice(0,34)+"…":seg);
+    }
+    if(d.indexOf("pypi.org")>=0) return "PyPI — "+d.split("/project/")[1].replace(/\/+$/,"");
+    if(d.indexOf("github.com")>=0) return "GitHub — "+d.split("github.com/")[1].replace(/\/+$/,"");
+    if(d.indexOf("shortlst.xyz")>=0) return "Сайт shortlst.xyz";
+    if(d.indexOf("jobun.ru")>=0) return "Сайт jobun.ru";
+    return d.replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
+  }catch(e){return u;}
+}
+function drawLinks(txt){
+  var box=el("vwLinks");if(!box)return;
+  var m=String(txt||"").match(/https?:\/\/[^\s<>"']+/g)||[];
+  var seen={},out=[];
+  m.forEach(function(u){u=u.replace(/[).,;!]+$/,"");if(!seen[u]){seen[u]=1;out.push(u);}});
+  if(!out.length){box.innerHTML="";box.style.display="none";return;}
+  box.innerHTML=out.map(function(u){
+    var h=u.replace(/"/g,"%22");
+    return '<a class="btn" href="'+h+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#fff;border:1px solid var(--acc);color:var(--acc);border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700">\uD83D\uDD17 '+linkLabel(u)+'</a>';
+  }).join("");
+  box.style.display="block";
+}
 function openView(id){
   var it=null;
   for(var i=0;i<items.length;i++)if(items[i].id===id)it=items[i];
@@ -1732,6 +1760,7 @@ function openView(id){
   if(bigB){vwUrl=URL.createObjectURL(bigB);img.src=vwUrl;}else{img.removeAttribute("src");}
   el("vwName").value=it.name||"";
   el("vwDesc").value=it.desc||"";
+  drawLinks(it.desc||"");
   el("vwDesc").style.height="";
   growTA(el("vwDesc"),92,0.42);
   el("vwRed").value=it.red||"";
