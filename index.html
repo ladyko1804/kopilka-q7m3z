@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v121 -->
+<!-- версия v122 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -255,7 +255,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
       <select class="shop" id="boughtSel">
         <option value="">Мои покупки</option>
         <option value="yes">✓ Пробовала</option>
-        <option value="no">Ещё не пробовала</option>
+        <option value="no">Ещё не покупала</option>
       </select>
       <select class="shop" id="tagSel">
         <option value="">Все</option>
@@ -933,7 +933,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#f6f3ec;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#4a463f"></div>
     <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:15px;font-weight:700">Найти, где купить</button>
-    <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#2f6d4f"> Уже покупала / пробовала</label>
+    <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#2f6d4f"> Куплено</label>
     <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <select id="vw-medal" class="inp" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
@@ -1554,7 +1554,7 @@ function render(){
       +'<div class="tx">'
       +(hasName?'<div class="t">'+xesc(it.name)+'</div>':'')
       +((it.rate||it.medal||it.awd||it.tag==="int"||it.bought)?'<div class="badges">'
-          +(it.bought?'<span class="badge b-my">✓ пробовала</span>':'')
+          +(it.bought?'<span class="badge b-my">✓ куплено</span>':'')
           +(it.rate?'<span class="badge b-viv">★ '+xesc(it.rate)+'</span>':'')
           +((it.medal||it.awd)?'<span class="badge b-cup" title="'+xesc(it.awards||it.awd||it.medal)+'">🏆 '+xesc(it.medal||it.awd)+'</span>':'')
           +(it.tag==="int"?'<span class="badge b-int">✨ интересное</span>':'')
