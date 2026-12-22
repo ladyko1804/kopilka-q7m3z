@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v115 -->
+<!-- версия v117 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -146,6 +146,13 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .info p{font-size:15px;line-height:1.55;color:#3a362e;margin:0 0 10px}
 .info .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
 .info .box b{color:var(--acc)}
+.appgrp{margin:10px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 14px}
+.appgrp>summary{font-size:16px;font-weight:800;color:var(--ink);padding:12px 2px;cursor:pointer;list-style:none}
+.appgrp>summary::-webkit-details-marker{display:none}
+.appgrp>summary:before{content:'▸ ';color:var(--acc)}
+.appgrp[open]>summary:before{content:'▾ '}
+.apkol{margin:4px 0 12px 18px;padding:0}
+.apkol li{font-size:14px;line-height:1.5;margin-bottom:8px;color:#3a362e}
 .info ul{margin:6px 0 10px 18px;padding:0}
 .info li{font-size:15px;line-height:1.5;margin-bottom:6px;color:#3a362e}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#23211d;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -736,6 +743,24 @@ label.locked input{pointer-events:none;background:#f6f3ec}
         <div class="g"><b>Чего в архиве нет</b><div class="gg">папка со всем, что агент отдавал раньше (930 МБ), и данные DofaMin — они только в телефоне</div><div class="gg">раз в неделю приходит напоминание выгрузить их вручную</div></div>
         <div class="g"><b>Код приложений</b><div class="gg">и так лежит на GitHub — отдельно бэкапить не нужно</div></div>
       </div>
+
+      <h2 id="appsGroup">Приложения</h2>
+      <p>Здесь — про то, как приложение DofaMin может стать настоящей программой на телефоне (APK), и что для этого нужно.</p>
+      <details class="appgrp">
+        <summary>APK своими руками (без Google Play)</summary>
+        <ol class="apkol">
+          <li><b>Среда сборки.</b> Android Studio или, проще, только SDK + Gradle — ставится на мою машину (Linux), нужно место под пару гигабайт.</li>
+          <li><b>Ключ подписи.</b> Любой APK подписывается ключом — генерируется один раз (keytool), файл хранится у меня. Потеряешь ключ — обновить приложение не получится.</li>
+          <li><b>Структура.</b> Сейчас DofaMin — один HTML-файл и звуки. В APK — оболочка: окно WebView, которое грузит страницу. Плюс фоновый таймер, уведомления и разрешение «рисовать поверх» (для будущего управления чужим приложением).</li>
+          <li><b>Сборка.</b> Gradle собирает .apk — я присылаю файл тебе.</li>
+          <li><b>Установка.</b> Скачиваешь, «Разрешить установку из неизвестного источника» → «Всё равно установить». Как с банковскими приложениями.</li>
+          <li><b>Обновления.</b> Каждое обновление — новый APK и установка поверх (данные сохраняются, ключи те же). Обновлять придётся вручную, не через магазин.</li>
+        </ol>
+      </details>
+      <details class="appgrp">
+        <summary>Почему APK даёт звук в фоне, а браузер — нет</summary>
+        <p>Веб-страница может звонить, только пока открыта или работает в фоне. Android не разрешает вебу будильник. В APK появляется собственная служба — она держит таймер и звенит даже с закрытым приложением и спящим телефоном.</p>
+      </details>
     </div>
   </section>
 
