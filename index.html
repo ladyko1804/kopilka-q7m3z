@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v120 -->
+<!-- версия v121 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -2147,6 +2147,11 @@ el("glist").onclick=async function(ev){
   var gid=row.getAttribute("data-gid");
   var g=groups.filter(function(x){return x.id===gid;})[0];
   if(!g)return;
+  if(!act){
+    filterGid=gid;filterCat="";query="";
+    if(el("q"))el("q").value="";
+    setTab("feed");render();window.scrollTo(0,0);return;
+  }
   if(act==="ren"){
     var n=prompt("Новое название группы:",g.name);
     if(n===null)return;
