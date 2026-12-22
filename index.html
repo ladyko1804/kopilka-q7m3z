@@ -179,7 +179,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
 <body>
 
 <header>
-  <div class="h1">Копилка</div>
+  <div class="h1">Копилка <span id="verNum" style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px"></span></div>
   <div class="sub" id="countLine">фото с описанием по группам</div>
   <button id="refreshBtn" type="button">⟳ Обновить</button>
 </header>
@@ -2926,5 +2926,6 @@ if(nav){
 })();
 </script>
 
+<script>try{var _vm=document.documentElement.outerHTML.match(/версия v(\d+)/);var _ve=document.getElementById("verNum");if(_vm&&_ve)_ve.textContent="v"+_vm[1];}catch(e){}</script>
 </body>
 </html>
