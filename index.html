@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v117 -->
+<!-- версия v118 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1219,7 +1219,29 @@ function busy(on,txt){
   var b=el("busy");
   if(on){b.textContent=txt||"Собираю файл…";b.hidden=false;}else{b.hidden=true;}
 }
+
+function ydToken(){try{return localStorage.getItem('ya_disk_token')||''}catch(e){return ''}}
+function ydSave(name,body){
+  var tok=ydToken(); if(!tok) return Promise.reject(new Error('нет токена'));
+  var dir='/МойАгент_бэкап/Приложения'; var H={Authorization:'OAuth '+tok};
+  function jerr(r,what){ return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||''}catch(e){m=String(t).slice(0,120)}throw new Error(what+' ['+r.status+'] '+(m||''));});}
+  return fetch('https://cloud-api.yandex.net/v1/disk/resources?path='+encodeURIComponent(dir),{method:'PUT',headers:H})
+    .then(function(r){ if(r.status===409||r.ok)return; return jerr(r,'папка'); })
+    .then(function(){ return fetch('https://cloud-api.yandex.net/v1/disk/resources/upload?overwrite=true&path='+encodeURIComponent(dir+'/'+name),{headers:H}); })
+    .then(function(r){ if(!r.ok)return jerr(r,'ссылка'); return r.json(); })
+    .then(function(j){ if(!j||!j.href)throw new Error('нет ссылки'); return fetch(j.href,{method:'PUT',body:body}); })
+    .then(function(r){ if(!r.ok)throw new Error('загрузка ['+r.status+']'); return name; });
+}
+
 function download(blob,filename){
+  if(ydToken()){
+    var m=/\.[A-Za-z0-9]+$/.exec(filename)||[''];
+    var d=new Date(),p=function(n){return (n<10?'0':'')+n};
+    var yname='Kopilka_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+m[0];
+    toast('Отправляю на Яндекс.Диск…');
+    ydSave(yname,blob).then(function(nm){toast('На Яндекс.Диске: '+nm);}).catch(function(e){toast('Диск: '+e.message);});
+    return;
+  }
   var url=URL.createObjectURL(blob);
   var a=document.createElement("a");
   a.href=url;a.download=filename;document.body.appendChild(a);a.click();
