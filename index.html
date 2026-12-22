@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v119 -->
+<!-- версия v120 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -184,6 +184,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
   <div style="display:flex;align-items:center;gap:10px">
     <div class="h1">Копилка <span id="verNum" style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px"></span></div>
     <button id="refreshBtn" type="button" title="Обновить" aria-label="Обновить">⟳</button>
+    <button id="backupBtn" type="button" title="Сохранить копию" aria-label="Сохранить копию" style="width:38px;height:38px;flex:0 0 38px;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:12px;font-size:19px;padding:0;line-height:1;display:inline-flex;align-items:center;justify-content:center">💾</button>
   </div>
   <div class="sub" id="countLine">фото с описанием по группам</div>
 </header>
@@ -812,8 +813,6 @@ label.locked input{pointer-events:none;background:#f6f3ec}
   <button data-tab="feed" class="on">Лента</button>
   <button data-tab="groups">Группы</button>
   <button data-tab="export">Скачать</button>
-  <button data-tab="deg">🥂 Дегустация</button>
-  <button data-tab="info">Инфо</button>
 </nav>
 
 <button class="fab" id="fab" aria-label="Добавить фото">+</button>
@@ -2484,6 +2483,23 @@ el("refreshBtn").onclick=async function(){
     await fetch("inbox.json?cb="+Date.now(),{cache:"no-store"});
   }catch(e){}
   location.replace(location.pathname+"?u="+Date.now());
+};
+el("backupBtn").onclick=async function(){
+  var b=el("backupBtn"); if(!b)return;
+  b.disabled=true;
+  try{
+    var z=await buildBackup();
+    if(ydToken()){
+      var d=new Date(),p=function(n){return (n<10?'0':'')+n};
+      var nm='Kopilka_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'.zip';
+      toast('Отправляю на Яндекс.Диск…');
+      ydSave(nm,z).then(function(n){toast('На Яндекс.Диске: '+n);}).catch(function(e){dl(z,'Копилка_приложение_'+ymd()+'.zip');toast('Диск: '+e.message+' — скачиваю файлом');});
+    }else{
+      dl(z,'Копилка_приложение_'+ymd()+'.zip');
+      toast('Копия скачивается');
+    }
+  }catch(e){toast('Не получилось: '+e.message);}
+  b.disabled=false;
 };
 el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
 el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
