@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v122 -->
+<!-- версия v123 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1226,7 +1226,7 @@ function busy(on,txt){
 function ydToken(){try{return localStorage.getItem('ya_disk_token')||''}catch(e){return ''}}
 function ydSave(name,body){
   var tok=ydToken(); if(!tok) return Promise.reject(new Error('нет токена'));
-  var dir='/МойАгент_бэкап/Приложения'; var H={Authorization:'OAuth '+tok};
+  var dir='/МойАгент_бэкап/Копии данных приложений'; var H={Authorization:'OAuth '+tok};
   function jerr(r,what){ return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||''}catch(e){m=String(t).slice(0,120)}throw new Error(what+' ['+r.status+'] '+(m||''));});}
   return fetch('https://cloud-api.yandex.net/v1/disk/resources?path='+encodeURIComponent(dir),{method:'PUT',headers:H})
     .then(function(r){ if(r.status===409||r.ok)return; return jerr(r,'папка'); })
