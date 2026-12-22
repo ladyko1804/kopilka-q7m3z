@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v123 -->
+<!-- версия v124 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1216,7 +1216,8 @@ function xline(it){var a=[];for(var i=0;i<XF.length;i++){var f=XF[i];if(f!=="awa
 var vwUrl=null;
 function toast(txt){
   var t=el("toast");t.textContent=txt;t.className="toast on";
-  clearTimeout(t._h);t._h=setTimeout(function(){t.className="toast";},1800);
+  var _ms=/Яндекс\.Диске|Диск:|Отправляю|Собираю/.test(txt)?8000:1800;
+  clearTimeout(t._h);t._h=setTimeout(function(){t.className="toast";},_ms);
 }
 function busy(on,txt){
   var b=el("busy");
