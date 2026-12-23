@@ -20,7 +20,7 @@ body.big .card .t{font-size:17px}
 body.big .card .d{-webkit-line-clamp:4;font-size:14px}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
 header{padding:16px 16px 6px;position:relative}
-#refreshBtn{width:38px;height:38px;flex:0 0 38px;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:12px;font-size:19px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+#refreshBtn{width:44px;height:44px;flex:0 0 44px;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:13px;font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
 #refreshBtn.spin{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 #refreshBtn:disabled{opacity:.6}
@@ -167,7 +167,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
 <header>
   <div style="display:flex;align-items:center;gap:10px">
     <div class="h1">Копилка <span id="verNum" style="font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px"></span></div>
-    <button id="refreshBtn" type="button" title="Обновить" aria-label="Обновить">⟳</button>
+    <button id="refreshBtn" type="button" title="Обновить" aria-label="Обновить"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button>
     <button id="backupBtn" type="button" title="Сохранить копию" aria-label="Сохранить копию" style="width:38px;height:38px;flex:0 0 38px;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:12px;font-size:19px;padding:0;line-height:1;display:inline-flex;align-items:center;justify-content:center">💾</button>
   </div>
   <div class="sub" id="countLine">фото с описанием по группам</div>
