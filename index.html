@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v125 -->
+<!-- версия v126 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -133,13 +133,6 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .info{padding:4px 4px 30px}
 .info h2{font-size:19px;margin:18px 0 8px;letter-spacing:-.2px}
 [hidden]{display:none !important}
-.deglab{display:block;font-size:14px;font-weight:600;color:#3a362f}
-.degrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-.degrow input,.degrow textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
-.degrow .row2{display:flex;gap:8px;margin-top:6px}
-.degrow .row2 input{flex:1}
-.degrow .rm{border:0;background:#fbeaea;color:#a33;border-radius:10px;padding:0 12px;font-size:16px}
-.degsaved{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
 .grapes{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 18px}
 .g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .g b{font-size:16px;color:#23211d}
@@ -162,19 +155,10 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .busy{position:fixed;inset:0;background:rgba(247,245,240,.9);z-index:70;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--acc)}
 .busy[hidden]{display:none}
 
-.degcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;cursor:pointer}
-.degcard b{display:block;font-size:17px;letter-spacing:-.2px}
-.degcard .sub2{font-size:13px;color:var(--muted);margin-top:3px}
-.degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2ecdf;color:#7c7668}
-.degcard .degtag.soon{background:#e8f1eb;color:#2f6d4f}
-.degback{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
 
 .lockbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
 .lockbtn-on{background:#2f6d4f;color:#fff;border-color:#2f6d4f}
-.locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#f6f3ec}
-.locked .degrow .rm{display:none}
 label.locked input{pointer-events:none;background:#f6f3ec}
-#degSave,#degRSave{display:none}
 .findbtn{margin-left:auto;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;line-height:1.2;flex:0 0 auto}
 </style>
 </head>
@@ -197,82 +181,8 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     </div>
     <div class="chips" id="chips"></div>
     <div class="shoprow">
-      <select class="shop" id="sortSel">
-        <option value="value">Лучшее за цену</option>
-        <option value="rate">По оценке Vivino</option>
-        <option value="new">Сначала новые</option>
-        <option value="price">Сначала дешёвые</option>
-        <option value="priceDesc">Сначала дорогие</option>
-        <option value="medal">Сначала с наградами</option>
-      </select>
-      <select class="shop" id="kindSel">
-        <option value="">Все типы</option>
-        <option>Белое</option>
-        <option>Красное</option>
-        <option>Розовое</option>
-        <option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option>
-      </select>
-      <select class="shop" id="sweetSel">
-        <option value="">Сладость</option>
-        <option>Сухое</option>
-        <option>Полусухое</option>
-        <option>Полусладкое</option>
-        <option>Сладкое</option>
-        <option>Брют</option>
-      </select>
-      <select class="shop" id="priceSel">
-        <option value="">Цена</option>
-        <option value="p1">до 700 ₽</option>
-        <option value="p2">700–1200 ₽</option>
-        <option value="p3">1200–2000 ₽</option>
-        <option value="p4">от 2000 ₽</option>
-      </select>
-      <select class="shop" id="grapeSel">
-        <option value="">Сорт</option>
-      </select>
-      <select class="shop" id="foodSel">
-        <option value="">Еда</option>
-        <option>рыба</option>
-        <option>морепродукты</option>
-        <option>мясо</option>
-        <option>птица</option>
-        <option>сыр</option>
-        <option>фрукты</option>
-        <option>десерт</option>
-        <option>овощи</option>
-        <option>паста</option>
-        <option>аперитив</option>
-      </select>
-      <select class="shop" id="occSel">
-        <option value="">Повод</option>
-        <option>вечер</option>
-        <option>торжество</option>
-        <option>новый год</option>
-        <option>к десерту</option>
-        <option>к рыбе</option>
-        <option>подарок</option>
-      </select>
-      <select class="shop" id="boughtSel">
-        <option value="">Мои покупки</option>
-        <option value="yes">✓ Пробовала</option>
-        <option value="no">Ещё не покупала</option>
-      </select>
-      <select class="shop" id="tagSel">
-        <option value="">Все</option>
-        <option value="top">🌟 Восторг (4,2+)</option>
-        <option value="int">✨ Интересное</option>
-        <option value="cup">🏆 С наградой</option>
-        <option value="viv">★ С оценкой Vivino</option>
-      </select>
-      <button class="chip" id="top10Btn" style="flex:0 0 auto;height:auto">Топ-10</button>
-      <select class="shop" id="medalSel">
-        <option value="">Все медали</option>
-        <option>Золото</option>
-        <option>Серебро</option>
-        <option>Бронза</option>
-      </select>
-      <button class="chip" id="bigBtn" style="flex:0 0 auto;height:auto">Крупно</button>
       <select class="shop" id="shopSel" hidden></select>
+      <button class="chip" id="bigBtn" style="flex:0 0 auto;height:auto">Крупно</button>
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="feedEmpty">Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.</div>
@@ -281,7 +191,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
   <section id="tab-groups" hidden>
     <div class="glist" id="glist"></div>
     <button class="btn big" id="newGroup">+ Новая группа</button>
-    <div class="muted">Группы — это полки: «Вино», «Косметика», «Дом», «Подарки». В выгрузке каждая группа станет отдельной папкой.</div>
+    <div class="muted">Группы — это полки: «Здоровье», «Косметика», «Информация». В выгрузке каждая группа станет отдельной папкой.</div>
     <div id="trashWrap" hidden style="margin-top:18px">
       <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px">Корзина · <span id="trashCount">0</span></div>
       <div class="muted" style="margin:0 0 10px">Удалённое лежит здесь и не пропадает. Можно вернуть.</div>
@@ -289,494 +199,8 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     </div>
   </section>
 
-  <section id="tab-deg" hidden>
-    <div class="info">
-      <h2>Дегустация Винью Верде</h2>
-      <img src="deg/vinho_verde_v2.jpg" alt="Пять бутылок Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 14px">
-      <p>Пять бутылок, один вечер. Задача — понять, какой стиль твой: лёгкий купаж с Лоурейру или плотный Альваринью из Монсана.</p>
-
-      <h2>Почему именно такой порядок</h2>
-      <p>Правило дегустации: сначала самое лёгкое и нейтральное, в конце — самое ароматное и плотное. Если начать с Альваринью, всё остальное покажется водой, поэтому он идёт последним. Внутри ряда — от простого купажа к сложному:</p>
-      <div class="grapes">
-        <div class="g"><b>1. Dona Flor</b><div class="gg">9,5%, самое лёгкое и нейтральное — разминка для вкуса</div></div>
-        <div class="g"><b>2. Alma Forte (Terreiro)</b><div class="gg">11%, с лёгкими пузырьками — покажет, нравится ли тебе фризанте</div></div>
-        <div class="g"><b>3. Casal da Seara Branco</b><div class="gg">10%, чистый Лоурейру с Аринту — классика стиля</div></div>
-        <div class="g"><b>4. Lindeza Grande Escolha</b><div class="gg">11,5%, Лоурейру + Альваринью — самый сложный купаж</div></div>
-        <div class="g"><b>5. Adega de Monção Escolha</b><div class="gg">12%, Альваринью моносорт из Монсана — финал, самое плотное</div></div>
-      </div>
-
-      <h2>Вино 1. Dona Flor Vinho Verde DOC — 3,9</h2>
-      <p>Vivino 3,9 по 342 оценкам. 9,5%, сахар 4–18 г/дм³, Лоурейру, Аринту, Тражадура. Урожай 2024, розлив 04.12.2025. Самое лёгкое из пятёрки: цитрус, белые цветы, почти нет тела. Этикетка: акварельный букет — пион, персики, виноградная гроздь. С чем: салаты, лёгкий сыр, аперитив, просто так.</p>
-
-      <h2>Вино 2. Alma Forte, Terreiro — 4,1</h2>
-      <p>Vivino 4,1 по 1 262 оценкам. 11%, фризанте, то есть с лёгкими пузырьками. Свежее, фруктовое, цитрусовое, с коротким финишем. Этикетка: зелёная, с туканом и цветами гибискуса. С чем: креветки, лёгкие закуски, аперитив, овощи на гриле.</p>
-
-      <h2>Вино 3. Casal da Seara Branco — 4,1</h2>
-      <p>4,1 по линейке (7 862 оценки), отдельную страницу под эту бутылку Vivino не дал. 10%, Лоурейро и Аринту, Vinho Verde DOC. Мягкое, цветочное, с минеральностью и лавровым оттенком — классический вкус Лоурейру. Этикетка: светлая с бирюзовым орнаментом в стиле азулежу, «DESDE 1949» сверху. С чем: рыба на гриле, мидии, козий сыр.</p>
-
-      <h2>Вино 4. Lindeza Grande Escolha — 4,1</h2>
-      <p>Vivino 4,1 по 11 308 оценкам — самая надёжная оценка из пятёрки. 11,5%, Лоурейру, Альваринью, Тражадура, сахар 8–12 г/дм³. Урожай 2025, розлив 16.09.2026. Белые цветы, лавр, цитрус, лёгкие пузырьки; самое ароматное и сложное из купажей. Этикетка: светлая, орнамент в стиле азулежу, крупно «LINDEZA». С чем: устрицы, креветки, сардины, суши.</p>
-
-      <h2>Вино 5. Adega de Monção Vinho Verde Escolha — 3,7</h2>
-      <p>Vivino 3,7 по 4 294 оценкам — оценка ниже, чем у первых четырёх: людям нравится тропический аромат, но часть считает его слишком плотным для Винью Верде. 12%, Альваринью и Тражадура, Монсан-и-Мелгасу, DOC Vinho Verde. Урожай 2025, розлив 19.03.2026. Самое плотное и ароматное: персик, цитрус, белые цветы, солоноватый финиш. Этикетка: тёмная бутылка, жёлто-кремовая этикетка с видом виноградников над рекой. С чем: рыба, морепродукты, бакальяу.</p>
-
-      <p><b>Полные правила</b> — в карточке «Правила дегустации», группа «Дегустация»: порядок, бокалы, температура, сколько вин за вечер, что записывать.</p>
-      <h2>Vivino: что людям нравится в этих бутылках</h2>
-      <p>Цифра — средняя оценка на Vivino, в скобках — сколько человек оценили. Ниже — что чаще всего упоминают в отзывах.</p>
-      <div class="grapes">
-        <div class="g"><b>1. Dona Flor — 3,9 (342 оценки)</b><div class="gg">Разбора нот нет: отзывов слишком мало. Оценка держится на лёгкости и свежести — то, за что берут розе Винью Верде.</div></div>
-        <div class="g"><b>2. Alma Forte — 4,1 (1 264 оценки)</b><div class="gg">Ананас и тропики — 2 упоминания; яблоко и груша — 2; цитрус — 1. Людям нравится фруктовая лёгкость и пузырьки.</div></div>
-        <div class="g"><b>3. Casal da Seara — 4,1 (7 866 оценок)</b><div class="gg">Яблоко, абрикос, груша — 26 упоминаний; трава и сено — 7; тропики — 4; минералы — 4. Классический вкус Лоурейру, который узнают.</div></div>
-        <div class="g"><b>4. Lindeza — 4,1 (11 323 оценки)</b><div class="gg">Минералы, камень, земля — 14 упоминаний; клубника — 3. Хвалят за «каменную» свежесть и сложность купажа.</div></div>
-        <div class="g"><b>5. Adega de Monção — 3,7 (4 294 оценки)</b><div class="gg">Личи, ананас, киви — 16 упоминаний; сливки, масло, сыр — 10; перец и лавр — 3. Нравится тропический аромат, но часть людей считает его слишком плотным для Винью Верде.</div></div>
-      </div>
-
-      <h2>Вопросы, которые разговорят</h2>
-      <p>Под каждым вопросом — варианты ответа. Выбирайте, что ближе, или говорите своё. Правильных ответов нет, важно только то, что чувствуете вы.</p>
-
-      <h2>Сначала понюхай</h2>
-      <div class="grapes">
-        <div class="g"><b>1. Чем пахнет?</b><div class="gg">Выбери: свежий фрукт · цветы · трава и зелень · цитрус · что-то своё</div><div class="gg">Если бы это был фрукт — какой? Запах знакомый из дома или нет?</div></div>
-        <div class="g"><b>2. Понюхай ещё раз после глотка</b><div class="gg">Запах стал сильнее, слабее или другим? Появилось что-то новое?</div></div>
-      </div>
-
-      <h2>Теперь вкус</h2>
-      <div class="grapes">
-        <div class="g"><b>3. Что почувствовал первым?</b><div class="gg">Сладость · кислинку · горечь · пузырьки на языке · никак</div><div class="gg">Слюна во рту появилась — это кислота. Язык пощипывает — это пузырьки.</div></div>
-        <div class="g"><b>4. Какое оно по ощущению?</b><div class="gg">Как вода с соком — лёгкое · как чай — среднее · как сливки — плотное</div></div>
-        <div class="g"><b>5. Напиток из детства?</b><div class="gg">Компот · лимонад · сок · газировка · совсем не похоже</div></div>
-      </div>
-
-      <h2>Что к нему на стол</h2>
-      <div class="grapes">
-        <div class="g"><b>6. Что бы ты съел с этим вином?</b><div class="gg">Выбери два: рыба · креветки · курица · салат · сыр · оливки · помидоры · хлеб · колбаса · шоколад · фрукты · просто так</div></div>
-        <div class="g"><b>7. А с чем бы точно не стал?</b><div class="gg">Сладкое, острое, копчёное, тяжёлое? Почему — режет, задавливает, спорит?</div></div>
-        <div class="g"><b>8. Сладкое или солёное просится?</b><div class="gg">К нему больше идёт что-то сладкое или что-то солёное? А кислое?</div></div>
-        <div class="g"><b>9. Когда его пить?</b><div class="gg">Аперитив до еды · за ужином · вместо десерта · в жару</div></div>
-      </div>
-
-      <h2>Повод, место, люди</h2>
-      <div class="grapes">
-        <div class="g"><b>10. Где ты это пьёшь?</b><div class="gg">Дача · кухня · камин · балкон · пляж · терраса · шумная свадьба · тихий вечер</div></div>
-        <div class="g"><b>11. Кто рядом — и что за тост?</b><div class="gg">Кого бы позвал? Скажи одну фразу, с которой поднял бы бокал</div></div>
-        <div class="g"><b>12. Какой вечер, песня или фильм ему подходит?</b><div class="gg">Что играет, пока это налито? Светлое и звонкое, спокойное или громкое?</div></div>
-        <div class="g"><b>13. Если бы это вино было человеком</b><div class="gg">Сколько лет, какой характер, гость или хозяин? С кем бы дружило?</div></div>
-        <div class="g"><b>14. Три слова о нём</b><div class="gg">Любые — первое, что пришло. Не думая и не красиво</div></div>
-      </div>
-
-      <h2>И напоследок — покажи пальцем</h2>
-      <div class="grapes">
-        <div class="g"><b>15. Самое лёгкое и самое плотное</b><div class="gg">Не объясняй — просто покажи</div></div>
-        <div class="g"><b>16. Самое кислое</b><div class="gg">То, от которого «свело» и пошла слюна</div></div>
-        <div class="g"><b>17. Самое сладкое на вкус</b><div class="gg">Даже если знаешь, что оно сухое</div></div>
-        <div class="g"><b>18. Моё любимое — и почему</b><div class="gg">Одна причина, можно смешная</div></div>
-        <div class="g"><b>19. Взял бы ещё раз?</b><div class="gg">Да · нет · только если скидка</div></div>
-      </div>
-
-      <h2>Протокол дегустации</h2>
-      <p>Дата, участники, оценки. Сохраняется в этом телефоне — потом откроешь и вспомнишь, кто что сказал.</p>
-      <label class="deglab">Дата<input type="date" id="degDate" class="inp" style="margin-top:6px"></label>
-      <div id="degPeople" style="margin-top:12px"></div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button type="button" id="degAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">+ участник</button>
-        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
-      </div>
-      <div id="degList" style="margin-top:16px"></div>
-
-      <hr style="border:0;border-top:1px solid var(--line);margin:26px 0 18px">
-      <h2>Дегустация Armentia y Madrazo Reserva 2018</h2>
-      <img src="inbox/armentia-reserva-18.jpg" alt="Armentia y Madrazo Reserva 2018" style="width:100%;max-width:420px;border-radius:14px;border:1px solid var(--line);margin:6px 0 14px">
-      <p>Одно вино, один вечер. Задача — понять, нравится ли тебе классическая Риоха с выдержкой: сухая, с кожей и табаком, а не с джемом.</p>
-
-      <h2>Подготовка</h2>
-      <p>В холодильник на 25–30 минут, потом открыть и дать постоять 15–20 минут. Температура подачи 16–18 °C — прохладнее комнаты, но не холоднее. Бокал обычный, не флюте: вину нужно место для воздуха. Если в комнате жарко, держи бутылку в ведре с водой и парой кубиков льда — не в морозилке.</p>
-
-      <h2>Что искать — четыре шага</h2>
-      <div class="grapes">
-        <div class="g"><b>1. Цвет</b><div class="gg">Рубин с кирпичным ободком — это признак выдержки, 2018 год даёт себя знать. Держи бокал на белом фоне.</div></div>
-        <div class="g"><b>2. Запах</b><div class="gg">Вишня и сушёные фрукты, дальше кожа, табак и ваниль от дуба. Вдохни один раз тихо, потом коротко — резкий вдох убивает тонкие ноты.</div></div>
-        <div class="g"><b>3. Вкус</b><div class="gg">Танины мягкие, не вяжут. Кислота средняя, тело среднее+, 13,5%. Держи вино во рту 3–4 секунды: сухость по краям языка — это танины.</div></div>
-        <div class="g"><b>4. Финиш</b><div class="gg">Долгий, с сухофруктами и лёгким кофе. Если финиш обрывается через секунду — вино либо холодное, либо недодышалось.</div></div>
-      </div>
-
-      <h2>С чем и о чём спросить друзей</h2>
-      <p>На стол: баранина, говядина, хамон, выдержанные сыры, тёмный шоколад. Вопросы для компании, чтобы разговор пошёл: «чем пахнет — ягодами или кожей?», «кажется сухим или сладковатым?», «к какому мясу просится?». Сладковатый привкус у сухого вина — это не сахар, а спелый фрукт и дуб; для подруги, которая не пьёт сладкое, объясни это заранее.</p>
-
-      <h2>Протокол дегустации — Риоха</h2>
-      <p>Дата, участники, оценки. Хранится в этом телефоне отдельно от Винью Верде.</p>
-      <label class="deglab">Дата<input type="date" id="degRDate" class="inp" style="margin-top:6px"></label>
-      <div id="degRPeople" style="margin-top:12px"></div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button type="button" id="degRAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">+ участник</button>
-        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
-      </div>
-      <div id="degRList" style="margin-top:16px"></div>
-
-      <h2>Vivino: что людям нравится в этой Риохе</h2>
-      <p>4,0 по 182 оценкам — и вот что чаще всего пишут в отзывах.</p>
-      <div class="grapes">
-        <div class="g"><b>Дуб, ваниль, шоколад — 14 упоминаний</b><div class="gg">Главная похвала: бочка даёт мягкую ваниль и шоколад, за это и берут Reserva</div></div>
-        <div class="g"><b>Красные фрукты — 8</b><div class="gg">Вишня и гранат; в отзывах: «характерная Риоха с хорошей кислотностью и невысокими танинами»</div></div>
-        <div class="g"><b>Специи — 7</b><div class="gg">Лакрица, лавровый лист, корица</div></div>
-        <div class="g"><b>Тёмные фрукты — 5</b><div class="gg">Слива и тёмные ягоды</div></div>
-        <div class="g"><b>Кожа и земля — 5</b><div class="gg">«Полное тело, насыщенное, дубовые ноты»; «доступная и очень легко пьющаяся»</div></div>
-      </div>
-      <p>Чего ждать честно: половина отзывов — четвёрки, треть — тройки. Это добротное вино без «вау», зато Vivino ставит его в топ-4% всех вин мира и в топ-5% Риох.</p>
-    </div>
-  </section>
-
-  <section id="tab-info" hidden>
-    <div class="info">
-      <h2>Как выбирают вино</h2>
-      <p>Выбирают не «по правилам», а по трём вещам: повод, еда и твой вкус. Всё остальное вторично.</p>
-
-      <h2>1. Сначала еда, потом вино</h2>
-      <p>К рыбе и морепродуктам — белое сухое или розовое. К мясу — красное. К десерту — сладкое. К тосту — игристое. Если блюдо острое или в соусе, работает правило: вино не должно быть слаще еды, иначе покажется кислым. К острому — полусухое или белое с кислотностью.</p>
-
-      <h2>2. Сорт и регион — это карта вкусов</h2>
-      <ul>
-        <li><b>Совиньон Блан</b> — крыжовник, трава, лайм. Рыба, козий сыр, азиатская кухня.</li>
-        <li><b>Шардоне</b> — яблоко и сливки, с дубом — ваниль. Птица, рыба, сливочные соусы.</li>
-        <li><b>Рислинг</b> — цитрус и мёд, от сухого до сладкого. Пряная еда, свинина, азиатская кухня.</li>
-        <li><b>Пино Гриджио</b> — лёгкое, нейтральное. Аперитив, салаты, лёгкая рыба.</li>
-        <li><b>Альваринью и Винью Верде</b> — свежесть, лёгкие пузырьки. Рыба, морепродукты.</li>
-        <li><b>Темпранильо, Гарнача</b> — красные ягоды, мягкие танины. Мясо, сыры.</li>
-        <li><b>Саперави, Мальбек, Примитиво</b> — плотные, тёмные, с джемом. Стейк, дичь, барбекю.</li>
-      </ul>
-      <p>Зная, что тебе нравится, дальше просто ищешь знакомый сорт.</p>
-
-      <h2>3. Цена</h2>
-      <p>Дороже не значит лучше. До 700 ₽ — простые вина на каждый день. 700–1500 ₽ — самый разумный диапазон. 1500–2500 ₽ — заметный шаг в качестве. Выше — платишь за имя и редкость.</p>
-
-      <h2>4. Ориентир по качеству — Vivino</h2>
-      <div class="box">3,8 и выше — нормально.<br>4,0–4,2 — хорошо.<br>4,3 и выше — отлично.<br>Ниже 3,5 — середняк, брать только по акции.</div>
-
-      <h2>5. Что помогает, а что нет</h2>
-      <p><b>Помогает:</b> защищённые категории (DOCG, Rioja DOCa, шампанское, Gavi), сорт и производитель на этикетке, конкретный год у простых белых — свежий.</p>
-      <p><b>Не помогает:</b> медали на этикетке (их можно купить), слово «премиум», «выдержанное» у простого белого. Белые пьют молодыми.</p>
-
-      <h2>6. Алгоритм на 30 секунд</h2>
-      <div class="box">Реши повод и еду → выбери цвет → отфильтруй по цене → посмотри оценку → возьми то, где сорт знаком или описание совпало с любимым вкусом.</div>
-
-      <h2>Регион или сорт: как не путаться</h2>
-      <p>Названия на бутылке бывают двух видов: <b>сорт</b> (из какого винограда) и <b>место</b> (где сделано). Иногда пишут одно, иногда другое — отсюда путаница.</p>
-      <div class="grapes">
-        <div class="g"><b>Кьянти</b><div class="gg">место, Италия, Тоскана</div><div class="gg">сорт — Санджовезе</div></div>
-        <div class="g"><b>Бордо</b><div class="gg">место, Франция</div><div class="gg">сорт — Каберне Совиньон, Мерло</div></div>
-        <div class="g"><b>Бургундия</b><div class="gg">место, Франция</div><div class="gg">красное — Пино нуар, белое — Шардоне</div></div>
-        <div class="g"><b>Шабли</b><div class="gg">место, Франция (Бургундия)</div><div class="gg">сорт — Шардоне</div></div>
-        <div class="g"><b>Риоха</b><div class="gg">место, Испания</div><div class="gg">сорт — Темпранильо, к нему Гарнача</div></div>
-        <div class="g"><b>Винью Верде</b><div class="gg">место, Португалия</div><div class="gg">сорта — Лоурейро, Альваринью, Аринту</div></div>
-        <div class="g"><b>Просекко</b><div class="gg">место, Италия</div><div class="gg">сорт — Глера</div></div>
-        <div class="g"><b>Шампань</b><div class="gg">место, Франция</div><div class="gg">сорта — Шардоне, Пино нуар, Пино менье</div></div>
-        <div class="g"><b>Мальборо</b><div class="gg">место, Новая Зеландия</div><div class="gg">сорт — Совиньон Блан</div></div>
-      </div>
-      <p><b>Сорта, которые на этикетке пишут прямо:</b> Каберне Совиньон, Мерло, Пино нуар, Пинотаж, Пино Гриджио, Шардоне, Совиньон Блан, Рислинг, Темпранильо, Санджовезе, Гарнача, Мальбек, Шенен Блан, Мерло, Сира.</p>
-      <p><b>Простой признак:</b> если слово стоит в этом списке сортов — это сорт. Если его нет, а звучит как местность (Кьянти, Риоха, Шабли) — это регион, а сорт внутри него смотри в табличке выше.</p>
-
-      <h2>7. Шпаргалка по сортам</h2>
-      <p>Сорт — это и есть вкус. Нашла в описании знакомые слова — почти наверняка попадёшь.</p>
-      <div class="grapes">
-<div class="g"><b>Совиньон Блан</b><div class="gg">вкус: крыжовник, лайм, скошенная трава; сухое, кислое</div><div class="gg">с чем: рыба, козы сыры, салат с авокадо</div><div class="gg gn">зелёный вкус — любишь или нет. Ищи «мягкий» Новый Свет (Чили, НЗ), а не Луару</div></div>
-<div class="g"><b>Шардоне</b><div class="gg">вкус: яблоко, лимон; без дуба — свежее, с дубом — сливочное, ваниль</div><div class="gg">с чем: курица, рыба в сливках, сливочные сыры</div><div class="gg gn">«Шабли» = без дуба, свежее. Австралия/Калифорния = дуб, масло</div></div>
-<div class="g"><b>Рислинг</b><div class="gg">вкус: яблоко, персик, цитрус; от сухого до сладкого, высокая кислота</div><div class="gg">с чем: острое, азиатская еда, свинина, десерт</div><div class="gg gn">Германия: полусладкий — «Spätlese», сухой — «trocken». Кислота держит баланс сладости</div></div>
-<div class="g"><b>Гевюрцтраминер</b><div class="gg">вкус: роза, личи, сладкая специя; аромат сильнее вкуса</div><div class="gg">с чем: острое, карри, утка, фрукты, мягкий сыр</div><div class="gg gn">Самый «ароматный» сорт. Германия и Эльзас — эталон</div></div>
-<div class="g"><b>Мускат</b><div class="gg">вкус: виноград, цветы, медовость; почти всегда сладковатый</div><div class="gg">с чем: десерт, фрукты, аперитив, острое</div><div class="gg gn">Сладкий легко пьётся. Мускат Оттонель — самый «виноградный»</div></div>
-<div class="g"><b>Пино Гриджио</b><div class="gg">вкус: груша, белые цветы, лёгкое; почти без кислотности</div><div class="gg">с чем: рыба, морепродукты, лёгкие салаты</div><div class="gg gn">Безопасный выбор, но неглубокий. Италия — Гриджио, Эльзас — Гри</div></div>
-<div class="g"><b>Шенен Блан</b><div class="gg">вкус: яблоко, мёд, воск; бывает сухим и полусладким</div><div class="gg">с чем: рыба, свинина с фруктами, острое</div><div class="gg gn">ЮАР — лучшие. Пить молодым, кроме сладких версий</div></div>
-<div class="g"><b>Альваринью</b><div class="gg">вкус: цитрус, персик, лёгкие пузырьки, минеральность</div><div class="gg">с чем: рыба, морепродукты, суши</div><div class="gg gn">Винью Верде из Монсан-и-Мелгасу. Твой любимый тип — лёгкое, свежее</div></div>
-<div class="g"><b>Грюнер Вельтлинер</b><div class="gg">вкус: перец, травы, лайм; сухое, лёгкое</div><div class="gg">с чем: овощи, рыба, азиатская еда</div><div class="gg gn">Австрия. Один из самых «гастрономичных» белых</div></div>
-<div class="g"><b>Каберне Совиньон</b><div class="gg">вкус: чёрная смородина, перец, кедр; танины плотные</div><div class="gg">с чем: стейк, баранина, бургеры, твёрдый сыр</div><div class="gg gn">Выдержка в дубе = «кедр и сигара». Чили/Аргентина — мягче Франции</div></div>
-<div class="g"><b>Мерло</b><div class="gg">вкус: слива, вишня, шоколад; мягкие танины</div><div class="gg">с чем: мясо, паста с мясным соусом, пицца</div><div class="gg gn">Самое «дружелюбное» красное. Мягче Каберне, меньше вяжет</div></div>
-<div class="g"><b>Пино Нуар</b><div class="gg">вкус: вишня, малина, земляника, грибы; лёгкие танины</div><div class="gg">с чем: утка, курица, грибы, лосось</div><div class="gg gn">«Красное, которое пьётся как белое». Бургундия — эталон, НЗ/Чили — доступно</div></div>
-<div class="g"><b>Сира / Шираз</b><div class="gg">вкус: чёрный перец, ежевика, дым, копчёность</div><div class="gg">с чем: мясо на гриле, шашлык, пряное</div><div class="gg gn">Австралия = Шираз, мощный. Франция (Рона) = Сира, перчёнее</div></div>
-<div class="g"><b>Темпранильо</b><div class="gg">вкус: вишня, кожа, табак, ваниль от дуба</div><div class="gg">с чем: баранина, говядина, хамон, сыры</div><div class="gg gn">Основа Риохи. Уровни: Joven (молодое) → Crianza (дуб 1 год) → Reserva → Gran Reserva</div></div>
-<div class="g"><b>Санджовезе</b><div class="gg">вкус: кислая вишня, томат, травы, высокая кислотность</div><div class="gg">с чем: паста, пицца, томатные соусы, сыр</div><div class="gg gn">Кьянти, Брунелло. Кислое и «съедает» жирную еду</div></div>
-<div class="g"><b>Неббиоло</b><div class="gg">вкус: роза, вишня, дёготь, танины жёсткие</div><div class="gg">с чем: мясо, трюфель, выдержанные сыры</div><div class="gg gn">Бароло, Барбареско. Нужна еда и воздух — молодое пить тяжело</div></div>
-<div class="g"><b>Мальбек</b><div class="gg">вкус: слива, черника, какао; танины мягкие</div><div class="gg">с чем: стейк, баранина, барбекю</div><div class="gg gn">Аргентина (Мендоса) — сильное фруктовое. Твоя Big Game — как раз он</div></div>
-<div class="g"><b>Пинотаж</b><div class="gg">вкус: джем, дым, специи, земля; плотное</div><div class="gg">с чем: мясо на гриле, барбекю, пряное</div><div class="gg gn">ЮАР. Часто мягче Каберне, но бывает «жжёная резина» — ищи 4,0+</div></div>
-<div class="g"><b>Гарнача</b><div class="gg">вкус: малина, клубника, специи, сладкая фруктовость</div><div class="gg">с чем: мясо, овощи на гриле, пряное</div><div class="gg gn">Испания. Красное — плотное, белое (Гарнача Бланка) — свежее и лёгкое</div></div>
-<div class="g"><b>Примитиво / Зинфандель</b><div class="gg">вкус: варенье, инжир, сладкая вишня, высокий градус</div><div class="gg">с чем: барбекю, паста, томатное, острые колбасы</div><div class="gg gn">Италия (Примитиво) и США (Зинфандель). Яркое, сладковатое по вкусу, но сухое</div></div>
-<div class="g"><b>Саперави</b><div class="gg">вкус: черёмуха, ежевика, пряность, кислинка</div><div class="gg">с чем: шашлык, грузинская кухня, сыр сулугуни</div><div class="gg gn">Грузия. Кислее и ароматнее Каберне</div></div>
-<div class="g"><b>Карменер</b><div class="gg">вкус: перец, слива, немного зелени</div><div class="gg">с чем: мясо, паста, тушёное</div><div class="gg gn">Чили. Их особый сорт — мягкий Каберне с перчинкой</div></div>
-<div class="g"><b>Мурведр</b><div class="gg">вкус: ежевика, мясо, травы; плотное, тёплое</div><div class="gg">с чем: баранина, дичь, гриль</div><div class="gg gn">Юг Франции, Испания (Монастрель). Щедрое и полное</div></div>
-      </div>
-
-      <h2>8. Риоха простыми словами</h2>
-      <img src="deg/rioja_map.jpg" alt="Где находится Риоха на карте Испании" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 12px">
-      <p style="font-size:13px;color:#7c7668;margin:-4px 0 12px">Красным — Ла-Риоха, крошечная область между Кастилией, Наваррой и Страной Басков. Точка — Аро, где стоит бодега твоей Armentia y Madrazo.</p>
-      <h2>Схема: Испания → Риоха → сорта винограда</h2>
-      <p>Пока два сорта — Темпранильо и Гарнача. Дальше дорисуем: Масуэло, Грасиано, белые сорта Риохи, потом другие регионы.</p>
-      <p><b>Темпранильо — «испанский Пино Нуар»:</b> тонкий на вкус, с вишней. В Риохе это основа, к ней почти всегда подмешивают Гарначу — она даёт больше фрукта и тепла.</p>
-      <div style="position:relative;margin:6px 0 12px">
-        <img src="deg/rioja_grapes.jpg" alt="Схема: Испания — Риоха — сорта винограда" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line);margin:0">
-        <button type="button" id="riojaMapBtn" style="position:absolute;left:26%;top:35.2%;width:48%;height:5.4%;padding:0;border:0;border-radius:12px;background:#2f6d4f;color:#fff;font-size:14px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.18)">🗺 Карта</button>
-      </div>
-      <p>Риоха — регион на севере Испании, столица красных вин страны. Основа — сорт <b>Темпранильо</b>. Если на этикетке написано «Темпранильо с добавкой Гарначи и Масуэло», это значит: основное вино из Темпранильо, а Гарнача и Масуэло — два «помощника» в небольшой доле. Гарнача даёт мягкость и сладковатый фрукт, Масуэло — кислотность и свежесть. Смысл один: вкус получается полнее и мягче, чем из одного Темпранильо.</p>
-      <p>Вкус Риохи: вишня, кожа, табак, ваниль от бочки. Молодое — сочное и фруктовое, выдержанное — мягкое, с сушёной вишней и табаком. Лучшие хозяйства помечены <b>DOCa</b>.</p>
-      <h2>Выдержка на этикетке — читается как срок</h2>
-      <div class="grapes">
-        <div class="g"><b>Joven</b><div class="gg">0–1 год, без бочки или почти без неё</div><div class="gg">фруктовое, сочное, простое; пить молодым</div></div>
-        <div class="g"><b>Crianza</b><div class="gg">2 года всего, из них не меньше года в дубе</div><div class="gg">мягче, появляются ваниль и специи</div></div>
-        <div class="g"><b>Reserva</b><div class="gg">3 года всего, из них год в дубе</div><div class="gg">кожа, табак, сушёная вишня — как твоя Armentia 2018</div></div>
-        <div class="g"><b>Gran Reserva</b><div class="gg">5 лет всего, из них 2 года в дубе</div><div class="gg">самое сложное и дорогое, для особых случаев</div></div>
-      </div>
-      <h2>Чем Риоха отличается от соседей</h2>
-      <p>Риоха — не одно вино, а школа. Пять признаков, по которым её узнают в бокале.</p>
-      <div class="grapes">
-        <div class="g"><b>Сорт и купаж</b><div class="gg">Основа — Темпранильо, к нему Гарнача (фрукт и тепло), Масуэло (кислота и цвет), Грасиано (аромат)</div><div class="gg">Тот же приём, что Каберне с Мерло в Бордо, но из своих сортов — поэтому танины мягче</div></div>
-        <div class="g"><b>Дуб</b><div class="gg">Классика — американские бочки: ваниль, кокос, иногда укроп</div><div class="gg">Это и есть узнаваемый «ванильно-кожаный» почерк Риохи</div></div>
-        <div class="g"><b>Три части региона</b><div class="gg">Риоха-Альта (Аро) — прохладнее, элегантнее и кислотнее</div><div class="gg">Риоха-Алавеса — самые тонкие и ароматные; Риоха-Ориенталь (бывшая Баха) — жарче, плотнее, часто Гарнача</div></div>
-        <div class="g"><b>Статус</b><div class="gg">DO с 1925 года, первая в Испании DOCa — с 1991-го</div><div class="gg">С 2017 года можно указывать отдельные виноградники — «Viñedos Singulares»</div></div>
-        <div class="g"><b>Смысл слов на этикетке</b><div class="gg">Joven, Crianza, Reserva, Gran Reserva — закон, а не реклама: сроки выдержки прописаны в регламенте</div><div class="gg">Поэтому Reserva можно брать смело: вино уже выдержано за тебя</div></div>
-      </div>
-      <p><b>В две строки о сравнении.</b> Риера-дель-Дуэро — мощнее, темнее, крепче. Приорат — каменистый, концентрированный. Наварра — та же Гарнача, но проще. Бургундия — один сорт и терруар без купажа. Риоха — про баланс, мягкие танины и ванильно-кожаную пряность, и потому её легко узнать в бокале.</p>
-      <h2>Риоха по цене: читаем полку за 10 секунд</h2>
-      <div class="grapes">
-        <div class="g"><b>до 700 ₽</b><div class="gg">Joven — молодое, фруктовое, без дуба</div><div class="gg">пить сразу, не хранить</div></div>
-        <div class="g"><b>700–1000 ₽</b><div class="gg">Crianza — 2 года, из них не меньше года в дубе</div><div class="gg">ваниль, специи, яркий фрукт</div></div>
-        <div class="g"><b>1200–2000 ₽</b><div class="gg">Reserva — 3 года, из них год в дубе</div><div class="gg">кожа, табак, сушёная вишня; можно хранить до 8 лет</div></div>
-        <div class="g"><b>от 2500 ₽</b><div class="gg">Gran Reserva — 5 лет, из них 2 года в дубе</div><div class="gg">для особых случаев, держится 10+ лет</div></div>
-      </div>
-      <p><b>Важно:</b> это ориентир по одному хозяйству — уровень выдержки и есть то, за что доплачивают. Но в разных сетях цены гуляют на 300–500 ₽, поэтому всегда смотри само слово на этикетке, а не только цену. Хочешь мягкое и готовое к ужину — Reserva. Хочешь яркий фрукт и поменьше дуба — Crianza.</p>
 
 
-      <h2>9. Как хранить вино</h2>
-      <p>Главное — не в кухне у плиты и не на шкафу под солнцем. Вину вредят четыре вещи: тепло, свет, тряска и сухость воздуха. Идеал — 10–16 °C, темно, тихо, влажность 60–70%.</p>
-      <div class="grapes">
-        <div class="g"><b>Температура</b><div class="gg">10–16 °C для красных и белых; 8–12 °C для белых перед подачей; игристое 10–13 °C</div><div class="gg">Выше 20 °C вино стареет втрое быстрее и «варится»</div></div>
-        <div class="g"><b>Положение</b><div class="gg">Лёжа, чтобы пробка не пересыхала</div><div class="gg">Игристое и вино с винтовой крышкой можно стоя</div></div>
-        <div class="g"><b>Свет</b><div class="gg">Только темнота или тёмное стекло в шкафу</div><div class="gg">Солнце и лампа дают «запах мокрого картона»</div></div>
-        <div class="g"><b>Тряска и запахи</b><div class="gg">Не на холодильнике, не у стиральной машины, не рядом с бытовой химией</div><div class="gg">Пробка впитывает посторонние запахи</div></div>
-      </div>
-      <p><b>Где хранить без погреба:</b> нижняя полка холодильника (не морозилка), тёмная кладовка, шкаф в прихожей подальше от батареи, балкон только застеклённый и зимой с плюсовой температурой. Обычный бытовой винный шкаф — лучший вариант, если пить регулярно.</p>
-      <p><b>Сколько держится:</b> игристое и лёгкое белое — 1–2 года; простое красное — 2–4 года; вино с пометкой Reserva — до 6–8 лет; сладкое и креплёное — 5–10 лет. Год на этикетке — это урожай, а не срок хранения: старое дешёвое вино — почти всегда плохое.</p>
-      <p><b>Открытая бутылка:</b> красное — 2–3 дня, белое и розовое — 2–3 дня в холодильнике, игристое — сутки со специальной пробкой, полусладкое — до недели. Продлить можно вакуумной пробкой или перелив в меньшую бутылку под горлышко.</p>
-
-      <h2>10. Годы урожая: когда это важно</h2>
-      <div class="box"><b>Правило в двух строках.</b> До 1500 ₽ год почти ничего не решает — разница в бутылке будет не из-за года. Зато для белых, розовых и игристых важна свежесть: урожай не старше 2–3 лет. «Хороший год» — это история выдержанных красных и винтажного шампанского от 2500 ₽.</div>
-      <p>Что смотреть на полке подешевле: не год урожая, а <b>дату розлива</b> на контрэтикетке — белое и розовое лучше брать прошлого или этого года розлива. Если у белого за 800 ₽ стоит урожай пятилетней давности, это не выдержка, а залежавшийся товар.</p>
-      <p>Ниже — по каким годам сильны регионы, где год действительно важен. Он важен там, где вино живёт годами: выдержанные красные, винтажное шампанское, Бароло, Бордо, Бургундия. Для белых, розовых и игристых повседневных важнее не «хороший год», а свежий: урожай не старше 2–3 лет.</p>
-      <div class="grapes">
-        <div class="g"><b>Риоха</b><div class="gg">Сильные годы: 2010, 2011, 2015, 2016, 2019</div><div class="gg">Reserva и Gran Reserva этих лет держат 10+ лет</div></div>
-        <div class="g"><b>Бордо</b><div class="gg">2009, 2010, 2015, 2016, 2019, 2020</div><div class="gg">Великие годы — это про цену от 3000 ₽</div></div>
-        <div class="g"><b>Бургундия (Пино Нуар)</b><div class="gg">2015, 2016, 2019, 2020</div><div class="gg">Слабые: 2011, 2013, 2014 — часто разбавленные</div></div>
-        <div class="g"><b>Пьемонт (Бароло, Барбареско)</b><div class="gg">2010, 2014, 2016, 2019</div><div class="gg">Молодые танинные — пить с 8–10 лет выдержки</div></div>
-        <div class="g"><b>Германия, Рислинг</b><div class="gg">2015, 2018, 2019, 2020</div><div class="gg">Кислота держит сладость — можно брать и через 5 лет</div></div>
-        <div class="g"><b>Португалия (Дору, Винью Верде)</b><div class="gg">2011, 2017, 2019</div><div class="gg">Винью Верде — наоборот: чем моложе, тем лучше</div></div>
-      </div>
-      <p><b>Как не ошибиться:</b> если на бутылке за 800 ₽ стоит урожай пятилетней давности — это не «выдержка», а залежавшийся товар; белое и розовое такого года лучше не брать. И год на этикетке — это урожай, а не дата розлива: смотри ещё и дату розлива на контрэтикетке.</p>
-
-      <h2>11. Мои покупки: как хранить и когда пить</h2>
-      <p>Общее правило для всех: лёжа, в темноте, 10–16 °C, без тряски и запахов — нижняя полка холодильника или тёмная кладовка. Ниже — по бутылкам, от «пить скорее» к «может лежать».</p>
-      <div class="grapes">
-        <div class="g"><b>Alma Forte Frisante Branco</b><div class="gg">игристое жемчужное, 11%</div><div class="gg">пить в течение 1–2 месяцев — <b>до февраля 2027</b></div><div class="gg">пузырьки уходят первыми, дальше вино просто выдыхается</div></div>
-        <div class="g"><b>Адега де Монсан Винью Верде Эсколя</b><div class="gg">белое сухое, Альваринью, 11%</div><div class="gg">до весны 2027, крайний срок — лето 2027</div><div class="gg">Альваринью теряет аромат за год-полтора</div></div>
-        <div class="g"><b>Das Ist Gewürztraminer 2025</b><div class="gg">белое полусладкое, 10%</div><div class="gg">до конца 2027</div><div class="gg">сладкое держится дольше сухого, но аромат розы и личи тоже не вечен</div></div>
-        <div class="g"><b>Papo Amarelo Reserva</b><div class="gg">красное сухое, Сетубал</div><div class="gg">2029</div><div class="gg">плотное красное, три года спокойно</div></div>
-        <div class="g"><b>African King Pinotage 2023</b><div class="gg">красное сухое, ЮАР, 14%</div><div class="gg">2029</div><div class="gg">пинотаж мягкий, но не для долгого лежания</div></div>
-        <div class="g"><b>Big Game Malbec</b><div class="gg">красное сухое, Мендоса</div><div class="gg">2030</div><div class="gg">фрукт и мягкие танины, лучше раскроется через год-два</div></div>
-        <div class="g"><b>Арментия и Мадрасо Ресерва 2018</b><div class="gg">Риоха, Темпранильо, 13,5%</div><div class="gg">2030–2032</div><div class="gg">самая стойкая из покупок: уже готова, но и полежать может</div></div>
-      </div>
-      <p><b>Порядок, если пить по одной:</b> сначала Alma Forte, потом Адега де Монсан, затем Das Ist. Красные — в любом порядке, начиная с African King и Papo Amarelo, Арментию Ресерва оставить на праздник.</p>
-      <p><b>Коротко про открытую бутылку:</b> красное 2–3 дня, белое и розовое 2–3 дня в холодильнике, игристое — сутки со специальной пробкой, полусладкое — до недели.</p>
-
-      <h2>12. Где на бутылке дата розлива</h2>
-      <p>На импортном вине даты розлива часто нет на этикетке — её пишут на стекле или кодируют в номере партии. Порядок поиска:</p>
-      <div class="grapes">
-        <div class="g"><b>1. Низ обратной этикетки</b><div class="gg">самая мелкая строка внизу</div><div class="gg">ищи слова из таблицы ниже — «разлито в …»</div></div>
-        <div class="g"><b>2. Горло бутылки</b><div class="gg">точечная печать, как на чеке: белые или чёрные точки</div><div class="gg">там обычно срок годности и номер партии</div></div>
-        <div class="g"><b>3. Дно бутылки</b><div class="gg">лазерная гравировка на стекле у самого дна</div><div class="gg">посмотреть на просвет, повернув к лампе</div></div>
-        <div class="g"><b>4. Номер партии (Lote / Lot / Lotto)</b><div class="gg">часто первые цифры после буквы L и есть дата: L 26 03 19 = 19.03.2026</div><div class="gg">если не расшифровывается — дата розлива не указана</div></div>
-      </div>
-      <p><b>Как это пишут по странам:</b> Португалия — «Engarrafado em …», «Lote n. …» (бывает прямо «Lote n. on bottle», то есть номер на бутылке, а не на этикетке); Франция — «Mis en bouteille …»; Италия — «Imbottigliato …»; Испания — «Embotellado en …»; Германия — «Abfüller» и «Los» (партия).</p>
-      <p><b>Что датой не является:</b> GEU или Selo de Garantia (номер гарантийной пломбы у португальских вин), штрихкод, номер лицензии и «Alc. by Vol». Это не розлив.</p>
-      <p><b>Если даты нет совсем:</b> смотри год урожая на лицевой этикетке — для белого, розового и игристого чем свежее, тем лучше; для Винью Верде норма — текущий или прошлый год. У выдержанных красных наоборот: там урожай важнее розлива.</p>
-      <p><b>Пример:</b> Adega de Monção Vinho Verde Escolha — на оригинальной контрэтикетке только «Colheita 2025», «Alvarinho e Trajadura», 12% и «Lote n. on bottle»; дату 19.03.2026 взяли с печати на горле. Там же написано подавать при 10 °C и хранить лёжа.</p>
-
-      <h2>13. Что значит Reserva (и сколько можно держать)</h2>
-      <p>Слово «Reserva» — не обещание выдержки, а в разных странах значит разное. В Испании и Италии это закон, в Португалии и Новом Свете — маркетинг.</p>
-      <div class="grapes">
-        <div class="g"><b>Испания — закон</b><div class="gg">Reserva: минимум 3 года, из них год в бочке</div><div class="gg">Gran Reserva: 5 лет, из них 2 в бочке. Держать 6–10 лет, Gran Reserva 15–20</div></div>
-        <div class="g"><b>Италия — закон, но по вину</b><div class="gg">Riserva: у Бароло 5 лет, у Брунелло 5, у Кьянти 2</div><div class="gg">Настоящая выдержка, рассчитана на долгую жизнь</div></div>
-        <div class="g"><b>Португалия — маркетинг</b><div class="gg">Reserva = «отборная партия», лучшая в линейке</div><div class="gg">Лет выдержки за словом нет: пить 3–5 лет</div></div>
-        <div class="g"><b>Аргентина, Чили, ЮАР — маркетинг</b><div class="gg">Reserva почти ничего не значит, требований нет</div><div class="gg">Ориентир — цена и сорт, а не слово</div></div>
-      </div>
-      <p><b>Когда 10 лет в бутылке — это хорошо, а когда нет.</b> Выдержка работает только у вин с «скелетом»: плотные танины, высокая кислотность, концентрация. Это Риоха Reserva и Gran Reserva, Бароло, Бордо классё, бургундские премье-крю, винтажный портвейн. Массовое красное за 500–1500 ₽ рассчитано на 2–5 лет: через десять оно не выдерживается, а стареет — фрукт уходит, остаётся плоскость и привкус мокрого картона.</p>
-      <p><b>И условие, без которого ничего не работает:</b> стабильные 10–16 °C, темнота, лёжа, без тряски. У батареи любое вино, даже дорогое, умрёт за два-три года.</p>
-      <p><b>Простое правило:</b> Reserva по-испански или Riserva по-итальянски — держать 6–10 лет можно. Reserva из Португалии, Аргентины, Чили — пей в первые 3–5 лет. До 2000 ₽ и без Reserva/Cru — 3–5 лет, не больше.</p>
-
-      <h2>14. Винью Верде: регион и сорта</h2>
-      <p>Винью Верде — не сорт, а регион на северо-западе Португалии, между рекой Минью и Атлантикой. «Verde» значит «зелёное», то есть молодое: вино пьют в первый год жизни, пока живы свежесть и лёгкие пузырьки. Градус низкий — 8–12%, потому что виноград собирают рано, пока кислотность высокая.</p>
-      <img src="deg/vv_table.png" alt="Таблица стилей Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:8px 0 16px">
-      <img src="deg/vv_scheme.png" alt="Схема стилей Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 16px">
-      <p>Внутри DOC девять субрегионов: Монсан-и-Мелгасу, Лима, Каваду, Аве, Амаранте, Байан, Соза, Пайва и Башту. Самый знаменитый — Монсан-и-Мелгасу, родина Альваринью: там теплее, склоны из гранита над рекой, и вино получается плотнее и ароматнее.</p>
-      <h2>Главные сорта</h2>
-      <div class="grapes">
-        <div class="g"><b>Альваринью</b><div class="gg">персик, цитрус, белые цветы, плотное тело, 12–13%</div><div class="gg">главный дом — Монсан-и-Мелгасу, где его больше всего и где оно даёт максимум; основа твоей Adega de Monção</div></div>
-        <div class="g"><b>Лоурейру</b><div class="gg">лавр, белые цветы, мягкая кислотность, 9–11%</div><div class="gg">самый ароматный из «лёгких»; ищи слово Loureiro на этикетке</div></div>
-        <div class="g"><b>Аринту</b><div class="gg">цитрус, зелёное яблоко, свежесть, чуть больше кислоты</div><div class="gg">часто в купаже с Лоурейру — даёт «скелет»</div></div>
-        <div class="g"><b>Тражадура</b><div class="gg">груша, мягкость, невысокая кислотность</div><div class="gg">смягчает купаж, редко идёт одна</div></div>
-        <div class="g"><b>Авессу и Паде</b><div class="gg">травянистые, простые, для базовых купажей</div><div class="gg">в спиртных и самых дешёвых винах региона</div></div>
-      </div>
-      <p><b>Остальные сорта</b> DOC — местные и редкие, всего их около сорока пяти. Проверил по российской рознице: из них реально встречаются только два. <b>Виняу</b> (Vinhão) — красный сорт, из него делают красное Винью Верде, есть в «Красном и Белом», «Ароматном мире» и Decanter. <b>Бага</b> (Baga) — красный сорт из Байру, бывает в «Ароматном мире» (Marques de Marialva Baga Reserva). А вот Азал, Эшпадейру, Боррасал, Каиньо и Паде в России практически не найти — только в Португалии.</p>
-
-      <h2>Стили, которые встречаются на полке</h2>
-      <div class="grapes">
-        <div class="g"><b>Branco</b><div class="gg">белое, обычно полусухое или сухое, с лёгкими пузырьками</div><div class="gg">самый частый вариант, 8–11%</div></div>
-        <div class="g"><b>Alvarinho</b><div class="gg">моносорт из Монсана, 12–13%, самое плотное</div><div class="gg">дороже остальных, и это оправдано</div></div>
-        <div class="g"><b>Loureiro</b><div class="gg">моносорт, лавр и цветы, 9–11%</div><div class="gg">если любишь ароматное, но лёгкое — твой выбор</div></div>
-        <div class="g"><b>Rosé</b><div class="gg">розовое, свежее, клубника и цитрус</div><div class="gg">пить молодым, в год покупки</div></div>
-        <div class="g"><b>Espumante / Frisante</b><div class="gg">игристое и «жемчужное» — с пузырьками</div><div class="gg">Frisante — лёгкое, Espumante — полноценное игристое</div></div>
-        <div class="g"><b>Tinto</b><div class="gg">красное Винью Верде — редкость, лёгкое и терпкое</div><div class="gg">пьют охлаждённым, к мясу на гриле</div></div>
-      </div>
-      <h2>Что искать на этикетке и как пить</h2>
-      <p><b>DOC Vinho Verde</b> — значит вино сертифицировано в регионе. Плюс на горле должна быть пломба <b>Selo de Garantia</b> комиссии CVRVV: она подтверждает, что это настоящий Винью Верде, а не просто название. Смотри дату розлива: для этого вина год в бутылке уже много, идеал — последние 6–12 месяцев.</p>
-      <p><b>Пить</b> при 8–10 °C, молодым, в обычном винном бокале. Лёгкие пузырьки — не брак: углекислота остаётся естественно, потому что вино не выбраживает до конца.</p>
-      <p><b>С чем:</b> рыба, морепродукты, устрицы, мидии, креветки, сардины, суши, салаты, козий сыр, аперитив. Не с мясом, не с шоколадом.</p>
-      <p><b>Хранить:</b> лёжа, 8–12 °C, темно, и не дольше года — это вино не для выдержки.</p>
-
-      <h2>15. Винью Верде на уровне кависта</h2>
-      <p><b>Статус.</b> Região Demarcada dos Vinhos Verdes — одна из старейших контролируемых зон Европы: границы установлены 18 сентября 1908 года, регламент производства и торговли — в 1926-м. Сертифицирует комиссия CVRVV, она же выдаёт пломбы. Первое письменное упоминание термина «Vinho Verde» — 1606 год.</p>
-      <p><b>География.</b> Весь северо-запад Португалии, от реки Минью на границе с Галисией до Атлантики. Климат атлантический: мягкая зима, дождливое лето, 1500–2000 мм осадков в год — одно из самых влажных мест Европы. Почвы в основном гранитные, ближе к океану песчаные. Лозы растут на шпалерах и террасах, часто высоко над землёй, чтобы проветривать от сырости.</p>
-      <p><b>Девять субрегионов и их характер:</b> Монсан-и-Мелгасу — тепло и сухо, закрыт горами от океана, дом Альваринью, самые плотные вина; Лима — свежие и ароматные, Лоурейру; Каваду — сбалансированные; Аве — лёгкие, много красных сортов; Амаранте — прохладнее, кислотные; Байан — террасы над Дору, плотнее; Соза — мягкие, простые; Пайва — лёгкие; Башту — высокогорные, самые кислые.</p>
-      <p><b>Сорта.</b> Разрешено около 45 сортов. Белые: Альваринью (персик, цитрус, тело), Лоурейру (лавр, цветы, мягкость), Аринту (цитрус, кислотный «скелет»), Тражадура (груша, мягкость), Авессу (травянистый, кислотный), Азал (яблоко, прохлада), Паде (нейтральный, для базовых купажей), Боррасал. Красные: Виняу (тёмный сок, кислотность и терпкость — основа красного Винью Верде), Эшпадейру (лёгкий, клубника), Падейру (рано созревает, даёт цвет и мягкость).</p>
-      <p><b>Как делают.</b> Сбор ранний, чтобы сохранить кислотность. Брожение в стали при 15–18 °C, без бочки. Малоактическое брожение обычно блокируют — иначе уйдёт та самая свежесть. Часть CO2 сохраняют или добавляют микродозой: отсюда «agulha», лёгкая игристость, которая для этого вина норма, а не брак. Фильтруют рано, в продажу выпускают через 3–6 месяцев после урожая — вино должно быть молодым.</p>
-      <p><b>Категории.</b> Branco (белое тихое), Rosé (розовое), Tinto (красное), Espumante (игристое, классика или шарма), Frisante (лёгкое «жемчужное»), плюс пометки: Colheita — год урожая, Reserva — вино одного урожая с более высоким алкоголем (минимум на 0,5% выше базового) и лучшей дегустационной оценкой, моносорт — если сорт указан, его должно быть не меньше 85%.</p>
-      <p><b>Алкоголь и сахар.</b> По регламенту тихие вина DOC — от 8,5% до 14%. На практике базовые белые 9–11%, Альваринью 12–13%, красные 10–12%. Большая часть экспорта идёт полусухой (4–18 г/дм³), потому что так проще пить без еды; в Португалии чаще пьют сухие версии.</p>
-      <p><b>Дегустация: словарь кависта.</b> «Agulha» — лёгкие пузырьки на языке. «Aço» — стальная, хрустящая кислотность. «Mineral» — каменистый, солоноватый оттенок от гранита. Ароматы: лавр и белый перец (Лоурейру), персик и абрикос (Альваринью), зелёное яблоко и лайм (Аринту), груша (Тражадура).</p>
-      <p><b>Сервис.</b> Белые и розовые 8–10 °C, красное 12–14 °C, игристое 6–8 °C. Бокал обычный белый, для Альваринью — тюльпан, чтобы собрать аромат. Не взбалтывать: пузырьки — часть стиля.</p>
-      <p><b>Гастрономия: принцип.</b> Работает связка «высокая кислотность режет жир и соль»: морепродукты, устрицы, мидии, сардины, рыба в кляре, суши, салаты, козий сыр, оливки, бакальяу. Не идёт с мясом, шоколадом и сладкими десертами — вино станет казаться кислым.</p>
-      <p><b>Старение.</b> Базовое белое — 1–2 года, розовое — до года, красное — 2–3. Только топовое Альваринью (Soalheiro, Anselmo Mendes, Aphros) держит 5–10 лет и раскрывается мёдом и воском — исключение из правила «пить молодым».</p>
-      <p><b>Производители-ориентиры.</b> Quinta de Soalheiro и Anselmo Mendes — эталон Альваринью; Aphros — биодинамика; Quinta do Ameal — специалист по Лоурейру; Aveleda (марка Casal Garcia) — массовый, но честный; Quinta da Lixa — доступное Альваринью; Adega de Monção (Muralhas, Deu la Deu) и Adega de Ponte da Barca (Lindeza) — кооперативы с историей.</p>
-      <p><b>Частые заблуждения.</b> Что Винью Верде всегда с газами — нет, тихих версий больше. Что оно всегда сладкое — нет, полусухие делают в основном на экспорт. Что оно бывает только белым — есть розовое, красное и игристое. Что «пить в год покупки» абсолютное правило — для базовых да, для топ-Альваринью нет.</p>
-      <p><b>Цены.</b> В России базовые 500–1200 ₽, Альваринью 1500–2500, топовые 3000–6000. В Португалии в магазине дешевле втрое, поэтому цена в РФ — про импорт, а не про качество.</p>
-
-      <h2>16. Словарик: что значат слова про вино</h2>
-      <p>Это те слова, которыми описывают вино в магазине, в ресторане и в отзывах. Понимать их буквально не надо — надо знать, что искать во рту.</p>
-
-      <h2>Тело и плотность</h2>
-      <div class="grapes">
-        <div class="g"><b>Тело</b><div class="gg">общее ощущение «веса» вина во рту</div><div class="gg">лёгкое — как вода с соком; полное — как сливки</div></div>
-        <div class="g"><b>Плотное, полное</b><div class="gg">много вкуса, оно обволакивает рот и долго не уходит</div><div class="gg">обычно 13%+ и с выдержкой в дубе; Альваринью, Мальбек, Примитиво</div></div>
-        <div class="g"><b>Лёгкое, тонкое</b><div class="gg">почти прозрачное во рту, быстро исчезает</div><div class="gg">Винью Верде, Пино Гриджио, молодые белые</div></div>
-        <div class="g"><b>Водянистое</b><div class="gg">плотности нет совсем, как подкрашенная вода</div><div class="gg">это уже недостаток — вино разбавлено или переросло себя</div></div>
-        <div class="g"><b>Мощное</b><div class="gg">много алкоголя, вкуса и танинов одновременно</div><div class="gg">Амароне, Зинфандель, Бароло</div></div>
-      </div>
-
-      <h2>Кислота</h2>
-      <div class="grapes">
-        <div class="g"><b>Кислотность</b><div class="gg">слюна во рту, ощущение свежести по краям языка</div><div class="gg">высокая — Винью Верде, Рислинг, Совиньон; низкая — многие красные</div></div>
-        <div class="g"><b>Свежее</b><div class="gg">кислотность чувствуется, но приятно</div><div class="gg">похвала, а не недостаток</div></div>
-        <div class="g"><b>Кислое, резкое</b><div class="gg">кислота выпирает, хочется поморщиться</div><div class="gg">так бывает у недозрелого винограда</div></div>
-        <div class="g"><b>Плоское</b><div class="gg">кислоты нет, вкус «никакой»</div><div class="gg">часто у дешёвых полусладких</div></div>
-      </div>
-
-      <h2>Танины и сладость</h2>
-      <div class="grapes">
-        <div class="g"><b>Танины</b><div class="gg">вяжущее ощущение на дёснах, как от крепкого чая</div><div class="gg">есть только в красных и розовых; из кожицы и косточек</div></div>
-        <div class="g"><b>Вяжет, терпкое</b><div class="gg">сушит рот и дёсны</div><div class="gg">молодое Каберне, Саперави; со временем танины смягчаются</div></div>
-        <div class="g"><b>Бархатное, мягкое</b><div class="gg">танины есть, но не сушат</div><div class="gg">Мерло, Пинотаж, выдержанная Риоха</div></div>
-        <div class="g"><b>Сухое</b><div class="gg">сахара почти нет (до 4 г/л)</div><div class="gg">это не «кислое» и не «без вкуса»</div></div>
-        <div class="g"><b>Полусухое / полусладкое</b><div class="gg">сахар 4–18 и 18–45 г/л</div><div class="gg">ощущается как мягкость и округлость, а не как сироп</div></div>
-        <div class="g"><b>Брют</b><div class="gg">для игристого: сахара почти нет, до 12 г/л</div><div class="gg">Экстра брют — ещё суше</div></div>
-      </div>
-
-      <h2>Аромат, вкус, финиш</h2>
-      <div class="grapes">
-        <div class="g"><b>Аромат</b><div class="gg">то, что пахнет из бокала до глотка</div><div class="gg">у молодого вина — фрукты, цветы</div></div>
-        <div class="g"><b>Букет</b><div class="gg">сложный запах выдержанного вина</div><div class="gg">кожа, табак, грибы, сушёные фрукты</div></div>
-        <div class="g"><b>Минеральность</b><div class="gg">каменистый, солоноватый, «мокрый камень»</div><div class="gg">не реальный вкус камня, а ощущение сухости и свежести</div></div>
-        <div class="g"><b>Округлое</b><div class="gg">нет углов: кислотность, танины и сахар уравновешены</div><div class="gg">обычно похвала</div></div>
-        <div class="g"><b>Финиш, послевкусие</b><div class="gg">сколько вкус остаётся после глотка</div><div class="gg">короткий — 2–3 секунды, долгий — 10+; долгий = хороший знак</div></div>
-        <div class="g"><b>Баланс</b><div class="gg">ничто не выпирает: ни кислота, ни сахар, ни алкоголь</div><div class="gg">главный критерий качества</div></div>
-        <div class="g"><b>Структура</b><div class="gg">«скелет» вина: кислотность, танины, алкоголь</div><div class="gg">чем он крепче, тем дольше вино живёт</div></div>
-      </div>
-
-      <h2>Процессы и дефекты</h2>
-      <div class="grapes">
-        <div class="g"><b>Выдержка</b><div class="gg">время в бочке и/или бутылке до продажи</div><div class="gg">меняет фрукт на кожу, табак, орех</div></div>
-        <div class="g"><b>Декантация</b><div class="gg">перелить в графин, чтобы вино подышало</div><div class="gg">нужна молодым танинным красным, не нужна белым</div></div>
-        <div class="g"><b>Аэрация</b><div class="gg">контакт с воздухом</div><div class="gg">бокал-«крутить» — то же самое, но мягче</div></div>
-        <div class="g"><b>Окисленное</b><div class="gg">цвет потемнел, запах яблочного сока и уксуса</div><div class="gg">вино слишком долго стояло открытым</div></div>
-        <div class="g"><b>Пробковое</b><div class="gg">запах мокрого картона и плесени</div><div class="gg">дефект пробки, вино не пить — в ресторане меняют без вопросов</div></div>
-        <div class="g"><b>Варёное</b><div class="gg">запах джема и компота у вина, которое перегрели</div><div class="gg">типично для бутылок, стоявших у батареи или в машине летом</div></div>
-      </div>
-
-      <h2>Почему вино красит губы</h2>
-      <p>Это не краситель, а натуральные пигменты — <b>антоцианы</b> из кожицы винограда. Те же, что красят вишню, чернику и свёклу.</p>
-      <div class="grapes">
-        <div class="g"><b>Сильнее красят</b><div class="gg">Молодые вина (урожай этого и прошлого года), плотные сорта — Примитиво, Неро д’Авола, Шираз, Мальбек, Каберне</div><div class="gg">И всё, что долго стояло на кожице: аппассименто, рипассо, выдержанные красные</div></div>
-        <div class="g"><b>Слабее</b><div class="gg">Выдержанные и старые вина: пигмент уже осел, цвет ушёл в кирпичный</div><div class="gg">Белые и розовые почти не красят</div></div>
-        <div class="g"><b>Отчего заметнее</b><div class="gg">Сухие губы и сухая полость рта, сухое вино, помада</div><div class="gg">Слюна разбавляет пигмент — прополоскать рот водой, и след уходит</div></div>
-        <div class="g"><b>Про красители</b><div class="gg">Синтетических красителей в вине быть не должно — их находят только лабораторно в подделках</div><div class="gg">Разрешённый E163 — это те же антоцианы, вытяжка из кожицы винограда</div></div>
-      </div>
-      <p><b>Если капнуло на вещь:</b> смыть сразу холодной водой, не горячей; застарелое пятно — пятновыводитель с перекисью или кислородный, а не хлорка.</p>
-      <h2>Про твой вкус</h2>
-      <p>Тебе ближе не кислотные сухие, а вина с мягкой сладостью: полусухие и полусладкие, лёгкие, 10–12 градусов. Поэтому смотри на сладость и градус, а «сухое» бери там, где в описании есть «мягкое», «фруктовое», «округлое».</p>
-      <h2>17. Как научиться распознавать запахи и вкусы в вине</h2>
-      <p>«Я чувствую только вишню, а кожу и ваниль — нет» — это нормальный старт, а не отсутствие способностей. Вишня в Риохе громкая, а кожа и ваниль — тон, они тише, приходят позже и прячутся, если вино холодное или молодое. Нос настраивается за пару вечеров, если сравнивать с эталонами.</p>
-
-      <h2>Эталоны из дома</h2>
-      <div class="grapes">
-        <div class="g"><b>Ваниль</b><div class="gg">чайная ложка ванильного экстракта или ванильный сахар</div><div class="gg">это запах дубовой бочки — оттуда и «сладко, хотя сухое»</div></div>
-        <div class="g"><b>Кожа</b><div class="gg">ремень, сумка, перчатки — понюхать изнутри</div><div class="gg">приходит с выдержкой, в молодом вине её почти нет</div></div>
-        <div class="g"><b>Табак</b><div class="gg">лист табака, коробка сигар, трубочный табак</div><div class="gg">частый спутник кожи в Reserva</div></div>
-        <div class="g"><b>Сушёная вишня</b><div class="gg">сушёная вишня, чернослив, изюм</div><div class="gg">тот же вишнёвый тон, но «вареньевый», а не свежий</div></div>
-        <div class="g"><b>Джем</b><div class="gg">вишнёвое варенье, джем из чёрной смородины</div><div class="gg">объясняет, почему сухое вино кажется сладковатым</div></div>
-      </div>
-      <p><b>Как делать.</b> Понюхать вино → понюхать эталон → снова вино. Мозг сам соединит запах и слово, через два-три повтора. Запах держится в памяти дольше, чем вкус.</p>
-
-      <h2>Три правила для носа</h2>
-      <div class="grapes">
-        <div class="g"><b>Температура</b><div class="gg">16–18 °C, чуть прохладнее комнаты</div><div class="gg">из холодильника тонкие запахи не слышны вообще — остаётся только фрукт</div></div>
-        <div class="g"><b>Воздух</b><div class="gg">открыть за 15–20 минут до питья, дать постоять в бокале</div><div class="gg">кожа, табак и ваниль выходят, когда вино согреется и подышит</div></div>
-        <div class="g"><b>Как нюхать</b><div class="gg">короткий вдох, не втягивать изо всех сил</div><div class="gg">и обязательно понюхать ещё раз через полчаса — букет меняется</div></div>
-      </div>
-
-      <h2>Про терпкость</h2>
-      <p>Лёгкое пощипывание во рту — это танины. «Немного вяжет» — хороший знак: вино мягкое, а не грубое. Неприятно, когда вяжет как хурма; лёгкая терпкость — то, что многие как раз и любят.</p>
-
-      <h2>Как тренироваться</h2>
-      <p>Писать своими словами: «компот», «варенье», «кожа», «дерево», «шоколад», «свежая вишня» — без правильных терминов. Через неделю своих слов накопится десяток, и начнёшь узнавать сама. Сравнивать два вина рядом всегда легче, чем одно: разница в запахе заметна сразу.</p>
-
-      <h2>18. Бэкап и сохранность</h2>
-      <p>С 21 декабря 2026 настроен внешний бэкап: по средам и воскресеньям в 12:00 по Москве архив документов, задач и данных приложений уходит в Telegram и на Яндекс.Диск (папка «МойАгент_бэкап»). Копии лежат вне машины — даже если машину удалят, архив останется в переписке и на Диске.</p>
-      <div class="grapes">
-        <div class="g"><b>Системный таймер, а не задача агента</b><div class="gg">работает и пока агент на паузе; расписание самого агента на паузе не запускается</div></div>
-        <div class="g"><b>Работает, пока машина жива</b><div class="gg">если машину удалят, таймер пропадёт, но копии к этому моменту уже будут в Telegram</div></div>
-        <div class="g"><b>Чего в архиве нет</b><div class="gg">папка со всем, что агент отдавал раньше (930 МБ), и данные DofaMin — они только в телефоне</div><div class="gg">раз в неделю приходит напоминание выгрузить их вручную</div></div>
-        <div class="g"><b>Код приложений</b><div class="gg">и так лежит на GitHub — отдельно бэкапить не нужно</div></div>
-      </div>
-
-      <h2 id="appsGroup">Приложения</h2>
-      <p>Здесь — про то, как приложение DofaMin может стать настоящей программой на телефоне (APK), и что для этого нужно.</p>
-      <details class="appgrp">
-        <summary>APK своими руками (без Google Play)</summary>
-        <ol class="apkol">
-          <li><b>Среда сборки.</b> Android Studio или, проще, только SDK + Gradle — ставится на мою машину (Linux), нужно место под пару гигабайт.</li>
-          <li><b>Ключ подписи.</b> Любой APK подписывается ключом — генерируется один раз (keytool), файл хранится у меня. Потеряешь ключ — обновить приложение не получится.</li>
-          <li><b>Структура.</b> Сейчас DofaMin — один HTML-файл и звуки. В APK — оболочка: окно WebView, которое грузит страницу. Плюс фоновый таймер, уведомления и разрешение «рисовать поверх» (для будущего управления чужим приложением).</li>
-          <li><b>Сборка.</b> Gradle собирает .apk — я присылаю файл тебе.</li>
-          <li><b>Установка.</b> Скачиваешь, «Разрешить установку из неизвестного источника» → «Всё равно установить». Как с банковскими приложениями.</li>
-          <li><b>Обновления.</b> Каждое обновление — новый APK и установка поверх (данные сохраняются, ключи те же). Обновлять придётся вручную, не через магазин.</li>
-        </ol>
-      </details>
-      <details class="appgrp">
-        <summary>Почему APK даёт звук в фоне, а браузер — нет</summary>
-        <p>Веб-страница может звонить, только пока открыта или работает в фоне. Android не разрешает вебу будильник. В APK появляется собственная служба — она держит таймер и звенит даже с закрытым приложением и спящим телефоном.</p>
-      </details>
-    </div>
-  </section>
-
-
-  <!-- Карта Риохи -->
-  <div id="mapModal" hidden style="position:fixed;inset:0;background:rgba(30,26,20,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px">
-    <div style="background:#faf7f0;border-radius:16px;padding:10px;max-width:min(96vw,720px);max-height:94vh;display:flex;flex-direction:column;gap:8px">
-      <button type="button" id="mapModalClose" style="align-self:flex-end;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">‹ Назад</button>
-      <img src="deg/rioja_map.jpg" alt="Где находится Риоха" style="width:100%;max-height:80vh;object-fit:contain;border-radius:10px;border:1px solid var(--line)">
-    </div>
-  </div>
 
   <section id="tab-export" hidden>
     <div class="sec">
@@ -852,7 +276,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <h3 id="edTitle">Новое фото</h3>
     <img class="pv" id="edPrev" alt="">
     <div class="lbl">Название — коротко, в одну строку</div>
-    <input class="inp" id="edName" placeholder="Например: Вино Prio">
+    <input class="inp" id="edName" placeholder="Например: Крем для рук">
     <div id="edWine1">
     <div class="lbl">Тип</div>
     <div class="two">
@@ -866,7 +290,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
     <textarea class="inp auto" id="ed-grape" rows="1" placeholder="Сорт / купаж" style="margin-top:8px"></textarea>
     </div>
     <div class="lbl">Вкус и аромат, заметки</div>
-    <textarea id="edDesc" placeholder="Например: вино Prio, сухое красное, понравилось — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
+    <textarea id="edDesc" placeholder="Например: крем для рук, понравился — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
     <div id="edWine2">
     <div class="lbl">Медаль — лучшее в магазине</div>
     <select class="inp" id="ed-medal"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
@@ -929,7 +353,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
       <input id="vwMyRate" inputmode="decimal" placeholder="Моя оценка 0–5" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
       <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
     </div>
-    <button id="vwStoryBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">📖 История винодельни</button>
+    
     <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#f6f3ec;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#4a463f"></div>
     <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:15px;font-weight:700">Найти, где купить</button>
@@ -1138,7 +562,7 @@ function idbGet(store,key){
 
 var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",filterGrape="",filterBought="",top10=false,query="",tab="feed",filterCat="";
 var CATS=[["alcohol","Алкоголь"],["beauty","Красота"],["health","Здоровье"],["things","Вещи"],["other","Прочее"]];
-var CATMAP={"вино":"alcohol","портвейн":"alcohol","дегустация":"alcohol","неподтвержденное":"alcohol","разное":"alcohol",
+var CATMAP={
   "косметика":"beauty","мыло":"beauty","красота":"beauty","уход":"beauty","крем":"beauty",
   "лекарства":"health","аптека":"health","здоровье":"health","витамины":"health",
   "термокружки":"things","термосы":"things","дом":"things","вещи":"things","быт":"things","техника":"things","подарки":"things","информация":"other"};
@@ -1576,7 +1000,7 @@ function render(){
 
   // группы
   var gl=el("glist"),gh="";
-  if(!groups.length)gh='<div class="empty">Групп пока нет. Придумай полки: «Вино», «Косметика», «Дом».</div>';
+  if(!groups.length)gh='<div class="empty">Групп пока нет. Придумай полки: «Здоровье», «Косметика», «Информация».</div>';
   for(var m=0;m<groups.length;m++){
     var gg=groups[m];
     var nn=items.filter(function(x){return x.gid===gg.id;}).length;
@@ -1656,8 +1080,6 @@ function setTab(t){
   el("tab-feed").hidden=t!=="feed";
   el("tab-groups").hidden=t!=="groups";
   el("tab-export").hidden=t!=="export";
-  el("tab-deg").hidden=t!=="deg";
-  el("tab-info").hidden=t!=="info";
   var b=document.querySelectorAll("nav button");
   for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-tab")===t?"on":"");
   el("fab").hidden=t!=="feed";
@@ -1877,7 +1299,7 @@ function openView(id){
   })();
   (function(){
     var sb=el("vwStoryBtn");
-    if(it.story){
+    if(sb&&it.story){
       sb.style.display="block";
       sb.onclick=function(){
         el("storyTitle").textContent=it.name;
@@ -1885,7 +1307,7 @@ function openView(id){
         el("storyWrap").hidden=false;
         el("storyBody").scrollTop=0;
       };
-    } else { sb.style.display="none"; }
+    } else if(sb) { sb.style.display="none"; }
   })();
   fillX("vw-",it);
   applyViewerCat(catOf(it.gid));
@@ -2229,254 +1651,8 @@ el("exGroup").onchange=updateExInfo;
 el("exShop").onchange=updateExInfo;
 el("exMonth").onchange=updateExInfo;
 el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
-el("sortSel").onchange=function(){render();};
-el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
-el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
-el("sweetSel").onchange=function(){filterSweet=el("sweetSel").value;render();};
-el("priceSel").onchange=function(){filterPrice=el("priceSel").value;render();};
-el("boughtSel").onchange=function(){filterBought=el("boughtSel").value;render();};
-el("grapeSel").onchange=function(){filterGrape=el("grapeSel").value;render();};
-el("foodSel").onchange=function(){filterFood=el("foodSel").value;render();};
-el("occSel").onchange=function(){filterOcc=el("occSel").value;render();};
 
-/* ---------- дегустация ---------- */
-var degPeople=[];
-function degEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
-function degRender(){
-  var box=el("degPeople"); if(!box)return;
-  box.innerHTML=degPeople.map(function(p,i){
-    return '<div class="degrow">'
-      + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
-      + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
-      + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
-      + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
-      + '</div>';
-  }).join("");
-}
-function degLoad(){
-  try{degPeople=JSON.parse(localStorage.getItem("degPeople")||"[]");}catch(e){degPeople=[];}
-  if(!Array.isArray(degPeople))degPeople=[];
-  var d=localStorage.getItem("degDate"); if(d)el("degDate").value=d;
-  degRender(); degListRender();
-}
-function degListRender(){
-  var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
-  arr=degUniq(arr);
-  var box=el("degList"); if(!box)return;
-  if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций пока нет.</p>';return;}
-  box.innerHTML=arr.map(function(t,i){
-    var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
-    var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
-    return '<div class="degsaved"><b>'+(t.date||"без даты")+'</b> · участников: '+(t.people||[]).length
-      + '<div style="margin-top:4px">'+degEsc(pp)+'</div>'
-      + '<div style="margin-top:6px"><button type="button" class="rm" data-del="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
-  }).join("");
-}
-el("degAddPerson").onclick=function(){degPeople.push({name:"",score:"",note:""});degRender();};
-el("degPeople").oninput=function(e){
-  var t=e.target; if(!t||!t.dataset||t.dataset.i===undefined)return;
-  var i=parseInt(t.dataset.i,10); if(!degPeople[i])return;
-  degPeople[i][t.dataset.f]=t.value;
-  localStorage.setItem("degPeople",JSON.stringify(degPeople));
-};
-el("degPeople").onclick=function(e){
-  var t=e.target; if(!t||!t.dataset||t.dataset.rm===undefined)return;
-  degPeople.splice(parseInt(t.dataset.rm,10),1);
-  localStorage.setItem("degPeople",JSON.stringify(degPeople));
-  degRender();
-};
-el("degDate").onchange=function(){localStorage.setItem("degDate",el("degDate").value);};
-el("degSave").onclick=function(){
-  var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
-  arr.unshift({date:el("degDate").value,people:degPeople.slice(),ts:Date.now()});
-  localStorage.setItem("kopilka_tastings",JSON.stringify(arr));
-  degListRender(); toast("Дегустация сохранена");
-};
-el("degList").onclick=function(e){
-  var t=e.target; if(!t||!t.dataset||t.dataset.del===undefined)return;
-  var arr=[]; try{arr=JSON.parse(localStorage.getItem("kopilka_tastings")||"[]");}catch(e){arr=[];}
-  arr.splice(parseInt(t.dataset.del,10),1);
-  localStorage.setItem("kopilka_tastings",JSON.stringify(arr));
-  degListRender();
-};
-degLoad();
 
-// --- блокировка полей дегустации: править только по кнопке ---
-(function(){
-  function setup(p){
-    var box=document.getElementById(p+"People");
-    var add=document.getElementById(p+"AddPerson");
-    var date=document.getElementById(p+"Date");
-    if(!box||!add)return;
-    var btn=document.createElement("button");
-    btn.type="button"; btn.className="lockbtn"; btn.textContent="✎ Редактировать";
-    var host = date ? date.closest("label") : box;
-    host.parentNode.insertBefore(btn, host);
-
-    var editing=false;
-    function apply(){
-      box.classList.toggle("locked", !editing);
-      box.querySelectorAll("input,textarea").forEach(function(el){ el.readOnly=!editing; });
-      if(date){
-        date.readOnly=!editing;
-        var lbl=date.closest("label"); if(lbl) lbl.classList.toggle("locked", !editing);
-      }
-      add.style.display = editing ? "" : "none";
-      btn.textContent = editing ? "Готово — закрыть редактирование" : "✎ Редактировать";
-      btn.classList.toggle("lockbtn-on", editing);
-    }
-    btn.onclick=function(){ editing=!editing; apply(); if(editing){ var i=box.querySelector("input,textarea"); if(i) try{i.focus();}catch(e){} } };
-    new MutationObserver(function(){
-      if(!editing){ box.querySelectorAll("input,textarea").forEach(function(el){ el.readOnly=true; }); add.style.display="none"; }
-    }).observe(box,{childList:true,subtree:true});
-    apply();
-  }
-  setup("deg");
-  setup("degR");
-
-  // удаление сохранённой дегустации — только с подтверждением
-  document.addEventListener("click", function(e){
-    var t=e.target;
-    if(t && t.dataset && t.dataset.del!==undefined){
-      if(!window.confirm("Удалить сохранённую дегустацию? Это навсегда.")){
-        e.stopPropagation(); e.preventDefault();
-      }
-    }
-  }, true);
-})();
-
-// --- список дегустаций вместо сразу содержимого ---
-(function(){
-  var sec=document.getElementById("tab-deg"); if(!sec)return;
-  var info=sec.querySelector(".info"); if(!info)return;
-  var kids=Array.prototype.slice.call(info.children);
-  var hr=kids.filter(function(n){return n.tagName==="HR";})[0];
-  if(!hr)return;
-  var hi=kids.indexOf(hr);
-  var vvNodes=kids.slice(0,hi), rjNodes=kids.slice(hi+1);
-  info.innerHTML="";
-
-  var idx=document.createElement("div"); idx.id="degIndex";
-  idx.innerHTML='<h2>Дегустации</h2>'
-   +'<p>Две дегустации. Свежие сверху: белая ещё не проводилась, красная уже прошла.</p>'
-   +'<div class="degcard" data-k="vv"><b>Выбор Вино Верде</b>'
-   +'<div class="sub2">белое · Винью Верде · пять бутылок</div>'
-   +'<span class="degtag soon">ещё не проводилась</span></div>'
-   +'<div class="degcard" data-k="rj"><b>Тоби свободен!</b>'
-   +'<div class="sub2">красное сухое · Armentia y Madrazo Reserva 2018 · повод — увольнение</div>'
-   +'<span class="degtag">проведена</span></div>';
-
-  function makeView(id, nodes, title){
-    var v=document.createElement("div"); v.id=id; v.hidden=true;
-    var back=document.createElement("button"); back.type="button"; back.className="degback"; back.textContent="‹ Все дегустации";
-    back.onclick=function(){ v.hidden=true; idx.hidden=false; window.scrollTo(0,0); };
-    v.appendChild(back);
-    nodes.forEach(function(n){ v.appendChild(n); });
-    var h=v.querySelector("h2"); if(h) h.textContent=title;
-    return v;
-  }
-  var vv=makeView("degVV", vvNodes, "Выбор Вино Верде");
-  var rj=makeView("degRJ", rjNodes, "Тоби свободен!");
-
-  info.appendChild(idx); info.appendChild(vv); info.appendChild(rj);
-
-  idx.onclick=function(e){
-    var c=e.target.closest ? e.target.closest(".degcard") : null;
-    if(!c)return;
-    idx.hidden=true;
-    if(c.dataset.k==="vv"){ vv.hidden=false; } else { rj.hidden=false; }
-    window.scrollTo(0,0);
-  };
-
-  // при входе во вкладку — всегда сначала список
-  var tabBtn=document.querySelector('button[data-tab="deg"]');
-  if(tabBtn){ tabBtn.addEventListener("click", function(){
-    setTimeout(function(){ vv.hidden=true; rj.hidden=true; idx.hidden=false; },0);
-  }); }
-})();
-
-// --- кнопка «Карта» на схеме Риохи ---
-(function(){
-  var b=el("riojaMapBtn"), m=el("mapModal"), c=el("mapModalClose");
-  if(!b||!m)return;
-  b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); m.hidden=false; document.body.style.overflow="hidden"; };
-  function closeMap(){ m.hidden=true; document.body.style.overflow=""; }
-  if(c)c.onclick=closeMap;
-  m.addEventListener("click", function(e){ if(e.target===m) closeMap(); });
-})();
-
-// --- поля комментариев в дегустациях растут под текст ---
-(function(){
-  function grow(t){ if(!t)return; t.style.height="auto"; var h=Math.max(90, t.scrollHeight+4); t.style.height=h+"px"; }
-  function growAll(){ document.querySelectorAll(".degrow textarea").forEach(grow); }
-  document.addEventListener("input", function(e){
-    var t=e.target;
-    if(t && t.tagName==="TEXTAREA" && t.closest && t.closest(".degrow")) grow(t);
-  });
-  var tm=null;
-  function later(){ clearTimeout(tm); tm=setTimeout(growAll,80); }
-  try{
-    new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
-  }catch(e){}
-  setTimeout(growAll,400);
-  setTimeout(growAll,1200);
-  window.addEventListener("resize", growAll);
-})();
-
-// --- вторая дегустация: Риоха ---
-(function(){
-  var people=[], P="degR_people", D="degR_date", L="kopilka_tastings_red";
-  var box=el("degRPeople"), list=el("degRList"), date=el("degRDate");
-  function render(){
-    if(!box)return;
-    box.innerHTML=people.map(function(p,i){
-      return '<div class="degrow">'
-        + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
-        + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
-        + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
-        + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
-        + '</div>';
-    }).join("");
-  }
-  function renderList(){
-    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
-    arr=degUniq(arr);
-    if(!list)return;
-    if(!arr.length){list.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций Риохи пока нет.</p>';return;}
-    list.innerHTML=arr.map(function(t,i){
-      var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
-      var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
-      return '<div class="degsaved"><b>'+(t.date||"без даты")+'</b> · участников: '+(t.people||[]).length
-        + '<div style="margin-top:4px">'+degEsc(pp)+'</div>'
-          + '<div style="margin-top:6px"><button type="button" class="rm" data-del="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
-    }).join("");
-  }
-  try{people=JSON.parse(localStorage.getItem(P)||"[]");}catch(e){people=[];}
-  if(!Array.isArray(people))people=[];
-  var d=localStorage.getItem(D); if(d&&date)date.value=d;
-  render(); renderList();
-  el("degRAddPerson").onclick=function(){people.push({name:"",score:"",note:""});render();};
-  box.oninput=function(e){
-    var t=e.target; if(!t||!t.dataset||t.dataset.i===undefined)return;
-    var i=parseInt(t.dataset.i,10); if(!people[i])return;
-    people[i][t.dataset.f]=t.value; localStorage.setItem(P,JSON.stringify(people));
-  };
-  box.onclick=function(e){
-    var t=e.target; if(!t||!t.dataset||t.dataset.rm===undefined)return;
-    people.splice(parseInt(t.dataset.rm,10),1); localStorage.setItem(P,JSON.stringify(people)); render();
-  };
-  date.onchange=function(){localStorage.setItem(D,date.value);};
-  el("degRSave").onclick=function(){
-    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
-    arr.unshift({date:date.value,people:people.slice(),ts:Date.now()});
-    localStorage.setItem(L,JSON.stringify(arr)); renderList(); toast("Дегустация Риохи сохранена");
-  };
-  list.onclick=function(e){
-    var t=e.target; if(!t||!t.dataset||t.dataset.del===undefined)return;
-    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
-    arr.splice(parseInt(t.dataset.del,10),1); localStorage.setItem(L,JSON.stringify(arr)); renderList();
-  };
-})();
 
 el("refreshBtn").onclick=async function(){
   var b=el("refreshBtn"); if(!b)return;
@@ -2507,8 +1683,6 @@ el("backupBtn").onclick=async function(){
   }catch(e){toast('Не получилось: '+e.message);}
   b.disabled=false;
 };
-el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
-el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
 var bigMode=false;
 try{bigMode=localStorage.getItem("kopilka_big")==="1";}catch(e){}
 function applyBig(){
@@ -2617,52 +1791,7 @@ function pickCat(current){
   }
 })();
 
-// --- блок Vivino сворачивается по кнопке ---
-(function(){
-  function wrapViv(view){
-    if(!view)return;
-    var hs=Array.prototype.slice.call(view.querySelectorAll("h2"));
-    var h=hs.filter(function(x){return /^Vivino:/.test(x.textContent.trim());})[0];
-    if(!h)return;
-    var nodes=[], n=h;
-    while(n){ nodes.push(n); n=n.nextElementSibling; if(n && n.tagName==="H2") break; }
-    var btn=document.createElement("button"); btn.type="button"; btn.className="lockbtn vivbtn";
-    btn.textContent="Оценки на Vivino ▾";
-    var wrap=document.createElement("div"); wrap.className="vivwrap"; wrap.hidden=true;
-    var parent=h.parentNode;
-    parent.insertBefore(btn, h);
-    nodes.forEach(function(x){ wrap.appendChild(x); });
-    parent.insertBefore(wrap, btn.nextSibling);
-    btn.onclick=function(){
-      wrap.hidden=!wrap.hidden;
-      btn.textContent = wrap.hidden ? "Оценки на Vivino ▾" : "Оценки на Vivino ▴";
-    };
-  }
-  wrapViv(document.getElementById("degVV"));
-  wrapViv(document.getElementById("degRJ"));
-})();
 
-// --- кнопка «Сохранить» скрыта (поля и так сохраняются), дубли в списке убираем ---
-(function(){
-  function key(t){ return (t.date||"")+"|"+JSON.stringify((t.people||[]).map(function(p){return [p.name||"",p.score||"",p.note||""];})); }
-  ["kopilka_tastings","kopilka_tastings_red"].forEach(function(k){
-    try{
-      var arr=JSON.parse(localStorage.getItem(k)||"[]"); if(!Array.isArray(arr))return;
-      var seen={}, out=[];
-      arr.forEach(function(t){ var kk=key(t); if(seen[kk])return; seen[kk]=1; out.push(t); });
-      if(out.length!==arr.length){ localStorage.setItem(k, JSON.stringify(out)); }
-    }catch(e){}
-  });
-})();
-
-function degUniq(arr){
-  var seen={}, out=[];
-  (arr||[]).forEach(function(t){
-    var kk=(t.date||"")+"|"+JSON.stringify((t.people||[]).map(function(p){return [p.name||"",p.score||"",p.note||""];}));
-    if(seen[kk])return; seen[kk]=1; out.push(t);
-  });
-  return out;
-}
 </script>
 <script>
 (function(){
@@ -2796,7 +1925,7 @@ async function buildCatalog(){
         var xl=xline(it); if(xl) body+=wkv("Характеристики",xl);
         var loc=[]; if(it.price)loc.push(priceStr(it.price)); if(it.shop)loc.push(it.shop); if(it.addr)loc.push(it.addr);
         if(loc.length) body+=wkv("Цена и где",loc.join(" · "));
-        if(it.rate) body+=wkv("Оценка Vivino",it.rate);
+        if(it.rate) body+=wkv("Оценка",it.rate);
         if(it.medal) body+=wkv("Медаль",it.medal);
         if(it.awards) body+=wkv("Награды",it.awards);
         if(it.pair) body+=wkv("С чем",it.pair);
@@ -2862,12 +1991,6 @@ async function buildBackup(){
       if(names[i]==="index.html")idxText=new TextDecoder().decode(buf);
     }catch(e){}
   }
-  var degs={};
-  (idxText.match(/deg\/[A-Za-z0-9_\-\.]+\.(jpg|jpeg|png)/g)||[]).forEach(function(p){degs[p]=1;});
-  var degList=Object.keys(degs);
-  for(var d=0;d<degList.length;d++){
-    try{var r2=await fetch(degList[d]+"?cb="+Date.now());if(r2.ok)files.push({name:degList[d],data:new Uint8Array(await r2.arrayBuffer())});}catch(e){}
-  }
   var all=(window.items||[]).concat(window.trash||[]);
   var out=[];
   for(var k=0;k<all.length;k++){
@@ -2890,7 +2013,6 @@ async function buildBackup(){
    "- index.html   — всё приложение целиком: интерфейс, логика, стили. Один файл.",
    "- sw.js        — service worker (офлайн-режим).",
    "- manifest.json, icon*.png/svg, robots.txt — иконки и настройки установки.",
-   "- deg/*.jpg    — картинки вкладки «Дегустация».",
    "- inbox.json   — ВСЕ карточки: названия, описания, цены, магазины, оценки, медали, группы.",
    "- inbox/*.jpg  — фото карточек.",
    "",
@@ -2902,7 +2024,7 @@ async function buildBackup(){
    "",
    "КАК ПОПРОСИТЬ АГЕНТА СОБРАТЬ ЗАНОВО",
    "«Вот архив приложения Копилка (версия "+appVer()+"). Восстанови его: index.html, sw.js,",
-   "manifest.json, inbox.json и папки inbox/ и deg/. Затем опубликуй на GitHub Pages» — этого достаточно.",
+   "manifest.json, inbox.json и папка inbox/. Затем опубликуй на GitHub Pages» — этого достаточно.",
    "",
    "ЕСЛИ ЧТО-ТО ПОТЕРЯЛОСЬ",
    "Все данные — в inbox.json (текст) и inbox/*.jpg (фото). Ничего не сокращено и не удалено.",
