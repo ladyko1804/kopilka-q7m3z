@@ -1654,17 +1654,17 @@ el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
 
 
 
+/* принудительное обновление: сброс кэшей + перезагрузка */
+async function hardReload(){
+  try{ if("serviceWorker" in navigator){ var rs=await navigator.serviceWorker.getRegistrations(); for(var i=0;i<rs.length;i++){ try{ await rs[i].update(); }catch(e){} } } }catch(e){}
+  try{ if(window.caches&&caches.keys){ var ks=await caches.keys(); for(var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} } } }catch(e){}
+  location.replace(location.pathname+(location.search?'&':'?')+'u='+Date.now());
+}
+
 el("refreshBtn").onclick=async function(){
-  var b=el("refreshBtn"); if(!b)return;
-  b.disabled=true; b.classList.add("spin");
-  try{
-    if("serviceWorker" in navigator){
-      var reg=await navigator.serviceWorker.getRegistration();
-      if(reg){ try{ await reg.update(); }catch(e){} }
-    }
-    await fetch("inbox.json?cb="+Date.now(),{cache:"no-store"});
-  }catch(e){}
-  location.replace(location.pathname+"?u="+Date.now());
+  var b=el("refreshBtn"); if(b){b.disabled=true;b.classList.add("spin");}
+  try{ await fetch("inbox.json?cb="+Date.now(),{cache:"no-store"}); }catch(e){}
+  hardReload();
 };
 el("backupBtn").onclick=async function(){
   var b=el("backupBtn"); if(!b)return;
