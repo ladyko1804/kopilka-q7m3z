@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v127 -->
+<!-- версия v128 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -160,6 +160,8 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .lockbtn-on{background:#2f6d4f;color:#fff;border-color:#2f6d4f}
 label.locked input{pointer-events:none;background:#f6f3ec}
 .findbtn{margin-left:auto;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;line-height:1.2;flex:0 0 auto}
+.card.noimg .tx{padding-top:16px}
+.card.noimg .t{font-size:17px}
 </style>
 </head>
 <body>
@@ -191,6 +193,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
   <section id="tab-groups" hidden>
     <div class="glist" id="glist"></div>
     <button class="btn big" id="newCardBtn" style="margin-bottom:10px">+ Новая карточка (выбрать фото)</button>
+    <button class="btn big" id="newTextBtn" style="margin-bottom:10px">+ Текст без фото</button>
     <button class="btn big" id="newGroup">+ Новая группа</button>
     <div class="muted">Группы — это полки: «Здоровье», «Косметика», «Информация». В выгрузке каждая группа станет отдельной папкой.</div>
     <div id="trashWrap" hidden style="margin-top:18px">
@@ -463,11 +466,13 @@ function buildDocxBlob(entries){
     var g=e.group||"Без группы";
     if(g!==cur){body+=wP(g,{bold:true,size:32,spaceBefore:260});cur=g;}
     var n=i+1;
-    var name="image"+n+".jpeg";
-    media.push({name:"word/media/"+name,data:e.data});
-    rels+="<Relationship Id=\"rId"+n+"\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/"+name+"\"/>";
     if(e.name)body+=wP(e.name,{bold:true,size:28,spaceBefore:120});
-    body+=wPic("rId"+n,n,e.w||1000,e.h||1000);
+    if(e.data){
+      var name="image"+n+".jpeg";
+      media.push({name:"word/media/"+name,data:e.data});
+      rels+="<Relationship Id=\"rId"+n+"\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/"+name+"\"/>";
+      body+=wPic("rId"+n,n,e.w||1000,e.h||1000);
+    }
     body+=wP(e.desc||"(без описания)",{size:24});
     body+=wP(e.meta||e.date||"",{size:18,color:"8B857A"});
   }
@@ -975,8 +980,8 @@ function render(){
     if(it.shop)extra.push(xesc(it.shop));
     if(it.addr)extra.push(xesc(it.addr));
     if(it.price)extra.push(xesc(priceStr(it.price)));
-    out+='<div class="card" data-id="'+it.id+'">'
-      +'<img class="ph" loading="lazy" src="'+it.url+'" alt="">'
+    out+='<div class="card'+(it.url?'':' noimg')+'" data-id="'+it.id+'">'
+      +(it.url?'<img class="ph" loading="lazy" src="'+it.url+'" alt="">':'')
       +'<div class="tx">'
       +(hasName?'<div class="t">'+xesc(it.name)+'</div>':'')
       +((it.rate||it.medal||it.awd||it.tag==="int"||it.bought)?'<div class="badges">'
@@ -1099,6 +1104,7 @@ function askDesc(compressed,pos,total){
   return new Promise(function(res){
     pendingCur={res:res};
     el("edTitle").textContent=total>1?("Фото "+pos+" из "+total):"Новое фото";
+    el("edPrev").style.display="";
     el("edPrev").src=URL.createObjectURL(compressed.full);
     el("edName").value="";
     el("edDesc").value="";
@@ -1113,6 +1119,35 @@ function askDesc(compressed,pos,total){
     el("edSheet").hidden=false;
     setTimeout(function(){el("edDesc").focus();},150);
   });
+}
+function askText(){
+  return new Promise(function(res){
+    pendingCur={res:res};
+    el("edTitle").textContent="Новая запись — без фото";
+    el("edPrev").style.display="none";
+    el("edName").value="";
+    el("edDesc").value="";
+    el("edDesc").style.height="";
+    el("edPrice").value="";
+    el("edShop").value="";
+    el("edAddr").value="";
+    el("edRate").value="";
+    fillX("ed-",null);
+    fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
+    applyEditorCat(catOf(el("edGroup").value));
+    el("edSheet").hidden=false;
+    setTimeout(function(){el("edName").focus();},150);
+  });
+}
+async function addText(){
+  var r=await askText();
+  if(!r)return;
+  if(!(r.name||"").trim()&&!(r.desc||"").trim()){toast("Пусто — ничего не записал");return;}
+  try{
+    await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,date:todayStr(),ts:Date.now()});
+    await loadAll();render();
+    toast("Запись сохранена");
+  }catch(e){alert("Не получилось сохранить: "+e.message);}
 }
 el("edSave").onclick=function(){
   if(!pendingCur)return;
@@ -1272,6 +1307,7 @@ function openView(id){
     if(b2){if(vwUrl)URL.revokeObjectURL(vwUrl);vwUrl=URL.createObjectURL(b2);img.src=vwUrl;}
   };
   var bigB=blobOf(it.full)||blobOf(it.thumb);
+  img.style.display=bigB?"":"none";
   if(bigB){vwUrl=URL.createObjectURL(bigB);img.src=vwUrl;}else{img.removeAttribute("src");}
   el("vwName").value=it.name||"";
   el("vwDesc").value=it.desc||"";
@@ -1484,8 +1520,8 @@ async function exportZip(list,label){
     for(var j=0;j<arr.length;j++){
       var it=arr[j],num=("00"+(j+1)).slice(-2);
       var base=num+(it.name?" "+san(it.name):(it.desc?" "+san(it.desc.split("\n")[0]):(it.shop?" "+san(it.shop):"")));
-      var buf=await bytesOf(it.full);
-      files.push({name:san(gn)+"/"+base+".jpg",data:buf});
+      var buf=it.full?await bytesOf(it.full):null;
+      if(buf)files.push({name:san(gn)+"/"+base+".jpg",data:buf});
       var bits=[];
       if(it.shop)bits.push(it.shop);
       if(it.addr)bits.push(it.addr);
@@ -1513,7 +1549,7 @@ async function exportDocx(list,label){
   var entries=[];
   for(var i=0;i<list.length;i++){
     var it=list[i];
-    var buf=await bytesOf(it.full);
+    var buf=it.full?await bytesOf(it.full):null;
     var bits=[];
     if(it.shop)bits.push(it.shop);
     if(it.addr)bits.push(it.addr);
@@ -1637,6 +1673,7 @@ el("q").oninput=function(){
 };
 el("addBtn").onclick=function(){el("fileIn").click();};
 el("newCardBtn").onclick=function(){el("fileIn").click();};
+el("newTextBtn").onclick=addText;
 el("fab").onclick=function(){el("fileIn").click();};
 el("fileIn").onchange=function(e){
   var arr=Array.prototype.slice.call((e.target.files)||[]);
