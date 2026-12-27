@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v126 -->
+<!-- версия v127 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -190,6 +190,7 @@ label.locked input{pointer-events:none;background:#f6f3ec}
 
   <section id="tab-groups" hidden>
     <div class="glist" id="glist"></div>
+    <button class="btn big" id="newCardBtn" style="margin-bottom:10px">+ Новая карточка (выбрать фото)</button>
     <button class="btn big" id="newGroup">+ Новая группа</button>
     <div class="muted">Группы — это полки: «Здоровье», «Косметика», «Информация». В выгрузке каждая группа станет отдельной папкой.</div>
     <div id="trashWrap" hidden style="margin-top:18px">
@@ -1082,7 +1083,7 @@ function setTab(t){
   el("tab-export").hidden=t!=="export";
   var b=document.querySelectorAll("nav button");
   for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-tab")===t?"on":"");
-  el("fab").hidden=t!=="feed";
+  el("fab").hidden=(t!=="feed"&&t!=="groups");
   window.scrollTo(0,0);
 }
 
@@ -1635,6 +1636,7 @@ el("q").oninput=function(){
   render();
 };
 el("addBtn").onclick=function(){el("fileIn").click();};
+el("newCardBtn").onclick=function(){el("fileIn").click();};
 el("fab").onclick=function(){el("fileIn").click();};
 el("fileIn").onchange=function(e){
   var arr=Array.prototype.slice.call((e.target.files)||[]);
